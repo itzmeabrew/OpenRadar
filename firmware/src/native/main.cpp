@@ -88,8 +88,16 @@ int main(int argc, char** argv) {
     if (exportPreviews && !writePreview(display, prefix, "sensor-unavailable")) return 1;
     time.valid = false;
     scheduler.tick(30000);
-    assert(scheduler.activeIndex() == 0 && display.displayed(25, 28) == color::black);
+    assert(scheduler.activeIndex() == 0 && display.displayed(2, 28) == color::black);
     if (exportPreviews && !writePreview(display, prefix, "unsynced")) return 1;
+    if (exportPreviews) {
+        clear(display);
+        centerText(display, 4, "ABCDEFGHIJKLM", color::white);
+        centerText(display, 14, "NOPQRSTUVWXYZ", color::white);
+        centerText(display, 24, "0123456789", color::mint);
+        display.present();
+        if (!writePreview(display, prefix, "alphabet")) return 1;
+    }
     fillRect(display, -5, -5, 12, 12, color::blue);
     drawText(display, 60, 30, "CLIP", color::white, 2);
     assert(display.outOfBounds() == 0);
