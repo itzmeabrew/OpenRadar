@@ -1,0 +1,8 @@
+.pio/
+build/
+firmware/.pio/
+firmware/build/
+firmware/secrets.h
+**/.vscode/c_cpp_properties.json
+**/.vscode/launch.json
+**/.vscode/ipch/

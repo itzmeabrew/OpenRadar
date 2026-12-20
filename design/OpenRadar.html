@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenRadar · Display studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101419;color:#eff5fa;font:15px 'Segoe UI',sans-serif;--mint:#66ebbf;--line:#303840}header,main{max-width:1300px;margin:auto;padding:0 4vw}header,.bar,nav,label,footer,.controls{display:flex;align-items:center;gap:12px}header{height:80px;border-bottom:1px solid var(--line)}strong{font-size:21px;letter-spacing:-.8px}small,p,footer{color:#a4b1c1}small{font:13px Consolas,monospace}.push{margin-left:auto}nav{overflow:auto;gap:24px}button,input,select{font:inherit;color:inherit;accent-color:var(--mint)}button,select,input:not([type=checkbox],[type=range]){background:#202931;border:1px solid #384550;border-radius:8px;padding:9px 14px;cursor:pointer;max-width:100%}button:hover{border-color:var(--mint)}nav button{background:none;border:none;border-radius:0;border-bottom:2px solid transparent;padding:18px 0;color:#abb7c4;white-space:nowrap}nav .on{border-color:var(--mint);color:var(--mint)}.bar{margin:26px 0;flex-wrap:wrap}h1{font-size:32px;letter-spacing:-1px;margin:0}p{margin:6px 0;line-height:1.5}.primary{background:var(--mint);color:#052a20;font-weight:600;border:none}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}article,section{background:#1a2027;border:1px solid var(--line);border-radius:14px;padding:14px}canvas{width:100%;display:block;background:#060809;border-radius:6px}article button:first-child{display:block;width:100%;background:#060809;padding:9px;border:1px solid #364049}article .controls{margin-top:13px}b{font-weight:600}input[type=checkbox]{appearance:none;width:35px;height:20px;background:#48515b;border-radius:20px;margin:0;cursor:pointer;flex:none}input[type=checkbox]:before{content:'';display:block;margin:3px;background:white;width:14px;height:14px;border-radius:50%}input:checked{background:#31ba94}input:checked:before{transform:translateX(15px)}article select{font-size:13px;padding:4px;background:transparent;border:none;color:#acbbcb}option{background:#242b33}footer{padding:24px 0;flex-wrap:wrap}section{max-width:760px;padding:22px;margin:14px 0}label{justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}label:last-child{border:0}h2{margin:0 0 8px;font-size:18px;color:var(--mint)}dialog{width:min(700px,95vw);border:1px solid var(--line);background:#191f25;color:white;border-radius:16px;padding:22px}dialog::backdrop{background:#05090dcc}dialog .controls{margin:14px 0;flex-wrap:wrap}#notice{color:var(--mint)}@media(max-width:970px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:630px){.grid{grid-template-columns:1fr}header small{font-size:11px}.bar .push{margin:0}h1{font-size:26px}}
+</style>
+<header><svg width="37" height="37" viewBox="0 0 40 40" fill="none" stroke="#66ebbf" stroke-width="2"><circle cx="20" cy="20" r="18"/><circle cx="20" cy="20" r="11"/><path d="M20 20L33 7M20 20L20 2A18 18 0 0 1 33 7Z" fill="#66ebbf"/><circle cx="13" cy="26" r="2" fill="#66ebbf"/></svg><strong>OpenRadar</strong><small class="push">64 × 32 &nbsp; / &nbsp; Design preview</small></header>
+<main><nav></nav><div id="page"></div><footer>Sample data · Settings stay in this browser. <span id="notice"></span><button class="push" id="reset">Restore defaults</button></footer></main>
+<dialog><div class="controls"><strong id="title"></strong><button class="push" id="closeBtn">Close</button></div><canvas id="big"></canvas><div class="controls"><button id="prev">Previous</button><button id="next">Next</button><button id="play" class="primary push">Play rotation</button></div><p id="note"></p></dialog>
+<script>
+const $=s=>document.querySelector(s), names=['Clock & date','Calendar','Weather','Forecast','Room climate','Pressure','Air quality','Sunrise & sunset','Moon phase','Pixel scene','Message','System status','Disaster alert','Sensor warning','Offline','Startup','Firmware update','Sensor unavailable'];
+const font='0:75557 1:26227 2:71747 3:71717 4:55711 5:74717 6:74757 7:71111 8:75757 9:75717 A:25755 B:65656 C:34443 D:65556 E:74647 F:74644 G:34553 H:55755 I:72227 J:11152 K:55655 L:44447 M:57755 N:57575 O:25552 P:65644 Q:25573 R:65655 S:34216 T:72222 U:55557 V:55552 W:55775 X:55255 Y:55222 Z:71247 .:00002 -:00700 /:11244 %:51245 !:22202 °:25200'.split(' ').reduce((o,v)=>(o[v[0]]=v.slice(2),o),{});font[':']='02020';
+const mint='#53ffbd',ice='#e0faff',blue='#45bbff',gold='#ffbf43',red='#ff544c',lilac='#bd94ff',dim='#356080';
+function draw(el,i,t){
+const ctx=el.getContext('2d');if(el.width!==640){el.width=640;el.height=320}
+let pixels=Array(2048).fill('#141b20');
+function box(x,y,w,h,c){for(let a=x;a<x+w;a++)for(let b=y;b<y+h;b++)if(a>=0&&a<64&&b>=0&&b<32)pixels[b*64+a]=c}
+function txt(s,y,c=ice,k=1,x=Math.floor((64-(4*s.length-1)*k)/2)){for(let l of s){[...(font[l]||'00000')].forEach((r,j)=>{for(let n=0;n<3;n++)if(r&(4>>n))box(x+n*k,y+j*k,k,k,c)});x+=4*k}}
+function disc(x,y,r,c){for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(a*a+b*b<=r*r)box(x+a,y+b,1,1,c)}
+function sun(x,y){disc(x,y,5,gold);for(let j=0;j<8;j++)box(x+Math.round(8*Math.cos(j*.785)),y+Math.round(8*Math.sin(j*.785)),1,1,gold)}
+function cloud(x,y){disc(x-5,y,3,ice);disc(x,y-2,5,ice);disc(x+5,y,3,ice);box(x-5,y,11,4,ice)}
+function rows(a,b,c,col=mint){txt(a,2,col);txt(b,11,ice,2);txt(c,25,col)}
+switch(i){
+case 0:txt('SUN  20 DEC',1,mint);txt(Math.floor(t/4)%2?'18:42':'18 42',9,ice,3);box(2,28,60,1,dim);box(2,28,Math.floor(t/4)%60+1,1,mint);break;
+case 1:box(2,5,24,24,ice);box(2,5,24,6,red);for(let x of [6,20])box(x,2,2,5,ice);txt('20',15,'#14334a',2,7);txt('SUN',4,gold,2,33);txt('DEC 2026',20,ice,1,30);break;
+case 2:sun(12,10);cloud(16,15);for(let j=0;j<3;j++)box(10+j*6,21+(t+j)%4,1,3,blue);txt('28°',4,ice,2,34);txt('KOCHI',17,mint,1,34);txt('RAIN 70%',25,blue,1,30);break;
+case 3:['MON','TUE','WED'].forEach((d,j)=>{let x=10+j*21;txt(d,1,mint,1,x-5);if(j===1)sun(x,15);else cloud(x,16);txt(['27°','31°','29°'][j],26,gold,1,x-5)});break;
+case 4:txt('INDOOR',2,mint);txt('27°C',12,gold,2,1);txt('68%',12,blue,2,39);txt('TEMP',26,ice,1,8);txt('HUMID',26,ice,1,40);break;
+case 5:txt('1012',2,ice,2,4);txt('HPA',7,mint,1,41);for(let x=2;x<62;x++){let y=Math.round(18+Math.sin(x/5)*2+x/14);box(x,y,1,26-y,'#124454');box(x,y,1,1,blue)}txt('3H TREND',27,mint);break;
+case 6:txt('AQI INDIA',1,mint);txt('42',9,ice,2);[mint,'#b6ed55',gold,'#ff823c',red,lilac].forEach((c,j)=>box(2+j*10,22,9,2,c));box(9,20,2,2,ice);txt('GOOD',26,mint);break;
+case 7:sun(13,15);box(1,16,26,9,'#141b20');box(2,16,24,1,gold);box(6,19,16,1,red);box(10,22,8,1,red);txt('RISE 06:32',6,gold,1,24);txt('SET  18:07',20,lilac,1,24);break;
+case 8:disc(14,15,11,ice);disc(9,15,9,'#24324a');txt('WAXING',5,lilac,1,32);txt('CRESCENT',13,ice,1,31);txt('18%',22,blue,1,32);break;
+case 9:for(let j=0;j<25;j++)box(j*17%64,j*7%16,1,1,(t+j)%4?dim:ice);disc(47,11,6,gold);for(let x=0;x<64;x++){let h=Math.round(10+6*Math.sin(x/8));box(x,25-h,1,h,'#6650ab');box(x,23-Math.round(4*Math.cos(x/5)),1,10,'#20688a');box(x,26,1,6,'#133155')}for(let j=0;j<10;j++)box((t+13*j)%62,26+j%6,3,1,j%3?blue:gold);break;
+case 10:txt('MESSAGE',3,lilac);let m=state.message.toUpperCase();txt(m,12,ice,2,m.length>8?62-t*2%(m.length*8+64):undefined);box(20,27,24,1,mint);break;
+case 11:rows('WI-FI  ONLINE','-54 DBM','UP  03H 12M');break;
+case 12:box(0,0,64,8,red);txt('TEST ! ALERT',1,'#210708');txt('FLOOD',11,ice,2);txt('KOCHI  TO 21:00',25,gold);break;
+case 13:rows('ROOM TEMP HIGH','35°C','CHECK ROOM',gold);break;
+case 14:rows('WI-FI LOST','OFFLINE','DATA 12 MIN OLD',gold);break;
+case 15:rows('SMART','RADAR','STARTING',mint);break;
+case 16:rows('UPDATING','65%','KEEP POWER ON',blue);break;
+case 17:rows('ROOM SENSOR','NO DATA','CHECK SENSOR',gold)}
+ctx.clearRect(0,0,640,320);pixels.forEach((c,n)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(n%64*10+5,Math.floor(n/64)*10+5,4.25,0,7);ctx.fill()});
+el.style.opacity=Math.sqrt((night?state.low:state.high)/160).toFixed(2)}
+const defaults={high:145,low:15,start:'22:00',end:'06:00',auto:true,schedule:true,buzz:true,quiet:true,temp:32,humidity:85,city:'Kochi',message:'HELLO',seconds:names.map(()=>10),enabled:names.map((_,i)=>i<10),alerts:true,zone:'Asia/Kolkata'};
+let state=structuredClone(defaults),night=false,tab=0,index=0,playing=false,time=0,elapsed=0;
+try{Object.assign(state,JSON.parse(localStorage.openRadarUI||'{}'))}catch{}
+function save(){try{localStorage.openRadarUI=JSON.stringify(state);$('#notice').textContent='Saved locally'}catch{$('#notice').textContent='Session only'}}
+const tabs=['Screens','Display','Alerts','Location & text','Device'];
+function field(key,name,type='checkbox',attr=''){return '<label>'+name+'<span><input aria-label="'+name+'" data-key="'+key+'" type="'+type+'" '+attr+'>'+(type==='range'?' <output>'+state[key]+'</output>':'')+'</span></label>'}
+function group(name,html){return '<section><h2>'+name+'</h2>'+html+'</section>'}
+function card(i){return '<article><button aria-label="Preview '+names[i]+'" data-open="'+i+'"><canvas data-id="'+i+'"></canvas></button><div class="controls"><b>'+names[i]+'</b>'+(i<12?'<select class="push" aria-label="Duration for '+names[i]+'" data-duration="'+i+'">'+[5,10,15,30,60].map(s=>'<option '+(state.seconds[i]===s?'selected':'')+' value="'+s+'">'+s+' s</option>').join('')+'</select><input type="checkbox" aria-label="Include '+names[i]+'" data-toggle="'+i+'" '+(state.enabled[i]?'checked':'')+'>':'')+'</div></article>'}
+function render(){
+$('nav').innerHTML=tabs.map((v,i)=>'<button data-tab="'+i+'" class="'+(tab===i?'on':'')+'">'+v+'</button>').join('');
+const intro=['Select screens for rotation. Click a panel to enlarge it.','Preview brightness and set quiet hours for the display.','Choose when the buzzer sounds.','Set the forecast location and scrolling message.','Preview device status and maintenance screens.'];
+let content=[
+'<div class="grid">'+names.slice(0,12).map((_,i)=>card(i)).join('')+'</div><div class="bar"><div><h2>Event screens</h2><p>Shown when needed, outside the rotation.</p></div></div><div class="grid">'+names.slice(12).map((_,i)=>card(i+12)).join('')+'</div>',
+group('Brightness','<div style="max-width:410px"><canvas data-id="0"></canvas></div>'+field('auto','Use BH1750 when available')+field('high','Day limit','range','min="1" max="255"')+field('low','Night limit','range','min="1" max="255"'))+group('Night mode',field('schedule','Scheduled dimming')+field('start','Starts','time')+field('end','Ends','time')),
+group('Notifications',field('alerts','Local disaster alerts')+field('buzz','Buzzer enabled')+field('quiet','Mute during night mode')+'<p>Test alerts use sample data. No sound or live warnings in this preview.</p>')+group('Room thresholds',field('temp','Temperature above °C','number','min="0" max="60"')+field('humidity','Humidity above %','number','min="1" max="100"'))+'<div class="grid">'+card(12)+card(13)+'</div>',
+group('Local data',field('city','City','text','maxlength="48" required')+field('zone','Time zone','text','required')+'<p>Weather, sun times and alerts use fixed examples here.</p>')+group('Custom message',field('message','Text','text','maxlength="60" required pattern="[A-Za-z0-9 .!%/°:]*"')+'<p>Use letters, numbers, spaces and . ! % / ° :</p><div style="max-width:420px"><canvas data-id="10"></canvas></div>'),
+group('ESP32 · Preview only','<p>Wi-Fi, sensor detection and firmware upload require a connected device.</p><label>Network <b>Disconnected</b></label><label>Panel <b>HUB75 · 64 × 32</b></label><label>Firmware update <input disabled type="file" accept=".bin"></label>')+'<div class="grid">'+[11,14,16].map(card).join('')+'</div>'
+][tab];
+$('#page').innerHTML='<div class="bar"><div><h1>'+tabs[tab]+'</h1><p>'+intro[tab]+'</p></div><div class="controls push"><button id="night">'+(night?'Preview day':'Preview night')+'</button><button class="primary" id="run">Play rotation</button></div></div>'+content;
+document.querySelectorAll('[data-key]').forEach(e=>e[e.type==='checkbox'?'checked':'value']=state[e.dataset.key]);paint()}
+const modal=$('dialog');
+function paint(){if(modal.open)draw($('#big'),index,time);else document.querySelectorAll('[data-id]').forEach(c=>draw(c,+c.dataset.id,time))}
+function show(i,run=false){playing=run;elapsed=0;index=i;$('#title').textContent=names[i];$('#play').textContent=run?'Pause':'Play rotation';$('#note').textContent=(night?'Night':'Day')+' preview · '+(run?state.seconds[i]+' seconds':i>=12?'Event screen':'Manual preview');if(!modal.open)modal.showModal();paint()}
+function rotate(){let i=state.enabled.findIndex((v,n)=>v&&n<12);if(i<0){alert('Enable at least one screen first.');return}show(i,true)}
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
+if(b.dataset.tab!=null){tab=+b.dataset.tab;render()}
+if(b.dataset.open!=null)show(+b.dataset.open);
+switch(b.id){
+case 'night':night=!night;render();break;
+case 'run':rotate();break;
+case 'play':if(playing)show(index);else rotate();break;
+case 'closeBtn':modal.close();break;
+case 'next':show((index+1)%names.length);break;
+case 'prev':show((index+names.length-1)%names.length);break;
+case 'reset':if(confirm('Restore preview defaults?')){state=structuredClone(defaults);night=false;save();render()}}});
+document.addEventListener('input',e=>{let a=e.target,{key,toggle,duration}=a.dataset;
+if(key){if(!a.validity.valid||a.type==='number'&&!a.value)return;state[key]=a.type==='checkbox'?a.checked:['range','number'].includes(a.type)?+a.value:a.value;if(a.type==='range')a.nextElementSibling.value=a.value}
+else if(toggle!=null)state.enabled[toggle]=a.checked;
+else if(duration!=null)state.seconds[duration]=+a.value;else return;save();paint()});
+render();setInterval(()=>{if(document.hidden)return;time++;if(modal.open&&playing&&++elapsed>=state.seconds[index]*4){let n=index;do{n=(n+1)%12}while(!state.enabled[n]);show(n,true)}else if(modal.open||tab===0||tab===1||tab===3)paint()},250)
+</script></html>
