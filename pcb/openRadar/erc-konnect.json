@@ -1,0 +1,248 @@
+{
+  "coordinates": {
+    "kicad_version": "10.0.9",
+    "reason": "KiCad 10.0.9 carries the fix for the ERC JSON coordinate scaling defect (kicad#25582, fixed in 10.0.7), so its coordinates are passed through unchanged.",
+    "status": "verbatim"
+  },
+  "errors": 0,
+  "total": 14,
+  "violations": [
+    {
+      "description": "Label connected to only one pin: Label 'EN'",
+      "items": [
+        {
+          "description": "Label 'EN'",
+          "uuid": "1fecfa4e-1b07-4333-b9f7-512cac242681",
+          "x": 50.8,
+          "y": 45.72
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 45.72
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO36'",
+      "items": [
+        {
+          "description": "Label 'GPIO36'",
+          "uuid": "a284115b-bf21-4568-887f-0499f53b496c",
+          "x": 50.8,
+          "y": 48.26
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 48.26
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO39'",
+      "items": [
+        {
+          "description": "Label 'GPIO39'",
+          "uuid": "073df5e7-24a3-41c9-b692-52b5b640d8a3",
+          "x": 50.8,
+          "y": 50.8
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 50.8
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO34'",
+      "items": [
+        {
+          "description": "Label 'GPIO34'",
+          "uuid": "94178864-90e7-4681-b6cc-a8b36ab03f07",
+          "x": 50.8,
+          "y": 53.34
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 53.34
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO35'",
+      "items": [
+        {
+          "description": "Label 'GPIO35'",
+          "uuid": "bbc89c2e-b50b-4cd7-89c7-c03f5fe5fbc6",
+          "x": 50.8,
+          "y": 55.88
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 55.88
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO12'",
+      "items": [
+        {
+          "description": "Label 'GPIO12'",
+          "uuid": "2c61fb9b-40f0-429d-b7b8-a949516f99aa",
+          "x": 50.8,
+          "y": 73.66
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 73.66
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO1_TX'",
+      "items": [
+        {
+          "description": "Label 'GPIO1_TX'",
+          "uuid": "2914ee5e-0743-40e2-a1d0-c4d9536dcd74",
+          "x": 50.8,
+          "y": 127.0
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 127.0
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO3_RX'",
+      "items": [
+        {
+          "description": "Label 'GPIO3_RX'",
+          "uuid": "18ffba9b-f81e-41d0-a339-8e22142f7ce9",
+          "x": 50.8,
+          "y": 129.54
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 129.54
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO5'",
+      "items": [
+        {
+          "description": "Label 'GPIO5'",
+          "uuid": "7ca1f4e0-3c62-4ba7-ab83-20ad310b1035",
+          "x": 50.8,
+          "y": 139.7
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 139.7
+    },
+    {
+      "description": "Label connected to only one pin: Label 'GPIO15_DHT'",
+      "items": [
+        {
+          "description": "Label 'GPIO15_DHT'",
+          "uuid": "e3a46aea-1b94-4e05-ac76-af64e876d617",
+          "x": 50.8,
+          "y": 152.4
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 50.8,
+      "y": 152.4
+    },
+    {
+      "description": "Pins of type Tri-state and Power input are connected: Symbol U1 Pin 9 [A7, Tri-state, Line]",
+      "items": [
+        {
+          "description": "Symbol U1 Pin 9 [A7, Tri-state, Line]",
+          "uuid": "ab421630-831c-461d-8093-ae302f48fcf2",
+          "x": 139.7,
+          "y": 68.58
+        },
+        {
+          "description": "Symbol #PWR024 Pin 1 [Power input, Line]",
+          "uuid": "de5f52c6-a29f-49a0-a8a9-ec367c13de25",
+          "x": 134.62,
+          "y": 76.2
+        }
+      ],
+      "rule": "pin_to_pin",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 139.7,
+      "y": 68.58
+    },
+    {
+      "description": "Pins of type Tri-state and Power input are connected: Symbol U2 Pin 9 [A7, Tri-state, Line]",
+      "items": [
+        {
+          "description": "Symbol U2 Pin 9 [A7, Tri-state, Line]",
+          "uuid": "888a7995-76db-4d14-99ac-9ef1affc8699",
+          "x": 139.7,
+          "y": 144.78
+        },
+        {
+          "description": "Symbol #PWR025 Pin 1 [Power input, Line]",
+          "uuid": "11f7bd24-e2d1-4d01-a98c-9e6395db1f52",
+          "x": 134.62,
+          "y": 152.4
+        }
+      ],
+      "rule": "pin_to_pin",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 139.7,
+      "y": 144.78
+    },
+    {
+      "description": "Label connected to only one pin: Label 'PANEL_D_VERIFY'",
+      "items": [
+        {
+          "description": "Label 'PANEL_D_VERIFY'",
+          "uuid": "ae095897-ea2a-4672-bf46-6f89cfd3bf04",
+          "x": 170.18,
+          "y": 139.7
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 170.18,
+      "y": 139.7
+    },
+    {
+      "description": "Label connected to only one pin: Label 'BUZZ_5V'",
+      "items": [
+        {
+          "description": "Label 'BUZZ_5V'",
+          "uuid": "ec2deed9-965e-4e7a-a512-eab2aeb07be9",
+          "x": 170.18,
+          "y": 142.24
+        }
+      ],
+      "rule": "isolated_pin_label",
+      "severity": "warning",
+      "sheet": "/",
+      "x": 170.18,
+      "y": 142.24
+    }
+  ],
+  "warnings": 14
+}

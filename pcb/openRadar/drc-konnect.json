@@ -1,0 +1,3621 @@
+{
+  "violations": [
+    {
+      "severity": "warning",
+      "description": "Silkscreen clearance",
+      "rule": "silk_overlap",
+      "pos": {
+        "x": 104.0,
+        "y": 130.62
+      },
+      "items": [
+        {
+          "description": "Reference field of J10",
+          "pos": {
+            "x": 104.0,
+            "y": 130.62
+          },
+          "uuid": "a858932e-6db7-4dcf-8056-6d9e88056d4c",
+          "ownership_status": "resolved",
+          "item_kind": "property",
+          "layer": "F.SilkS",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J10",
+            "uuid": "69d7079d-7c87-41fa-b765-c2650fd57a66"
+          }
+        },
+        {
+          "description": "Segment of J7 on F.Silkscreen",
+          "pos": {
+            "x": 102.62,
+            "y": 130.46
+          },
+          "uuid": "b1d18e8e-733f-4dfe-b273-2e0b0f7a7292",
+          "ownership_status": "resolved",
+          "item_kind": "fp_line",
+          "layer": "F.SilkS",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J7",
+            "uuid": "64fa4948-4ff9-4f84-a3d3-53b87d00b1b6"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Silkscreen clearance",
+      "rule": "silk_overlap",
+      "pos": {
+        "x": 102.62,
+        "y": 121.0
+      },
+      "items": [
+        {
+          "description": "Segment of J6 on F.Silkscreen",
+          "pos": {
+            "x": 102.62,
+            "y": 121.0
+          },
+          "uuid": "0a97aca0-a8cd-456b-b7de-7714714c4d21",
+          "ownership_status": "resolved",
+          "item_kind": "fp_line",
+          "layer": "F.SilkS",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J6",
+            "uuid": "52ebb5b4-7338-47f6-afd3-41a52a4f4412"
+          }
+        },
+        {
+          "description": "Reference field of J7",
+          "pos": {
+            "x": 104.0,
+            "y": 121.62
+          },
+          "uuid": "ad8777f6-7e63-4bf2-9cb9-c32de2cff61c",
+          "ownership_status": "resolved",
+          "item_kind": "property",
+          "layer": "F.SilkS",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J7",
+            "uuid": "64fa4948-4ff9-4f84-a3d3-53b87d00b1b6"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Silkscreen clipped by solder mask",
+      "rule": "silk_over_copper",
+      "pos": {
+        "x": 170.75,
+        "y": 132.5
+      },
+      "items": [
+        {
+          "description": "Reference field of C2",
+          "pos": {
+            "x": 170.75,
+            "y": 132.5
+          },
+          "uuid": "13166894-27d7-4a09-a7c2-0c4e3ae27e8b",
+          "ownership_status": "resolved",
+          "item_kind": "property",
+          "layer": "F.SilkS",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C2",
+            "uuid": "cfcf7fda-0761-403e-bd29-d3a02533f71c"
+          }
+        },
+        {
+          "description": "PTH pad 11 [unconnected-(U2-B7-Pad11)] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 131.86
+          },
+          "uuid": "906577fa-c158-4536-94b8-e5f018619b99",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    }
+  ],
+  "unconnected_items": [
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 108.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/IN_R1] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 108.0
+          },
+          "uuid": "f82ad871-425d-4566-adf1-92820e11e523",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/IN_R1] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 111.54
+          },
+          "uuid": "22609c10-d408-4698-b190-7d12fdd34fbd",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 119.62
+      },
+      "items": [
+        {
+          "description": "PTH pad 4 [/SCL] of J6",
+          "pos": {
+            "x": 104.0,
+            "y": 119.62
+          },
+          "uuid": "119118b5-4448-4f32-9893-5f1ce121f2cf",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J6",
+            "uuid": "52ebb5b4-7338-47f6-afd3-41a52a4f4412"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/SCL] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 110.54
+          },
+          "uuid": "da60d1ee-2262-4b0a-9797-db009839f5b2",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 117.08
+      },
+      "items": [
+        {
+          "description": "PTH pad 3 [/SDA] of J6",
+          "pos": {
+            "x": 104.0,
+            "y": 117.08
+          },
+          "uuid": "b71695ba-caa9-479c-82dc-a175500df4f5",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J6",
+            "uuid": "52ebb5b4-7338-47f6-afd3-41a52a4f4412"
+          }
+        },
+        {
+          "description": "PTH pad 5 [/SDA] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 118.16
+          },
+          "uuid": "136bfbbb-9b43-4f03-952e-76a28c292f08",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 120.7
+      },
+      "items": [
+        {
+          "description": "PTH pad 6 [/IN_G1] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 120.7
+          },
+          "uuid": "074c2632-51a8-422c-abec-3b90c3457f09",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 3 [/IN_G1] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 114.08
+          },
+          "uuid": "b6a2e7a3-51b2-46ae-b3c4-35dad1cb5a13",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 123.24
+      },
+      "items": [
+        {
+          "description": "PTH pad 7 [/IN_B1] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 123.24
+          },
+          "uuid": "79a4e82a-5128-4740-8a0e-71b58234f7e6",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 4 [/IN_B1] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 116.62
+          },
+          "uuid": "9d979303-6e03-4ca2-9f05-fb4c07e801cd",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 128.32
+      },
+      "items": [
+        {
+          "description": "PTH pad 9 [/IN_R2] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 128.32
+          },
+          "uuid": "c2a060a6-5171-4916-a489-55f1d4072bf3",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 5 [/IN_R2] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 119.16
+          },
+          "uuid": "0a8b1afd-fe88-4cf1-adf3-06913ca57a78",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 130.86
+      },
+      "items": [
+        {
+          "description": "PTH pad 10 [/IN_G2] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 130.86
+          },
+          "uuid": "b716a19b-7a91-4262-a3e9-64bd090cda0d",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 6 [/IN_G2] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 121.7
+          },
+          "uuid": "a455cb7e-70a3-4df2-8920-917f5bba619b",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 133.4
+      },
+      "items": [
+        {
+          "description": "PTH pad 11 [/IN_ROW_E] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 133.4
+          },
+          "uuid": "e12c22fa-4f71-4213-9e66-417b96d7ceaf",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 7 [/IN_ROW_E] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 124.24
+          },
+          "uuid": "7c656048-6a5b-4f46-92a4-62ce064c512c",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 163.0,
+        "y": 126.78
+      },
+      "items": [
+        {
+          "description": "PTH pad 8 [/BUZZ_GPIO2] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 126.78
+          },
+          "uuid": "dd9bfbde-c6e1-4d3e-9a8f-c60a3f036af4",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "Track [/BUZZ_GPIO2] on B.Cu, length 3.1000 mm",
+          "pos": {
+            "x": 137.4,
+            "y": 135.94
+          },
+          "uuid": "757c0380-eb29-4e94-94f1-8e00495ab390",
+          "ownership_status": "resolved",
+          "item_kind": "segment",
+          "layer": "B.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 138.48
+      },
+      "items": [
+        {
+          "description": "PTH pad 13 [/DHT_DATA] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 138.48
+          },
+          "uuid": "f19f357b-dcc3-4be8-bf44-983bc3ec48bb",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 3 [/DHT_DATA] of J10",
+          "pos": {
+            "x": 104.0,
+            "y": 138.08
+          },
+          "uuid": "4c3f4d04-b2b0-4f8b-b5c4-658dd30743ab",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J10",
+            "uuid": "69d7079d-7c87-41fa-b765-c2650fd57a66"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 143.0,
+        "y": 161.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/DHT_DATA] of R5",
+          "pos": {
+            "x": 143.0,
+            "y": 161.0
+          },
+          "uuid": "bab63040-c0b3-402a-aea3-b6d67b1467fb",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R5",
+            "uuid": "b9180286-c0bc-4dd3-b668-ae9caa7a9db3"
+          }
+        },
+        {
+          "description": "PTH pad 13 [/DHT_DATA] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 138.48
+          },
+          "uuid": "f19f357b-dcc3-4be8-bf44-983bc3ec48bb",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 114.54
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of J6",
+          "pos": {
+            "x": 104.0,
+            "y": 114.54
+          },
+          "uuid": "490debda-e175-4138-8024-513733d425c6",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J6",
+            "uuid": "52ebb5b4-7338-47f6-afd3-41a52a4f4412"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of J7",
+          "pos": {
+            "x": 104.0,
+            "y": 126.54
+          },
+          "uuid": "e1ea120e-ee70-48fe-a632-0c2df302cf1e",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J7",
+            "uuid": "64fa4948-4ff9-4f84-a3d3-53b87d00b1b6"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 126.54
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of J7",
+          "pos": {
+            "x": 104.0,
+            "y": 126.54
+          },
+          "uuid": "e1ea120e-ee70-48fe-a632-0c2df302cf1e",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J7",
+            "uuid": "64fa4948-4ff9-4f84-a3d3-53b87d00b1b6"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of J10",
+          "pos": {
+            "x": 104.0,
+            "y": 135.54
+          },
+          "uuid": "b3b04ecd-ac08-4e61-b9b8-dfcbcab92acb",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J10",
+            "uuid": "69d7079d-7c87-41fa-b765-c2650fd57a66"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 135.54
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of J10",
+          "pos": {
+            "x": 104.0,
+            "y": 135.54
+          },
+          "uuid": "b3b04ecd-ac08-4e61-b9b8-dfcbcab92acb",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J10",
+            "uuid": "69d7079d-7c87-41fa-b765-c2650fd57a66"
+          }
+        },
+        {
+          "description": "PTH pad 14 [/GND] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 141.02
+          },
+          "uuid": "59797125-33b0-4c2f-9c29-9a30ebf7138d",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 109.0,
+        "y": 151.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of J4",
+          "pos": {
+            "x": 109.0,
+            "y": 151.0
+          },
+          "uuid": "787c3d5d-c907-4446-9528-d98115ad8cce",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J4",
+            "uuid": "8a8badd0-360f-4879-b6de-ece54c8eace0"
+          }
+        },
+        {
+          "description": "PTH pad 14 [/GND] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 141.02
+          },
+          "uuid": "59797125-33b0-4c2f-9c29-9a30ebf7138d",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 141.02
+      },
+      "items": [
+        {
+          "description": "PTH pad 14 [/GND] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 141.02
+          },
+          "uuid": "5c3e31a2-2348-4e8e-a016-c0097c188f0e",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 14 [/GND] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 141.02
+          },
+          "uuid": "59797125-33b0-4c2f-9c29-9a30ebf7138d",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 146.0,
+        "y": 131.86
+      },
+      "items": [
+        {
+          "description": "PTH pad 10 [/GND] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 131.86
+          },
+          "uuid": "95736fc0-dbbd-4609-aabe-c6c233fbd92f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of R1",
+          "pos": {
+            "x": 150.62,
+            "y": 141.0
+          },
+          "uuid": "54fb99c4-09d3-456b-982d-e049d01584c5",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R1",
+            "uuid": "9eabd0e3-7b88-4fb0-8a00-e91a35d695af"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 146.0,
+        "y": 131.86
+      },
+      "items": [
+        {
+          "description": "PTH pad 10 [/GND] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 131.86
+          },
+          "uuid": "95736fc0-dbbd-4609-aabe-c6c233fbd92f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 14 [/GND] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 141.02
+          },
+          "uuid": "5c3e31a2-2348-4e8e-a016-c0097c188f0e",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 146.0,
+        "y": 131.86
+      },
+      "items": [
+        {
+          "description": "PTH pad 10 [/GND] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 131.86
+          },
+          "uuid": "95736fc0-dbbd-4609-aabe-c6c233fbd92f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 19 [/GND] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 111.54
+          },
+          "uuid": "9e8d5e0a-fe4e-4b70-9246-46c60dc850e9",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 150.62,
+        "y": 141.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of R1",
+          "pos": {
+            "x": 150.62,
+            "y": 141.0
+          },
+          "uuid": "54fb99c4-09d3-456b-982d-e049d01584c5",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R1",
+            "uuid": "9eabd0e3-7b88-4fb0-8a00-e91a35d695af"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of R2",
+          "pos": {
+            "x": 150.62,
+            "y": 146.0
+          },
+          "uuid": "aff3f208-f6ae-4543-8003-ea7d721c3d63",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R2",
+            "uuid": "58523dbb-e57a-4b40-9de6-95f9260b9100"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 150.62,
+        "y": 141.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of R1",
+          "pos": {
+            "x": 150.62,
+            "y": 141.0
+          },
+          "uuid": "54fb99c4-09d3-456b-982d-e049d01584c5",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R1",
+            "uuid": "9eabd0e3-7b88-4fb0-8a00-e91a35d695af"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of C1",
+          "pos": {
+            "x": 156.5,
+            "y": 135.0
+          },
+          "uuid": "c5ab76f6-5e87-487a-b619-6b8d7f17a451",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C1",
+            "uuid": "8196175b-d596-4ea0-a7b6-735df9b171d9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 150.62,
+        "y": 146.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of R2",
+          "pos": {
+            "x": 150.62,
+            "y": 146.0
+          },
+          "uuid": "aff3f208-f6ae-4543-8003-ea7d721c3d63",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R2",
+            "uuid": "58523dbb-e57a-4b40-9de6-95f9260b9100"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of R3",
+          "pos": {
+            "x": 150.62,
+            "y": 151.0
+          },
+          "uuid": "cff4eb5c-6edc-4719-8a07-c392e6c2deb7",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R3",
+            "uuid": "7bece29c-7b1f-473d-93c5-5ab3e6a92e7c"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 150.62,
+        "y": 151.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of R3",
+          "pos": {
+            "x": 150.62,
+            "y": 151.0
+          },
+          "uuid": "cff4eb5c-6edc-4719-8a07-c392e6c2deb7",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R3",
+            "uuid": "7bece29c-7b1f-473d-93c5-5ab3e6a92e7c"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of C3",
+          "pos": {
+            "x": 165.0,
+            "y": 149.0
+          },
+          "uuid": "8686fecf-5f53-46b8-99b8-3334142554ee",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C3",
+            "uuid": "edd13388-8f57-47b9-a0c8-e6d441f89c37"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 156.5,
+        "y": 135.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of C1",
+          "pos": {
+            "x": 156.5,
+            "y": 135.0
+          },
+          "uuid": "c5ab76f6-5e87-487a-b619-6b8d7f17a451",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C1",
+            "uuid": "8196175b-d596-4ea0-a7b6-735df9b171d9"
+          }
+        },
+        {
+          "description": "PTH pad 10 [/GND] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 131.86
+          },
+          "uuid": "830ba441-4b1c-4120-b8c1-86fb92d14dea",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 165.0,
+        "y": 164.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of J5",
+          "pos": {
+            "x": 165.0,
+            "y": 164.0
+          },
+          "uuid": "c3683af2-8033-4b90-94e2-b4814dd6c29c",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J5",
+            "uuid": "241b340d-7c1f-49fe-b324-99232aef7004"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/GND] of C3",
+          "pos": {
+            "x": 165.0,
+            "y": 149.0
+          },
+          "uuid": "8686fecf-5f53-46b8-99b8-3334142554ee",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C3",
+            "uuid": "edd13388-8f57-47b9-a0c8-e6d441f89c37"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 170.62,
+        "y": 111.54
+      },
+      "items": [
+        {
+          "description": "PTH pad 19 [/GND] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 111.54
+          },
+          "uuid": "6e6ecf68-0e27-4b9d-81c4-406eaee9e0fa",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 19 [/GND] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 111.54
+          },
+          "uuid": "9e8d5e0a-fe4e-4b70-9246-46c60dc850e9",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 172.0,
+        "y": 135.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of C2",
+          "pos": {
+            "x": 172.0,
+            "y": 135.0
+          },
+          "uuid": "8070a9ba-df68-472a-b11b-45c18a18ab88",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C2",
+            "uuid": "cfcf7fda-0761-403e-bd29-d3a02533f71c"
+          }
+        },
+        {
+          "description": "PTH pad 4 [/GND] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 134.54
+          },
+          "uuid": "25c5e7b1-58bc-43e2-a3c4-bca1ae8e7fd3",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 172.0,
+        "y": 135.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/GND] of C2",
+          "pos": {
+            "x": 172.0,
+            "y": 135.0
+          },
+          "uuid": "8070a9ba-df68-472a-b11b-45c18a18ab88",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C2",
+            "uuid": "cfcf7fda-0761-403e-bd29-d3a02533f71c"
+          }
+        },
+        {
+          "description": "PTH pad 10 [/GND] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 131.86
+          },
+          "uuid": "830ba441-4b1c-4120-b8c1-86fb92d14dea",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 180.54,
+        "y": 144.7
+      },
+      "items": [
+        {
+          "description": "PTH pad 12 [/GND] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 144.7
+          },
+          "uuid": "941a16ab-342e-4338-bd5b-96337a03ac62",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        },
+        {
+          "description": "PTH pad 4 [/GND] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 134.54
+          },
+          "uuid": "25c5e7b1-58bc-43e2-a3c4-bca1ae8e7fd3",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 180.54,
+        "y": 149.78
+      },
+      "items": [
+        {
+          "description": "PTH pad 16 [/GND] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 149.78
+          },
+          "uuid": "d7f388b7-4089-4a09-bdbf-f899d98298de",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        },
+        {
+          "description": "PTH pad 12 [/GND] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 144.7
+          },
+          "uuid": "941a16ab-342e-4338-bd5b-96337a03ac62",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 112.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V3V3] of J6",
+          "pos": {
+            "x": 104.0,
+            "y": 112.0
+          },
+          "uuid": "0e399d60-5669-4b7e-9418-bc274c8f978c",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J6",
+            "uuid": "52ebb5b4-7338-47f6-afd3-41a52a4f4412"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V3V3] of J10",
+          "pos": {
+            "x": 104.0,
+            "y": 133.0
+          },
+          "uuid": "be2f6c9c-e4d7-4cfa-aa83-c24fe8bfc0e3",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J10",
+            "uuid": "69d7079d-7c87-41fa-b765-c2650fd57a66"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 137.4,
+        "y": 143.56
+      },
+      "items": [
+        {
+          "description": "PTH pad 15 [/V3V3] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 143.56
+          },
+          "uuid": "32963a4a-6dba-4b66-be87-5e159c411716",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V3V3] of J10",
+          "pos": {
+            "x": 104.0,
+            "y": 133.0
+          },
+          "uuid": "be2f6c9c-e4d7-4cfa-aa83-c24fe8bfc0e3",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J10",
+            "uuid": "69d7079d-7c87-41fa-b765-c2650fd57a66"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 150.62,
+        "y": 156.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/V3V3] of R4",
+          "pos": {
+            "x": 150.62,
+            "y": 156.0
+          },
+          "uuid": "897a27aa-3f8c-402f-abfa-2aae4b97ed21",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R4",
+            "uuid": "cf76b195-a274-4cca-b850-0161b9173161"
+          }
+        },
+        {
+          "description": "PTH pad 15 [/V3V3] of J9",
+          "pos": {
+            "x": 137.4,
+            "y": 143.56
+          },
+          "uuid": "32963a4a-6dba-4b66-be87-5e159c411716",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J9",
+            "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 150.62,
+        "y": 161.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/V3V3] of R5",
+          "pos": {
+            "x": 150.62,
+            "y": 161.0
+          },
+          "uuid": "19f04aa8-2e1a-4f4d-ae42-56fb5a408abb",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R5",
+            "uuid": "b9180286-c0bc-4dd3-b668-ae9caa7a9db3"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/V3V3] of R4",
+          "pos": {
+            "x": 150.62,
+            "y": 156.0
+          },
+          "uuid": "897a27aa-3f8c-402f-abfa-2aae4b97ed21",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R4",
+            "uuid": "cf76b195-a274-4cca-b850-0161b9173161"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 124.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5] of J7",
+          "pos": {
+            "x": 104.0,
+            "y": 124.0
+          },
+          "uuid": "261bcbe4-6376-4661-b661-b7f6cd0f4859",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J7",
+            "uuid": "64fa4948-4ff9-4f84-a3d3-53b87d00b1b6"
+          }
+        },
+        {
+          "description": "PTH pad 15 [/V5] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 143.56
+          },
+          "uuid": "c7551a0a-3402-4f2a-99d2-d67eb1bbc951",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 143.56
+      },
+      "items": [
+        {
+          "description": "PTH pad 15 [/V5] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 143.56
+          },
+          "uuid": "c7551a0a-3402-4f2a-99d2-d67eb1bbc951",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/V5] of F1",
+          "pos": {
+            "x": 126.3,
+            "y": 159.0
+          },
+          "uuid": "92f24cb2-4ba2-49e9-831c-2749fa48cc34",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "F1",
+            "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 131.5,
+        "y": 159.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 2 [/V5] of F1",
+          "pos": {
+            "x": 131.5,
+            "y": 159.0
+          },
+          "uuid": "f3470835-0432-4f2f-9b6d-204f2b835e48",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "F1",
+            "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/V5] of F1",
+          "pos": {
+            "x": 126.3,
+            "y": 159.0
+          },
+          "uuid": "92f24cb2-4ba2-49e9-831c-2749fa48cc34",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "F1",
+            "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 109.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 20 [/V5] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 109.0
+          },
+          "uuid": "b4ddfe02-3ae2-42f2-8fac-a7dd2067d502",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V5] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 109.0
+          },
+          "uuid": "c376a767-f5e5-4ebc-835f-a694dcc53e74",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 154.0,
+        "y": 135.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5] of C1",
+          "pos": {
+            "x": 154.0,
+            "y": 135.0
+          },
+          "uuid": "243f2495-4898-46e3-9ac4-2bae9b4802c7",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C1",
+            "uuid": "8196175b-d596-4ea0-a7b6-735df9b171d9"
+          }
+        },
+        {
+          "description": "PTH pad 20 [/V5] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 109.0
+          },
+          "uuid": "b4ddfe02-3ae2-42f2-8fac-a7dd2067d502",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 160.0,
+        "y": 149.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5] of C3",
+          "pos": {
+            "x": 160.0,
+            "y": 149.0
+          },
+          "uuid": "886a0630-9940-4ed0-8b83-45cdf50847a1",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C3",
+            "uuid": "edd13388-8f57-47b9-a0c8-e6d441f89c37"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V5] of C1",
+          "pos": {
+            "x": 154.0,
+            "y": 135.0
+          },
+          "uuid": "243f2495-4898-46e3-9ac4-2bae9b4802c7",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C1",
+            "uuid": "8196175b-d596-4ea0-a7b6-735df9b171d9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 160.0,
+        "y": 164.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5] of J5",
+          "pos": {
+            "x": 160.0,
+            "y": 164.0
+          },
+          "uuid": "3cdb4f2a-f591-4621-8214-1c8db36a9734",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J5",
+            "uuid": "241b340d-7c1f-49fe-b324-99232aef7004"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V5] of C3",
+          "pos": {
+            "x": 160.0,
+            "y": 149.0
+          },
+          "uuid": "886a0630-9940-4ed0-8b83-45cdf50847a1",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C3",
+            "uuid": "edd13388-8f57-47b9-a0c8-e6d441f89c37"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 160.0,
+        "y": 164.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5] of J5",
+          "pos": {
+            "x": 160.0,
+            "y": 164.0
+          },
+          "uuid": "3cdb4f2a-f591-4621-8214-1c8db36a9734",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J5",
+            "uuid": "241b340d-7c1f-49fe-b324-99232aef7004"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/V5] of F1",
+          "pos": {
+            "x": 131.5,
+            "y": 159.0
+          },
+          "uuid": "f3470835-0432-4f2f-9b6d-204f2b835e48",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "F1",
+            "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 163.0,
+        "y": 109.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 109.0
+          },
+          "uuid": "55b8a69f-dd6a-4f6b-b160-0bda91566fef",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 20 [/V5] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 109.0
+          },
+          "uuid": "b4ddfe02-3ae2-42f2-8fac-a7dd2067d502",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 169.5,
+        "y": 135.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5] of C2",
+          "pos": {
+            "x": 169.5,
+            "y": 135.0
+          },
+          "uuid": "2b9995c2-9c1b-4e6a-bd61-219e2b636374",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C2",
+            "uuid": "cfcf7fda-0761-403e-bd29-d3a02533f71c"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V5] of C1",
+          "pos": {
+            "x": 154.0,
+            "y": 135.0
+          },
+          "uuid": "243f2495-4898-46e3-9ac4-2bae9b4802c7",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "C1",
+            "uuid": "8196175b-d596-4ea0-a7b6-735df9b171d9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 170.62,
+        "y": 109.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 20 [/V5] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 109.0
+          },
+          "uuid": "665bcb5a-3c43-402a-b334-4db79fa33c9e",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V5] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 109.0
+          },
+          "uuid": "55b8a69f-dd6a-4f6b-b160-0bda91566fef",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 114.08
+      },
+      "items": [
+        {
+          "description": "PTH pad 18 [/OUT_R1] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 114.08
+          },
+          "uuid": "f951b000-4152-4fa5-aadf-45a0844dd099",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/OUT_R1] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 132.0
+          },
+          "uuid": "58d13d4d-656c-4dbb-8223-32094c97c542",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 116.62
+      },
+      "items": [
+        {
+          "description": "PTH pad 17 [/OUT_G1] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 116.62
+          },
+          "uuid": "e3842ec9-5e56-4caf-be87-aab9ba1c5649",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/OUT_G1] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 132.0
+          },
+          "uuid": "950773ca-9fcf-41df-bc04-2f420ba8d3e2",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 119.16
+      },
+      "items": [
+        {
+          "description": "PTH pad 16 [/OUT_B1] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 119.16
+          },
+          "uuid": "d3ecb661-9572-4889-bcc7-2be38792fa7f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 3 [/OUT_B1] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 134.54
+          },
+          "uuid": "3ed27b97-55c4-4b45-85b7-2fc35f308f3d",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 121.7
+      },
+      "items": [
+        {
+          "description": "PTH pad 15 [/OUT_R2] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 121.7
+          },
+          "uuid": "e21ebc41-3f50-4e83-bc7f-7976869c5e6f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 5 [/OUT_R2] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 137.08
+          },
+          "uuid": "2b5f9412-17a5-44ab-8e7b-912134ddf1e2",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 124.24
+      },
+      "items": [
+        {
+          "description": "PTH pad 14 [/OUT_G2] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 124.24
+          },
+          "uuid": "5f9e72c7-cef5-44ad-8c38-c7c24befcaa4",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 6 [/OUT_G2] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 137.08
+          },
+          "uuid": "941a1075-4748-4b21-afc6-38c1c017ee65",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 126.78
+      },
+      "items": [
+        {
+          "description": "PTH pad 13 [/OUT_B2] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 126.78
+          },
+          "uuid": "ca591d9c-61cf-4f18-936d-0d416dbbc77f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 7 [/OUT_B2] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 139.62
+          },
+          "uuid": "e2732c54-0783-4a7e-87f9-d69a6f874a20",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 170.62,
+        "y": 126.78
+      },
+      "items": [
+        {
+          "description": "PTH pad 13 [/OUT_ROW_E] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 126.78
+          },
+          "uuid": "7d0ff464-9eb1-49f3-9c1a-ca8d64137128",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 8 [/OUT_ROW_E] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 139.62
+          },
+          "uuid": "29ba9a74-4c6d-4032-ab4e-cfb525a33837",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 129.32
+      },
+      "items": [
+        {
+          "description": "PTH pad 12 [/OUT_ROW_A] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 129.32
+          },
+          "uuid": "9856350a-2ac7-419b-8439-45db7d233fd7",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 9 [/OUT_ROW_A] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 142.16
+          },
+          "uuid": "468972c2-26df-482f-833b-068d586e2b7d",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 153.62,
+        "y": 131.86
+      },
+      "items": [
+        {
+          "description": "PTH pad 11 [/OUT_ROW_B] of U1",
+          "pos": {
+            "x": 153.62,
+            "y": 131.86
+          },
+          "uuid": "a083bba6-7c53-4016-bf8f-e66a802bcb98",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        },
+        {
+          "description": "PTH pad 10 [/OUT_ROW_B] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 142.16
+          },
+          "uuid": "6c0d75f2-a735-4d06-9982-6f716a239e88",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 170.62,
+        "y": 114.08
+      },
+      "items": [
+        {
+          "description": "PTH pad 18 [/OUT_ROW_C] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 114.08
+          },
+          "uuid": "a4e6c90b-bb73-4687-b4ac-081bb33fcf58",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 11 [/OUT_ROW_C] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 144.7
+          },
+          "uuid": "add3c379-6bb2-4146-8e1c-8dc9283a98f4",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 170.62,
+        "y": 119.16
+      },
+      "items": [
+        {
+          "description": "PTH pad 16 [/OUT_CLK] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 119.16
+          },
+          "uuid": "3e9a61fc-857f-4cb4-b244-ce61b5defcfe",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 13 [/OUT_CLK] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 147.24
+          },
+          "uuid": "c5017383-eeef-4418-92a2-a1af632fad17",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 170.62,
+        "y": 121.7
+      },
+      "items": [
+        {
+          "description": "PTH pad 15 [/OUT_LAT] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 121.7
+          },
+          "uuid": "36932497-9117-4ee7-af74-a411b969a06a",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 14 [/OUT_LAT] of J3",
+          "pos": {
+            "x": 180.54,
+            "y": 147.24
+          },
+          "uuid": "93e3d61a-eeb9-4abb-997c-a88813f11aac",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 170.62,
+        "y": 124.24
+      },
+      "items": [
+        {
+          "description": "PTH pad 14 [/OUT_OE] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 124.24
+          },
+          "uuid": "75e8f995-7539-47a9-8f1c-9f5051470229",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        },
+        {
+          "description": "PTH pad 15 [/OUT_OE] of J3",
+          "pos": {
+            "x": 178.0,
+            "y": 149.78
+          },
+          "uuid": "81c183b5-2926-41fe-bf5f-0d3df5d66f89",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J3",
+            "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 143.0,
+        "y": 146.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/UNUSED_2] of R2",
+          "pos": {
+            "x": 143.0,
+            "y": 146.0
+          },
+          "uuid": "6798b593-ddc0-4936-9f81-d7f28bc7a20f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R2",
+            "uuid": "58523dbb-e57a-4b40-9de6-95f9260b9100"
+          }
+        },
+        {
+          "description": "PTH pad 9 [/UNUSED_2] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 129.32
+          },
+          "uuid": "d4ea857f-68b3-498e-aa0c-2a6b9587fb2e",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 129.08
+      },
+      "items": [
+        {
+          "description": "PTH pad 3 [Net-(J7-Pin_3)] of J7",
+          "pos": {
+            "x": 104.0,
+            "y": 129.08
+          },
+          "uuid": "7196b6ab-48cd-47a1-b9e8-ab7be617e2ca",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J7",
+            "uuid": "64fa4948-4ff9-4f84-a3d3-53b87d00b1b6"
+          }
+        },
+        {
+          "description": "PTH pad 12 [Net-(J7-Pin_3)] of U2",
+          "pos": {
+            "x": 170.62,
+            "y": 129.32
+          },
+          "uuid": "0891cfb1-1434-45c7-97d9-48a3616e064f",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 120.7
+      },
+      "items": [
+        {
+          "description": "PTH pad 6 [/IN_B2] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 120.7
+          },
+          "uuid": "7e46d0f6-cb62-4497-bbd5-06de8db0b430",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 7 [/IN_B2] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 124.24
+          },
+          "uuid": "995cabad-caa9-4f06-bc5b-f2ccf47551b7",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 123.24
+      },
+      "items": [
+        {
+          "description": "PTH pad 7 [/IN_ROW_A] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 123.24
+          },
+          "uuid": "70b13830-7e0e-49af-8d2c-bb203dff332b",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 8 [/IN_ROW_A] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 126.78
+          },
+          "uuid": "b002db8d-a62d-45e3-8c24-75b6a0da9e70",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 125.78
+      },
+      "items": [
+        {
+          "description": "PTH pad 8 [/IN_ROW_B] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 125.78
+          },
+          "uuid": "3b1e4722-9c1a-40d4-a4f8-365de020fb29",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 9 [/IN_ROW_B] of U1",
+          "pos": {
+            "x": 146.0,
+            "y": 129.32
+          },
+          "uuid": "d5f7be7a-86c1-47d5-ad26-58190197f3d0",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U1",
+            "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 104.0,
+        "y": 151.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5_INPUT] of J4",
+          "pos": {
+            "x": 104.0,
+            "y": 151.0
+          },
+          "uuid": "69b3f34f-abdb-4547-902b-d99b53d0540e",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J4",
+            "uuid": "8a8badd0-360f-4879-b6de-ece54c8eace0"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V5_INPUT] of F1",
+          "pos": {
+            "x": 111.0,
+            "y": 159.0
+          },
+          "uuid": "a704435e-f7ba-4606-9f33-58114ca0e482",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "F1",
+            "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 111.0,
+        "y": 159.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/V5_INPUT] of F1",
+          "pos": {
+            "x": 111.0,
+            "y": 159.0
+          },
+          "uuid": "a704435e-f7ba-4606-9f33-58114ca0e482",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "F1",
+            "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/V5_INPUT] of F1",
+          "pos": {
+            "x": 116.2,
+            "y": 159.0
+          },
+          "uuid": "9437dc64-f8c5-4050-9937-f753319cbc41",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "F1",
+            "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 143.0,
+        "y": 141.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/UNUSED_D] of R1",
+          "pos": {
+            "x": 143.0,
+            "y": 141.0
+          },
+          "uuid": "be0156a9-7990-4bb9-9cc5-520d9ccbc8c9",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R1",
+            "uuid": "9eabd0e3-7b88-4fb0-8a00-e91a35d695af"
+          }
+        },
+        {
+          "description": "PTH pad 3 [/UNUSED_D] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 114.08
+          },
+          "uuid": "71242a38-8eac-4590-a696-68b1ffb3fc60",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 138.48
+      },
+      "items": [
+        {
+          "description": "PTH pad 13 [/IN_OE] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 138.48
+          },
+          "uuid": "c1e55d74-7912-47da-977c-cbf829c9412c",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 1 [/IN_OE] of R4",
+          "pos": {
+            "x": 143.0,
+            "y": 156.0
+          },
+          "uuid": "0e14755c-39f2-4670-a885-92e2cc7a7235",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R4",
+            "uuid": "cf76b195-a274-4cca-b850-0161b9173161"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 143.0,
+        "y": 156.0
+      },
+      "items": [
+        {
+          "description": "PTH pad 1 [/IN_OE] of R4",
+          "pos": {
+            "x": 143.0,
+            "y": 156.0
+          },
+          "uuid": "0e14755c-39f2-4670-a885-92e2cc7a7235",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "R4",
+            "uuid": "cf76b195-a274-4cca-b850-0161b9173161"
+          }
+        },
+        {
+          "description": "PTH pad 6 [/IN_OE] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 121.7
+          },
+          "uuid": "5ca02a58-9538-47ab-80f7-868dbb17e7c4",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 128.32
+      },
+      "items": [
+        {
+          "description": "PTH pad 9 [/IN_ROW_C] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 128.32
+          },
+          "uuid": "49d293c8-b0ff-490f-b4a6-fe74974c40db",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 2 [/IN_ROW_C] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 111.54
+          },
+          "uuid": "07a46e06-be9f-45e0-8bbc-098f936754cd",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 130.86
+      },
+      "items": [
+        {
+          "description": "PTH pad 10 [/IN_CLK] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 130.86
+          },
+          "uuid": "5c520187-2e6c-439b-9daa-382e47e560d3",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 4 [/IN_CLK] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 116.62
+          },
+          "uuid": "80cce931-3509-4891-b72a-3aa3ef5429ac",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "error",
+      "description": "Missing connection between items",
+      "rule": "unconnected_items",
+      "pos": {
+        "x": 112.0,
+        "y": 133.4
+      },
+      "items": [
+        {
+          "description": "PTH pad 11 [/IN_LAT] of J8",
+          "pos": {
+            "x": 112.0,
+            "y": 133.4
+          },
+          "uuid": "8da41383-949a-4313-9162-ddc18a0afc43",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "J8",
+            "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e"
+          }
+        },
+        {
+          "description": "PTH pad 5 [/IN_LAT] of U2",
+          "pos": {
+            "x": 163.0,
+            "y": 119.16
+          },
+          "uuid": "215ea94e-94d4-49ec-8594-a2c5deac0fc5",
+          "ownership_status": "resolved",
+          "item_kind": "pad",
+          "owner": {
+            "kind": "footprint",
+            "reference": "U2",
+            "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18"
+          }
+        }
+      ]
+    }
+  ],
+  "schematic_parity": [
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 154.0,
+        "y": 135.0
+      },
+      "items": [
+        {
+          "description": "Footprint C1",
+          "pos": {
+            "x": 154.0,
+            "y": 135.0
+          },
+          "uuid": "8196175b-d596-4ea0-a7b6-735df9b171d9",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Unpolarized capacitor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 169.5,
+        "y": 135.0
+      },
+      "items": [
+        {
+          "description": "Footprint C2",
+          "pos": {
+            "x": 169.5,
+            "y": 135.0
+          },
+          "uuid": "cfcf7fda-0761-403e-bd29-d3a02533f71c",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Polarized capacitor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 160.0,
+        "y": 149.0
+      },
+      "items": [
+        {
+          "description": "Footprint C3",
+          "pos": {
+            "x": 160.0,
+            "y": 149.0
+          },
+          "uuid": "edd13388-8f57-47b9-a0c8-e6d441f89c37",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Fuse')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 111.0,
+        "y": 159.0
+      },
+      "items": [
+        {
+          "description": "Footprint F1",
+          "pos": {
+            "x": 111.0,
+            "y": 159.0
+          },
+          "uuid": "e506e996-09cf-4ec2-ac49-de29396a8d5d",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, double row, 02x08, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 178.0,
+        "y": 132.0
+      },
+      "items": [
+        {
+          "description": "Footprint J3",
+          "pos": {
+            "x": 178.0,
+            "y": 132.0
+          },
+          "uuid": "42104d7b-a199-4bab-a43b-ea7f8c2cd515",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 104.0,
+        "y": 151.0
+      },
+      "items": [
+        {
+          "description": "Footprint J4",
+          "pos": {
+            "x": 104.0,
+            "y": 151.0
+          },
+          "uuid": "8a8badd0-360f-4879-b6de-ece54c8eace0",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 160.0,
+        "y": 164.0
+      },
+      "items": [
+        {
+          "description": "Footprint J5",
+          "pos": {
+            "x": 160.0,
+            "y": 164.0
+          },
+          "uuid": "241b340d-7c1f-49fe-b324-99232aef7004",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 104.0,
+        "y": 112.0
+      },
+      "items": [
+        {
+          "description": "Footprint J6",
+          "pos": {
+            "x": 104.0,
+            "y": 112.0
+          },
+          "uuid": "52ebb5b4-7338-47f6-afd3-41a52a4f4412",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 104.0,
+        "y": 124.0
+      },
+      "items": [
+        {
+          "description": "Footprint J7",
+          "pos": {
+            "x": 104.0,
+            "y": 124.0
+          },
+          "uuid": "64fa4948-4ff9-4f84-a3d3-53b87d00b1b6",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 112.0,
+        "y": 108.0
+      },
+      "items": [
+        {
+          "description": "Footprint J8",
+          "pos": {
+            "x": 112.0,
+            "y": 108.0
+          },
+          "uuid": "d6f366ca-a2cf-4cd2-b8e8-a3e018e9260e",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x15, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 137.4,
+        "y": 108.0
+      },
+      "items": [
+        {
+          "description": "Footprint J9",
+          "pos": {
+            "x": 137.4,
+            "y": 108.0
+          },
+          "uuid": "0714f5af-3571-4d37-a7aa-a5421b355823",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 104.0,
+        "y": 133.0
+      },
+      "items": [
+        {
+          "description": "Footprint J10",
+          "pos": {
+            "x": 104.0,
+            "y": 133.0
+          },
+          "uuid": "69d7079d-7c87-41fa-b765-c2650fd57a66",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 143.0,
+        "y": 141.0
+      },
+      "items": [
+        {
+          "description": "Footprint R1",
+          "pos": {
+            "x": 143.0,
+            "y": 141.0
+          },
+          "uuid": "9eabd0e3-7b88-4fb0-8a00-e91a35d695af",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 143.0,
+        "y": 146.0
+      },
+      "items": [
+        {
+          "description": "Footprint R2",
+          "pos": {
+            "x": 143.0,
+            "y": 146.0
+          },
+          "uuid": "58523dbb-e57a-4b40-9de6-95f9260b9100",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 143.0,
+        "y": 151.0
+      },
+      "items": [
+        {
+          "description": "Footprint R3",
+          "pos": {
+            "x": 143.0,
+            "y": 151.0
+          },
+          "uuid": "7bece29c-7b1f-473d-93c5-5ab3e6a92e7c",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 143.0,
+        "y": 156.0
+      },
+      "items": [
+        {
+          "description": "Footprint R4",
+          "pos": {
+            "x": 143.0,
+            "y": 156.0
+          },
+          "uuid": "cf76b195-a274-4cca-b850-0161b9173161",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Description' differs (PCB: '', Schematic: 'Resistor')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 143.0,
+        "y": 161.0
+      },
+      "items": [
+        {
+          "description": "Footprint R5",
+          "pos": {
+            "x": 143.0,
+            "y": 161.0
+          },
+          "uuid": "b9180286-c0bc-4dd3-b668-ae9caa7a9db3",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.ti.com/lit/ds/symlink/sn74hct245.pdf')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 146.0,
+        "y": 109.0
+      },
+      "items": [
+        {
+          "description": "Footprint U1",
+          "pos": {
+            "x": 146.0,
+            "y": 109.0
+          },
+          "uuid": "7f8d209c-dcca-4a38-80e2-9b7c3f9009c9",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Field 'Datasheet' differs (PCB: '', Schematic: 'https://www.ti.com/lit/ds/symlink/sn74hct245.pdf')",
+      "rule": "footprint_symbol_field_mismatch",
+      "pos": {
+        "x": 163.0,
+        "y": 109.0
+      },
+      "items": [
+        {
+          "description": "Footprint U2",
+          "pos": {
+            "x": 163.0,
+            "y": 109.0
+          },
+          "uuid": "dc8b4853-49db-4054-a96a-800ae3543b18",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Extra footprint",
+      "rule": "extra_footprint",
+      "pos": {
+        "x": 105.0,
+        "y": 165.0
+      },
+      "items": [
+        {
+          "description": "Footprint H3",
+          "pos": {
+            "x": 105.0,
+            "y": 165.0
+          },
+          "uuid": "122417d4-22ad-4697-8aff-522acba1345f",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Extra footprint",
+      "rule": "extra_footprint",
+      "pos": {
+        "x": 185.0,
+        "y": 165.0
+      },
+      "items": [
+        {
+          "description": "Footprint H4",
+          "pos": {
+            "x": 185.0,
+            "y": 165.0
+          },
+          "uuid": "4c259066-2007-4f8b-8e96-be7e09c9185f",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Extra footprint",
+      "rule": "extra_footprint",
+      "pos": {
+        "x": 185.0,
+        "y": 105.0
+      },
+      "items": [
+        {
+          "description": "Footprint H2",
+          "pos": {
+            "x": 185.0,
+            "y": 105.0
+          },
+          "uuid": "867b869b-c028-4bd4-a756-8c7a9f93d94f",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    },
+    {
+      "severity": "warning",
+      "description": "Extra footprint",
+      "rule": "extra_footprint",
+      "pos": {
+        "x": 105.0,
+        "y": 105.0
+      },
+      "items": [
+        {
+          "description": "Footprint H1",
+          "pos": {
+            "x": 105.0,
+            "y": 105.0
+          },
+          "uuid": "8ef2156a-626f-48d9-b22c-b71580ac8fb8",
+          "ownership_status": "resolved",
+          "item_kind": "footprint",
+          "layer": "F.Cu",
+          "owner": {
+            "kind": "board"
+          }
+        }
+      ]
+    }
+  ]
+}

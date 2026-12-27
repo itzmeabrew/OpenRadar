@@ -2,7 +2,7 @@
 
 **A Wi-Fi enabled RGB LED matrix dashboard for ESP32.** OpenRadar is planned as a local-first desktop display for time, room conditions, weather, air quality, astronomy, and public alerts. A browser on the same network will configure the device; no phone app or mandatory cloud account is planned.
 
-> **Current status:** early development. The portable C++ display and widget logic has a native simulator. ESP32 firmware, HUB75 output, network services, sensors, buzzer, and web server are not implemented yet. Do not treat this project as a finished device or an alerting safety system.
+> **Current status:** early development. The portable C++ display and widget logic has a native simulator. ESP32 firmware implements HUB75 DMA, local setup, clock and calendar, DHT11, optional BH1750, weather and alert data, messages, graphics and buzzer control. The panel is disabled by default pending physical verification. See [device firmware and bring-up](firmware/src/device/README.md). Do not treat this project as a finished device or an alerting safety system.
 
 ## At a glance
 
@@ -10,7 +10,7 @@
 | --- | --- | --- |
 | Controller | Classic ESP32 development board | Board model and pinout still need confirmation |
 | Display | RGB HUB75, 64×32, P4 | Panel driver, scan mode, logic threshold, and current need confirmation |
-| Firmware | C++ through PlatformIO; native C++14, Arduino device build planned | Native project currently builds as C++14; device framework not added |
+| Firmware | C++ through PlatformIO; native C++14 and Arduino device build | Device target is provisional until the board is verified |
 | Dashboard | Local browser interface served by device | Design prototype only; no device web server |
 | Power | Separate regulated 5 V supply for panel | Final current budget and wiring need measurement |
 | Alert input | Weather/disaster feeds and optional room sensors | Providers and coverage still need validation |
@@ -47,7 +47,7 @@ OpenRadar/
     ├── src/native/     Host simulator and native checks
     ├── src/services/   Portable graphics and scheduling code
     ├── src/widgets/    Initial clock, calendar, and status widgets
-    └── src/device/     Reserved for verified ESP32 implementation
+    └── src/device/     Preliminary ESP32 startup and diagnostics
 ```
 
 ## Build the native simulator

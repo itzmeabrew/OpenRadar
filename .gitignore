@@ -6,3 +6,6 @@ firmware/secrets.h
 **/.vscode/c_cpp_properties.json
 **/.vscode/launch.json
 **/.vscode/ipch/
+firmware/.clangd
+firmware/compile_commands.json
+firmware/.pio-core

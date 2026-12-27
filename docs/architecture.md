@@ -2,12 +2,12 @@
 
 Target one classic ESP32, one P4 64×32 RGB panel and one local browser interface. The first working release should boot without internet, show readable local information and stay responsive while Wi-Fi reconnects. Remote data is optional. No companion app, vendor account or always-on PC.
 
-This is the delivery plan. Preliminary native implementation has started, with the first simulator checkpoint verified on Windows. No GPIO map is approved.
+This is the delivery plan and historical design record. The current ESP32 implementation and Cuprio pin assignments are documented in [the device firmware guide](../firmware/src/device/README.md). Physical panel compatibility, startup behavior and the ordered 38-pin ESP32 board's socket fit are still provisional. The current Cuprio schematic supersedes earlier schematic assumptions in this plan.
 
 ## Starting point
 
 - PlatformIO Core 6.2.0 and native platform 1.2.1 are installed. The Windows host has LLVM and Visual Studio 2022 Community. The native environment builds with the installed GCC toolchain.
-- [platformio.ini](../firmware/platformio.ini) defaults to native C++14 and excludes src/device. [The native executable](../firmware/src/native/main.cpp) checks hardware identification, rotation deadlines, timer rollover, missing time and rendering bounds. Run it to execute its assertions.
+- [platformio.ini](../firmware/platformio.ini) defaults to the radar_classic ESP32 environment; the native C++14 environment excludes src/device. [The native executable](../firmware/src/native/main.cpp) checks hardware identification, rotation deadlines, timer rollover, missing time and rendering bounds. Run it to execute its assertions.
 - [Canvas and Display](../firmware/include/radar/Display.h) and [Widget](../firmware/include/radar/Widget.h) separate RGB565 drawing, presentation and scheduling. [Hardware.h](../firmware/include/radar/Hardware.h) now defines the planned 64×32 P4 geometry, 256×128 mm active area. Measure frame, holes and connector clearance separately.
 - [FigCraft source](../design/OpenRadar.figcraft) defines six design frames. [HTML prototype](../design/OpenRadar.html) uses sample data and browser storage. Use these as references. Firmware must serve real settings and data.
 - Excluded from this release: flights, markets, sports, PC and simulator telemetry, BLE provisioning, PCB and enclosure fabrication.
@@ -18,15 +18,15 @@ This is the delivery plan. Preliminary native implementation has started, with t
 
 1. Keep native as default. Add a fake clock, bounds-checking canvas and simulated sensor/provider fixtures. Move assertions into PlatformIO tests under test/native once the runner is configured. Keep main functions separate.
 2. Record board label, flash size, PSRAM presence, USB serial port, exposed GPIOs, module schematic and available power rails. Confirm panel model, driver IC, input connector orientation, row mapping, scan ratio and logic requirements from markings and documentation.
-3. After identifying the board, add an espressif32 Arduino environment named radar_classic with its matching board ID. Exclude src/native. Pin platform and direct dependencies to versions verified together. Use the HUB75 DMA library, GFX if needed, ArduinoJson and only the sensor drivers fitted. Prefer framework Wi-Fi, time, Preferences and update APIs.
-4. Keep pin numbers in a single device profile. Budget 13 outputs for six RGB lines, A–D and CLK/LAT/OE if conventional 1/16 scan is confirmed. Reserve two bidirectional I²C lines and one buzzer output. Add one data line for DHT11 if used, plus optional button inputs. Check input-only, flash, PSRAM, strapping and serial pins. Reject duplicates and invalid output pins before enabling the panel.
+3. The provisional radar_classic Arduino environment targets the selected ESP-WROOM-32 development board; verify flash size and build the environment before upload. Exclude src/native. Pin platform and direct dependencies to versions verified together. Use the HUB75 DMA library, GFX if needed, ArduinoJson and only the sensor drivers fitted. Prefer framework Wi-Fi, time, Preferences and update APIs.
+4. Keep pin numbers in a single device profile. Waveshare specifies the P4 64×32 panel as 1/16 scan; budget 13 outputs for six RGB lines, A–D and CLK/LAT/OE. The preliminary schematic instead grounds connector pin 12 and labels GPIO4 as E. Verify the physical connector and revise the schematic and PCB before adopting GPIO4 as D. GPIO4 is not a classic ESP32 strapping pin; check its board routing and reset behavior nonetheless. Reserve two bidirectional I²C lines and one buzzer output. Add one data line for DHT11 if used, plus optional button inputs. Check input-only, flash, PSRAM, strapping and serial pins. Reject duplicates and invalid output pins before enabling the panel.
 5. Keep identification, wiring approval, power validation and measured memory separate. HardwareProfile::identificationComplete() only checks four fields. Unknown measurements must remain unknown.
 
 **Pass** — Host tests execute. Device build prints verified board details over serial with matrix outputs disabled. No guessed pins or panel driver settings.
 
 ### 2. Bring up power and display
 
-- Confirm regulated 5 V, polarity, connector current rating, common ground and panel power wiring independent of the ESP32 board. Verify both SN74HCT245N buffers, direction, enable state, unused inputs and one nearby 100 nF ceramic per IC. Keep panel blank and buzzer silent at reset. Verify the 5 V buzzer module trigger voltage, polarity and possible pull-up before connecting GPIO.
+- Confirm regulated 5 V, polarity, connector current rating, common ground and panel power wiring independent of the ESP32 board. Waveshare specifies 5 V / 4 A for the P4 panel. Use both SN74HCT245N buffers with ESP32 on A, panel on B and DIR high; verify their active-low enables, unused inputs and one nearby 100 nF ceramic per IC. Design and measure panel blanking through reset and power sequencing; the existing pull-up depends on the ESP32 3.3 V rail. Keep the buzzer silent at reset. Verify the 5 V buzzer module trigger voltage, polarity and possible pull-up before connecting GPIO.
 - The proposed 12 V × 2 A adapter supplies at most 24 W before conversion. A 5 V × 4 A load alone takes 20 W. Verify actual buck output, continuous thermal rating, panel current and voltage at the connector. Do not assume this supply supports full white plus controller. Start dim with a current-limited supply and raise brightness only inside measured limits.
 - Implement a single-buffer DMA adapter first. Log free internal heap, DMA-capable bytes and largest DMA block before allocation, after display startup, after Wi-Fi and during HTTPS. Keep a serial recovery path if allocation fails.
 - Run corners with coordinates, border, row walk, RGB/white/black, gradients, moving diagonal and a small font. Check mirrored rows, channel order, ghosting, flicker and Wi-Fi resets. Measure scan refresh separately from animation frame rate.
@@ -184,7 +184,7 @@ Replace COMx with the verified board port. Set serial speed to match firmware. N
 
 ## First implementation checkpoint
 
-The native 64×32 simulator, bitmap font, clock, calendar, missing-sensor view, unset-time view and scheduler are implemented. The PlatformIO native build and its executable checks passed. The device environment, physical board identification, remaining widgets and data services are pending.
+The native 64×32 simulator, bitmap font, clock, calendar, missing-sensor view, unset-time view and scheduler are implemented. The PlatformIO native build and its executable checks passed. The ESP32 target and initial device widgets, local settings, sensor and network services now build successfully. Hardware and live provider checks remain pending. See [device firmware verification](../firmware/src/device/README.md).
 
 To reproduce the verified Windows build, open the x64 Native Tools Command Prompt for VS 2022, ensure LLVM is on PATH, and run from the firmware/ directory:
 
@@ -201,6 +201,8 @@ The simulator writes four enlarged BMP previews. Clock and calendar use explicit
 
 - [PlatformIO Espressif32](https://docs.platformio.org/en/latest/platforms/espressif32.html) and [native platform](https://docs.platformio.org/en/latest/platforms/native.html)
 - [HUB75 DMA library](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA) and [ESP32 GPIO restrictions](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/peripherals/gpio.html)
+- [Waveshare RGB-Matrix-Px-64x32](https://docs.waveshare.com/RGB-Matrix-Px-64x32) and [SN74HCT245 datasheet](https://www.ti.com/lit/ds/symlink/sn74hct245.pdf)
+- [ESP32 datasheet, boot configurations](https://documentation.espressif.com/esp32_datasheet_en.pdf)
 - [ESP32 OTA requirements](https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html)
 - [Open-Meteo weather](https://open-meteo.com/en/docs), [air quality indices](https://open-meteo.com/en/docs/air-quality-api), [NDMA SACHET](https://sachet.ndma.gov.in/About) and [USGS feeds](https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php)
 

@@ -1,5 +1,6 @@
 #include "radar/Hardware.h"
 #include "radar/BasicWidgets.h"
+#include "radar/DashboardPolicy.h"
 #include "radar/Graphics.h"
 #include "radar/Scheduler.h"
 #include "Simulator.h"
@@ -37,6 +38,10 @@ static void checkScheduler() {
     assert(display.presentations() == 1);
     scheduler.tick(start + 100);
     assert(scheduler.activeIndex() == 2 && display.presentations() == 2);
+    scheduler.previous(start + 100);
+    assert(scheduler.activeIndex() == 0);
+    scheduler.next(start + 100);
+    assert(scheduler.activeIndex() == 2);
     screens[0].enabled = screens[2].enabled = false;
     scheduler.tick(start + 101);
     assert(scheduler.activeIndex() == 3 && display.presentations() == 3);
@@ -57,6 +62,13 @@ static bool writePreview(Simulator& display, const std::string& prefix, const ch
 
 int main(int argc, char** argv) {
     checkHardware();
+    assert(isNight(23, 22, 6) && isNight(5, 22, 6));
+    assert(!isNight(6, 22, 6) && !isNight(12, 22, 6));
+    assert(isNight(11, 10, 12) && !isNight(12, 10, 12));
+    assert(!isNight(12, 12, 12));
+    assert(isFresh(true, 7, 0xfffffff0u, 25));
+    assert(!isFresh(true, 9, 0xfffffff0u, 25));
+    assert(!isFresh(false, 7, 0xfffffff0u, 25));
     checkScheduler();
     Simulator display;
     LocalTime time;

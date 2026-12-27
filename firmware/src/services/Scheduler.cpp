@@ -31,6 +31,19 @@ void Scheduler::next(std::uint32_t nowMs) {
     select(active_ == count_ ? 0 : active_ + 1, nowMs);
 }
 
+void Scheduler::previous(std::uint32_t nowMs) {
+    for (std::size_t offset = 1; offset <= count_; ++offset) {
+        const std::size_t start = active_ == count_ ? 0 : active_;
+        const std::size_t index = (start + count_ - offset) % count_;
+        const auto& screen = screens_[index];
+        if (screen.enabled && screen.widget && screen.durationMs) {
+            select(index, nowMs);
+            return;
+        }
+    }
+    select(0, nowMs);
+}
+
 void Scheduler::tick(std::uint32_t nowMs) {
     if (active_ == count_) {
         if (!select(0, nowMs)) return;
