@@ -9,3 +9,4 @@ firmware/secrets.h
 firmware/.clangd
 firmware/compile_commands.json
 firmware/.pio-core
+*.cjs
