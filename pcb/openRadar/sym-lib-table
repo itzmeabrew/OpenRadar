@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+
+  (lib (name "OpenRadar_Custom") (type "KiCad") (uri "${KIPRJMOD}/OpenRadar_Custom.kicad_sym") (options "") (descr "")))
