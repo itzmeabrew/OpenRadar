@@ -3915,7 +3915,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_3.2mm_M3"
+		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
 			(uuid "82735bb8-28bb-4d5e-8497-365a6e78c4a1")
@@ -3937,7 +3937,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3960,7 +3960,17 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(property ki_fp_filters "MountingHole*")
+		(path "/81b83228-e9c8-4ed5-9534-1688d301811a")
+		(sheetname "/")
+		(sheetfile "OpenRadar_Preliminary.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4340,7 +4350,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_3.2mm_M3"
+		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
 			(uuid "77aae1f9-a575-437c-9a63-0c1be1f6fb55")
@@ -4362,7 +4372,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4385,7 +4395,17 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(property ki_fp_filters "MountingHole*")
+		(path "/c89e4c69-5e2f-4c3c-b7a9-4d00581b3149")
+		(sheetname "/")
+		(sheetfile "OpenRadar_Preliminary.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4447,7 +4467,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_3.2mm_M3"
+		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
 			(uuid "9275ba62-2d6c-461b-8767-d4f63e25b22c")
@@ -4469,7 +4489,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4492,7 +4512,17 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(property ki_fp_filters "MountingHole*")
+		(path "/6f3e0934-d80e-4446-939a-093e37f7bae6")
+		(sheetname "/")
+		(sheetfile "OpenRadar_Preliminary.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
@@ -4554,7 +4584,7 @@
 				)
 			)
 		)
-		(property "Value" "MountingHole_3.2mm_M3"
+		(property "Value" "MountingHole"
 			(at 0 4.15 0)
 			(layer "F.Fab")
 			(uuid "75a061d9-200a-4502-b737-5617b5310008")
@@ -4576,7 +4606,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Mounting Hole without connection"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -4599,7 +4629,17 @@
 				)
 			)
 		)
-		(attr exclude_from_pos_files exclude_from_bom)
+		(property ki_fp_filters "MountingHole*")
+		(path "/fff9a59c-61da-45d1-84f2-a9da5a74a0fc")
+		(sheetname "/")
+		(sheetfile "OpenRadar_Preliminary.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
