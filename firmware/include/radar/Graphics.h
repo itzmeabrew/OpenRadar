@@ -14,8 +14,13 @@ namespace radar
     }
 
     void fillRect(Canvas &canvas, int x, int y, int width, int height, std::uint16_t rgb);
+    void fillRect(Canvas &canvas, int x, int y, int width, int height, Rgb888 rgb);
     void clear(Canvas &canvas);
     int textWidth(const char *text, int scale = 1);
     void drawText(Canvas &canvas, int x, int y, const char *text, std::uint16_t rgb, int scale = 1);
-    void centerText(Canvas &canvas, int y, const char *text,std::uint16_t rgb, int scale = 1);
+    void drawText(Canvas &canvas, int x, int y, const char *text, Rgb888 rgb, int scale = 1);
+    void drawClockTime(Canvas &canvas, int x, int y, std::uint8_t hour, std::uint8_t minute, Rgb888 rgb);
+    void drawBootScreen(Canvas &canvas, const char *stage);
+    void centerText(Canvas &canvas, int y, const char *text, std::uint16_t rgb, int scale = 1);
+    void centerText(Canvas &canvas, int y, const char *text, Rgb888 rgb, int scale = 1);
 } // namespace radar

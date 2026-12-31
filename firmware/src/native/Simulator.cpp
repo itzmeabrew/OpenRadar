@@ -11,6 +11,10 @@ void uintLE(std::ostream& out, std::uint32_t value, int bytes) {
 }
 
 void Simulator::pixel(int x, int y, std::uint16_t rgb) {
+    pixelRgb(x, y, fromRgb565(rgb));
+}
+
+void Simulator::pixelRgb(int x, int y, Rgb888 rgb) {
     if (x < 0 || y < 0 || x >= width() || y >= height()) {
         ++outOfBounds_;
         return;
@@ -20,6 +24,10 @@ void Simulator::pixel(int x, int y, std::uint16_t rgb) {
 
 void Simulator::present() {
     shown_ = buffer_;
+    for (int y = 0; y < height(); ++y)
+        for (int x = 0; x < width(); ++x)
+            output_[y * width() + x] = corrector_.convert(
+                shown_[y * width() + x], static_cast<std::uint8_t>(x), static_cast<std::uint8_t>(y));
     ++presentations_;
 }
 
@@ -42,10 +50,11 @@ bool Simulator::writeBmp(std::ostream& out) const {
     for (int i = 0; i < 4; ++i) uintLE(out, 0, 4);
     for (unsigned y = h; y > 0; --y) {
         for (unsigned x = 0; x < w; ++x) {
-            auto pixel = shown_[((y - 1) / scale) * width() + x / scale];
-            out.put(static_cast<char>((pixel & 31) * brightness_ / 31));
-            out.put(static_cast<char>(((pixel >> 5) & 63) * brightness_ / 63));
-            out.put(static_cast<char>(((pixel >> 11) & 31) * brightness_ / 31));
+            const auto code = output_[((y - 1) / scale) * width() + x / scale];
+            const auto maxCode = static_cast<unsigned>((1u << corrector_.settings().depthBits) - 1u);
+            out.put(static_cast<char>(code.blue * 255u / maxCode * brightness_ / 255u));
+            out.put(static_cast<char>(code.green * 255u / maxCode * brightness_ / 255u));
+            out.put(static_cast<char>(code.red * 255u / maxCode * brightness_ / 255u));
         }
         for (unsigned x = w * 3; x < stride; ++x) out.put(0);
     }
