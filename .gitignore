@@ -25,3 +25,8 @@ temp
 case/case.3mf
 pcb/openRadar/.history/
 pcb/openRadar/temp-freerouting.dsn
+pcb/openRadar/OpenRadar_Preliminary_migrated.net
+pcb/openRadar/drc-konnect.json
+pcb/openRadar/erc-konnect.json
+pcb/openRadar/erc-report.txt
+pcb/openRadar/preview/OpenRadar_Preliminary.svg
