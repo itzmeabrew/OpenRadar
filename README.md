@@ -311,8 +311,6 @@ For background, read the [architecture guide](docs/architecture.md). The [ESP32 
 
 ## License
 
-The code is under the [MIT License](LICENSE).
-
-**[PLACEHOLDER: licence for the board, case and artwork]** The owner has not chosen terms for the files in `pcb/`, `case/` and `design/` yet.
+OpenRadar is under the [MIT License](LICENSE). This covers the code, documentation, carrier board, case and artwork.
 
 Third-party libraries are downloaded during the build and keep their own licences.
