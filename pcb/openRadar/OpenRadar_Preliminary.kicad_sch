@@ -5469,90 +5469,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Power flags / shared rails"
-		(exclude_from_sim no)
-		(at 304.8 209.55 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "004935f2-3da0-4b6e-b4c0-14275a0de026")
-	)
-	(text "HUB75 connector / optional row D"
-		(exclude_from_sim no)
-		(at 220.98 22.86 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "22bc6b74-82a3-4263-873c-adb6cffa6acf")
-	)
-	(text "I2C, DHT11 and buzzer modules"
-		(exclude_from_sim no)
-		(at 304.8 22.86 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "2f483aba-848c-4822-8e53-c63c707a6dfd")
-	)
-	(text "Startup blanking"
-		(exclude_from_sim no)
-		(at 205.74 104.14 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "53a8481b-6eba-4dc7-bf7a-a61b93cb9c08")
-	)
-	(text "Decoupling and power"
-		(exclude_from_sim no)
-		(at 175.26 184.15 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "5b507c19-489d-499a-a277-387420e5d42c")
-	)
-	(text "HCT level shifters / 5 V logic"
-		(exclude_from_sim no)
-		(at 99.06 22.86 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "83338b36-2547-4cac-b6b0-839c1bb61fb1")
-	)
-	(text "ESP32 38-pin mounting headers"
-		(exclude_from_sim no)
-		(at 17.78 22.86 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "ce8f3646-1c7a-42d1-8dd5-6080de236ba5")
-	)
 	(junction
 		(at 213.36 231.14)
 		(diameter 0)
@@ -5626,6 +5542,10 @@
 	(no_connect
 		(at 157.48 137.16)
 		(uuid "f818ae62-8905-485c-8b1b-314be91cf825")
+	)
+	(no_connect
+		(at 40.64 147.32)
+		(uuid "901fcffb-8730-4e84-93d6-0ea8298dc329")
 	)
 	(wire
 		(pts
@@ -5899,26 +5819,6 @@
 	)
 	(wire
 		(pts
-			(xy 383.54 88.9) (xy 381 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44a03a6e-f6c2-44b8-b747-b935fe5cb053")
-	)
-	(wire
-		(pts
-			(xy 325.12 119.38) (xy 322.58 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "45e4a758-3d28-49cf-8f21-67eb78d7808f")
-	)
-	(wire
-		(pts
 			(xy 325.12 45.72) (xy 304.8 45.72)
 		)
 		(stroke
@@ -6016,16 +5916,6 @@
 			(type default)
 		)
 		(uuid "55a5d458-993e-4309-a454-5a91d887cd48")
-	)
-	(wire
-		(pts
-			(xy 325.12 121.92) (xy 304.8 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58f0155b-332c-4b79-82ba-02a0643c2eec")
 	)
 	(wire
 		(pts
@@ -6149,16 +6039,6 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 88.9) (xy 248.92 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "741532c0-213b-488c-a6ff-f5f3e446539a")
-	)
-	(wire
-		(pts
 			(xy 241.3 194.31) (xy 241.3 191.77)
 		)
 		(stroke
@@ -6166,16 +6046,6 @@
 			(type default)
 		)
 		(uuid "76bc167a-b973-4bf2-8b91-a19d97c81288")
-	)
-	(wire
-		(pts
-			(xy 236.22 88.9) (xy 233.68 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "77b3aad6-ed2b-4835-9235-6aecf703762b")
 	)
 	(wire
 		(pts
@@ -6206,16 +6076,6 @@
 			(type default)
 		)
 		(uuid "7df37649-81db-4d62-ac57-ff6e2833e921")
-	)
-	(wire
-		(pts
-			(xy 383.54 83.82) (xy 363.22 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f148afb-a8c4-4023-ae8b-b2bcf897bb09")
 	)
 	(wire
 		(pts
@@ -6429,16 +6289,6 @@
 	)
 	(wire
 		(pts
-			(xy 383.54 86.36) (xy 381 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9f7b450b-f9fb-4daa-bcb0-a291f9af1488")
-	)
-	(wire
-		(pts
 			(xy 157.48 119.38) (xy 160.02 119.38)
 		)
 		(stroke
@@ -6619,26 +6469,6 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 124.46) (xy 322.58 124.46)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d00c2386-61a8-47df-926f-6101fb5fd178")
-	)
-	(wire
-		(pts
-			(xy 40.64 147.32) (xy 38.1 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d26ced60-ac11-44fe-b34a-3dfebe4c8c83")
-	)
-	(wire
-		(pts
 			(xy 40.64 129.54) (xy 38.1 129.54)
 		)
 		(stroke
@@ -6686,16 +6516,6 @@
 			(type default)
 		)
 		(uuid "d9126119-a1a0-4cea-8007-f423357894b5")
-	)
-	(wire
-		(pts
-			(xy 383.54 81.28) (xy 381 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d930fb9a-bae9-4a4f-b30e-d96ce1b01cb3")
 	)
 	(wire
 		(pts
@@ -6897,6 +6717,90 @@
 		)
 		(uuid "fcfea090-30de-410b-ab91-eb0c43ba29e6")
 	)
+	(text "Power flags / shared rails"
+		(exclude_from_sim no)
+		(at 304.8 209.55 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "004935f2-3da0-4b6e-b4c0-14275a0de026")
+	)
+	(text "HUB75 connector / row D"
+		(exclude_from_sim no)
+		(at 220.98 22.86 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "22bc6b74-82a3-4263-873c-adb6cffa6acf")
+	)
+	(text "I2C and buzzer modules"
+		(exclude_from_sim no)
+		(at 304.8 22.86 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f483aba-848c-4822-8e53-c63c707a6dfd")
+	)
+	(text "Startup blanking"
+		(exclude_from_sim no)
+		(at 205.74 104.14 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "53a8481b-6eba-4dc7-bf7a-a61b93cb9c08")
+	)
+	(text "Decoupling and power"
+		(exclude_from_sim no)
+		(at 175.26 184.15 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b507c19-489d-499a-a277-387420e5d42c")
+	)
+	(text "HCT level shifters / 5 V logic"
+		(exclude_from_sim no)
+		(at 99.06 22.86 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "83338b36-2547-4cac-b6b0-839c1bb61fb1")
+	)
+	(text "ESP32 38-pin mounting headers"
+		(exclude_from_sim no)
+		(at 17.78 22.86 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ce8f3646-1c7a-42d1-8dd5-6080de236ba5")
+	)
 	(label "GPIO2_BUZZER"
 		(at 129.54 134.62 180)
 		(effects
@@ -6926,16 +6830,6 @@
 			(justify right bottom)
 		)
 		(uuid "0cf285ed-8108-41b9-ad20-f6087e02fc6c")
-	)
-	(label "GPIO15_DHT"
-		(at 38.1 147.32 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0d61910d-20bc-4c69-98d2-505eaed8da50")
 	)
 	(label "PANEL_OE"
 		(at 160.02 58.42 0)
@@ -7027,16 +6921,6 @@
 		)
 		(uuid "1b2c2070-618a-40a2-9d7b-4ffb2b18275d")
 	)
-	(label "I2C_SCL"
-		(at 381 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "207b2063-71b9-49f2-925f-f854588a359e")
-	)
 	(label "GPIO14_LAT"
 		(at 38.1 60.96 180)
 		(effects
@@ -7086,16 +6970,6 @@
 			(justify right bottom)
 		)
 		(uuid "24cd2863-7dbc-43b0-afcf-f38a9e803364")
-	)
-	(label "I2C_SDA"
-		(at 381 86.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "24da807e-58ec-48e4-8a6f-e2c8e215a32a")
 	)
 	(label "BUZZ_5V"
 		(at 160.02 134.62 0)
@@ -7177,16 +7051,6 @@
 		)
 		(uuid "33933487-fe39-4cdd-be03-0463d84d35bf")
 	)
-	(label "GPIO15_DHT"
-		(at 322.58 124.46 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "33d8baa8-5bf6-4adb-a1e9-d477e9637612")
-	)
 	(label "B1"
 		(at 233.68 45.72 180)
 		(effects
@@ -7196,16 +7060,6 @@
 			(justify right bottom)
 		)
 		(uuid "3a190728-5410-467a-b7d6-6071876ed3b0")
-	)
-	(label "ROW_D_BUF"
-		(at 233.68 88.9 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3e51e31a-504a-4e0e-bdaa-71b8fc621d09")
 	)
 	(label "G1"
 		(at 160.02 121.92 0)
@@ -7447,16 +7301,6 @@
 		)
 		(uuid "7c4c6236-154c-41ad-a50b-1817c3c75f9a")
 	)
-	(label "HUB75_D_VERIFY"
-		(at 248.92 88.9 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "83338434-e30d-4ba8-8a69-b8498076a60f")
-	)
 	(label "GPIO4_ROW_D_VERIFY"
 		(at 38.1 139.7 180)
 		(effects
@@ -7596,16 +7440,6 @@
 			(justify right bottom)
 		)
 		(uuid "bc8da305-12ae-4389-9d26-0156fba3230a")
-	)
-	(label "HUB75_D_VERIFY"
-		(at 251.46 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c33687c1-bbdd-4f30-b88b-d7225260bbda")
 	)
 	(label "GPIO17_R2"
 		(at 38.1 134.62 180)
@@ -7756,6 +7590,16 @@
 			(justify right bottom)
 		)
 		(uuid "fa631901-c0db-4287-a01f-c801d90618d0")
+	)
+	(label "ROW_D_BUF"
+		(at 251.46 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2bcc04a0-8474-45cc-b78a-fbc36c0d61b4")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -9018,107 +8862,6 @@
 		)
 	)
 	(symbol
-		(lib_id "OpenRadar_Custom:Header_Jumper")
-		(at 241.3 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "35e42b33-b1a3-45b6-a36e-72113ffc0b0d")
-		(property "Reference" "JP2"
-			(at 241.3 86.106 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ROW D verify"
-			(at 241.3 91.186 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
-			(at 241.3 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 241.3 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Normally open row D jumper"
-			(at 241.3 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C492401"
-			(at 241.3 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PZ254V-11-02P"
-			(at 241.3 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "14a03ead-dfbf-4a2b-bde7-8ea6a4fe2b82")
-		)
-		(pin "1"
-			(uuid "c33fa694-3078-43ea-b561-bd4be78d6ac0")
-		)
-		(instances
-			(project "OpenRadar_Preliminary"
-				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
-					(reference "JP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
 		(at 330.2 83.82 0)
 		(unit 1)
@@ -9324,7 +9067,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "NDP6030PL"
+		(property "Value" "SUP53P06-20-E3"
 			(at 183 226.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9346,7 +9089,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/ndb6030pl-d.pdf"
+		(property "Datasheet" "https://datasheet.octopart.com/SUP53P06-20-E3-Vishay-datasheet-5459046.pdf"
 			(at 193.04 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -9368,7 +9111,7 @@
 				)
 			)
 		)
-		(property "MPN" "NDP6030PL"
+		(property "MPN" "SUP53P06-20-E3"
 			(at 193.04 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -9379,7 +9122,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "onsemi"
+		(property "Manufacturer" "Vishay"
 			(at 193.04 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -9407,7 +9150,16 @@
 				)
 			)
 		)
-	)
+	
+		(property "LCSC" "C142597"
+			(at 193.04 231.14 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		))
 	(symbol
 		(lib_id "power:GND")
 		(at 144.78 78.74 0)
@@ -9788,83 +9540,6 @@
 			(project "OpenRadar_Preliminary"
 				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
 					(reference "#PWR048")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 363.22 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5a1dd160-a4e0-4c5e-b3ae-ca9c64131268")
-		(property "Reference" "#PWR021"
-			(at 363.22 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 363.22 87.63 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 363.22 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 363.22 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 363.22 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "bf002cff-825e-4b59-a156-f6583d989190")
-		)
-		(instances
-			(project "OpenRadar_Preliminary"
-				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -10458,83 +10133,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 322.58 119.38 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6aedb5cc-1e9d-478b-84a1-af71383b3f6f")
-		(property "Reference" "#PWR039"
-			(at 322.58 123.19 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3"
-			(at 322.58 115.824 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 322.58 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 322.58 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 322.58 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0769c729-d68b-42c1-bf6e-30c39519168c")
-		)
-		(instances
-			(project "OpenRadar_Preliminary"
-				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
-					(reference "#PWR039")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:PWR_FLAG")
 		(at 330.2 218.44 0)
 		(unit 1)
@@ -10833,83 +10431,6 @@
 			(project "OpenRadar_Preliminary"
 				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
 					(reference "#PWR032")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 304.8 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "78fe7ad6-e122-4fea-85bf-aa9299da4581")
-		(property "Reference" "#PWR018"
-			(at 304.8 128.27 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 304.8 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 304.8 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 304.8 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 304.8 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "df931e40-99d0-4a54-9271-aaa982748d23")
-		)
-		(instances
-			(project "OpenRadar_Preliminary"
-				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
-					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -11404,7 +10925,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92_Inline"
+		(property "Footprint" "Package_TO_SOT_THT:TO-92"
 			(at 241.3 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -11826,83 +11347,6 @@
 			(project "OpenRadar_Preliminary"
 				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
 					(reference "#PWR050")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 381 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9ace9dbb-373b-4fd9-860a-865d64cebb34")
-		(property "Reference" "#PWR042"
-			(at 381 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3"
-			(at 381 77.724 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 381 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 381 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 381 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "56e7c76a-28f6-485a-8bc2-e72ab84d7985")
-		)
-		(instances
-			(project "OpenRadar_Preliminary"
-				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
-					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -13223,110 +12667,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 330.2 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "da358da8-9ed3-4610-b32e-b90c4d2a1d3d")
-		(property "Reference" "J8"
-			(at 330.2 116.84 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "DHT11"
-			(at 330.2 127 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x03_P2.54mm_Vertical"
-			(at 330.2 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 330.2 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "DHT11 module"
-			(at 330.2 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C541850"
-			(at 330.2 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PM254V-11-03-H85"
-			(at 330.2 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "1f8b2401-3763-4583-ad4d-619247227620")
-		)
-		(pin "3"
-			(uuid "de71313f-ecb2-4f7f-8fdb-4066ce81eb4c")
-		)
-		(pin "1"
-			(uuid "eda70d40-238e-4c5d-8587-ccae29ff625b")
-		)
-		(instances
-			(project "OpenRadar_Preliminary"
-				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
-					(reference "J8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+5V")
 		(at 111.76 66.04 0)
 		(unit 1)
@@ -13974,113 +13314,6 @@
 			(project "OpenRadar_Preliminary"
 				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
 					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
-		(at 388.62 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e5e8930b-9a22-4e6a-99ab-98bd74eabb89")
-		(property "Reference" "J11"
-			(at 388.62 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "I2C 4"
-			(at 388.62 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
-			(at 388.62 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 388.62 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "External I2C sensor header"
-			(at 388.62 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C541851"
-			(at 388.62 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PM254V-11-04-H85"
-			(at 388.62 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "1cda50d0-5229-4275-b7b0-bec8f5033b2a")
-		)
-		(pin "4"
-			(uuid "1ab99b51-6b51-43bd-a542-37793ffdb72a")
-		)
-		(pin "2"
-			(uuid "7d77a246-d70c-4a00-bfd2-a12a8a7a80f1")
-		)
-		(pin "1"
-			(uuid "96629a49-9440-47f9-8aa9-c196300a567a")
-		)
-		(instances
-			(project "OpenRadar_Preliminary"
-				(path "/1187d26e-e6c9-45e8-b2ce-1300cbc55c48"
-					(reference "J11")
 					(unit 1)
 				)
 			)
@@ -15241,10 +14474,10 @@
 			)
 		)
 	)
+	(embedded_fonts no)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

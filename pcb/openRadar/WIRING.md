@@ -1,18 +1,45 @@
 # OpenRadar carrier wiring
 
-## Current Cuprio carrier — revision 206
+## Current carrier: local KiCad board
 
-The [Cuprio board](https://cuprio.dev/app/connect/1550d2ec-e2b2-400b-b631-cfc8e20e1eb7)
-is the current carrier design. The local preliminary KiCad files and historical
-notes below are a separate older design and must not be used for manufacturing.
+`OpenRadar_Preliminary.kicad_sch` and `OpenRadar_Preliminary.kicad_pcb` in this
+folder are the current design. This guide was compared with both on 2026-12-31.
+The earlier [Cuprio board, revision 206](https://cuprio.dev/app/connect/1550d2ec-e2b2-400b-b631-cfc8e20e1eb7)
+is historical; its check results do not apply to these files.
 
-J1 and J2 are now 1×19 female sockets on 25.4 mm row centers with 2.54 mm
-pin pitch. The pin mapping follows the [DevKitC V4 reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html)
+The board is 85 × 60 mm with four M3 mounting holes on 75 × 52 mm centers.
+
+**Do not connect a panel whose HUB75 pin 12 is ground.** J3 pin 12 is wired
+straight to the row D buffer output, with no jumper to isolate it. A panel that
+grounds pin 12 would short that output and could damage U2.
+
+- Current panel: Abrew verified on 2026-12-31 that pin 12 is row D and not
+  ground. Abrew plans to check it again once the ESP32 module arrives.
+- Any other panel: with it unpowered and unplugged, check that pin 12 is row D
+  and has no continuity to its ground pins.
+
+### Before ordering
+
+The order files are in `fabrication/`. Their copper and drill data match the
+board saved on 2026-12-31. Export them again after any board change.
+
+- Still open: the ESP32 module has not arrived. When it does, compare its pin
+  labels and 25.4 mm row spacing with the socket table below. The sockets follow the DevKitC V4, not a measured module.
+- Decide on the 5 V fuses. The board has none; see the recommendation under Power.
+- Rerun KiCad's ERC and DRC after any further change. On 2026-12-31 the DRC had
+  no errors or warnings; the ERC had no errors and two warnings on buffer pin
+  A7. The older `drc-konnect.json`, from 2026-12-23, does not cover this board.
+
+## ESP32 sockets
+
+J1 and J2 are 1×19 female sockets on 25.4 mm row centers with 2.54 mm pin pitch.
+Seen from the top, J1 (3V3 row) is on the left and J2 (GND row) is on the right.
+Pin 1 of both is at the upper board edge. Fit the module on the top side,
+components up, with its antenna toward the upper edge and USB toward the lower.
+The pin order follows the [DevKitC V4 reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html)
 and the [QuartzComponents DVB-QC0404 product photograph](https://quartzcomponents.com/collections/all/products/esp32-development-board-wifi-bluetooth).
-With the USB connector at the upper carrier edge, J1 is on the right and
-J2 is on the left, and pin 1 of each is nearest the antenna. Row spacing
-is inferred from the photo. The seller provides no dimensioned drawing and
-describes Micro USB, so verify the actual delivered board before order or power.
+Row spacing is inferred from the photo. The seller provides no dimensioned
+drawing and describes Micro USB, so measure the delivered board.
 
 | Carrier pin | Function | Carrier pin | Function |
 | --- | --- | --- | --- |
@@ -27,92 +54,92 @@ describes Micro USB, so verify the actual delivered board before order or power.
 | J1.13 | GPIO12 ENABLE | J2.12 | GPIO16 G2 |
 | J1.14 | GND | J2.13 | GPIO4 D |
 | J1.15 | GPIO13 OE | J2.15 | GPIO2 BUZZER |
-| J1.19 | 5V via JP1 | J2.16 | GPIO15 DHT |
+| J1.19 | 5V via JP1 | | |
 
-All other socket positions are unconnected, including the six flash pins.
+All other socket positions are unconnected, including GPIO15 (J2.16)
+and the six flash pins.
 
-### Optional separate PCF8574 keypad expander
+## Connectors
 
-Use any free four-pin I²C header J6/J7/J10/J11 (pin 1 3V3, pin 2 GND,
-pin 3 SDA/GPIO21, pin 4 SCL/GPIO22). Connect expander INT to J12 pin 3.
-J12 is on the left board edge, outside J2's footprint. Looking from the top
-with ESP32 USB toward the upper edge, its pins run top-to-bottom 3, 2, 1.
-The top has pin numbers and the underside has function labels.
+Pin 1 is the first pin listed. There is no J5, J8 or J11.
 
-| J12 pin | Signal |
-| --- | --- |
-| 1 | 3.3 V |
-| 2 | GND |
-| 3 | INT / GPIO34 (J1.5 on the 38-pin map) |
+| Header | Use | Pins in order |
+| --- | --- | --- |
+| J3 | HUB75 panel data, 2×8 | See the display section |
+| J4 | 5 V input, 5.08 mm terminal | 5 V in, GND |
+| J6, J7, J10 | Shared I²C bus | 3V3, GND, SDA (GPIO21), SCL (GPIO22) |
+| J9 | Buzzer breakout | 5 V, GND, buffered GPIO2 |
+| J12 | PCF8574 keypad expander | 3V3, GND, INT (GPIO34), SDA (GPIO21), SCL (GPIO22) |
 
-R5, 10 kΩ, connects INT to 3.3 V. Its body is mounted on the underside.
-GPIO34 is input-only and needs an external pull-up. Power the expander at
-3.3 V. Verify INT is exposed and that I²C and INT pull-ups do not go to 5 V.
-Use a PCF8574, not PCF8574A. Strap A0/A1/A2 low for address `0x20`, reserved
-for the keypad. Firmware's configured BH1750 (`0x23`) and DS3231 (`0x68`)
-do not conflict, but check the actual bus for additional devices before use.
+### Room sensor: AHT20 + BMP280
+
+Connect the module to J7. Check its pin order, and use jumper wires if it differs
+from the header. Its pull-ups must go to 3.3 V, not 5 V.
+Addresses are `0x38` for the AHT20 and `0x76` or `0x77` for the BMP280.
+
+### PCF8574 keypad expander
+
+J12 is on the left board edge, outside J1. From the top, its pins run 1 to 5
+from top to bottom, with function labels on the top side. R5, 10 kΩ, pulls INT
+up to 3.3 V; its body is on the underside. GPIO34 is input-only and needs this
+external pull-up. Power the expander at 3.3 V. Verify INT is exposed and that
+I²C and INT pull-ups do not go to 5 V. Use a PCF8574, not PCF8574A. Strap
+A0/A1/A2 low for address `0x20`, reserved for the keypad. The BH1750 (`0x23`),
+DS3231 (`0x68`) and room sensor do not conflict, but check the actual bus.
 Verify keypad row/column pairs by multimeter, then connect rows to P0/P1
 and columns to P2/P3. Module pin order and physical clearance remain untested.
 
-### Display and validation
+## Display
 
-GPIO4 connects through U2 A6/B6 (pins 7/13), JP2 pins 1/2 and HUB75 J3 pin 12
-when the JP2 shunt is fitted. J3 pin 8 is isolated. The user reports a successful
-UNO R4 row-D test. Verify the physical panel and ESP32 startup/reset separately.
-GPIO12 drives Q1 to enable U1 after initialization; R2 pulls panel OE high
-while U1 is disabled. U2 remains permanently enabled. Power the panel directly
-from a regulated 5 V supply with common ground.
+U1 and U2 are 74HCT245 buffers in DIP-20 packages. On both, pins 1
+and 20 go to +5 V, pins 9 and 10 to GND, and pin 11 is open. C1 and C2, 100 nF,
+decouple them.
 
-Cuprio revision 206 is fully routed (87/87 connections) with zero errors or
-warnings in its checks. JLCPCB and PCBWay checks have no findings. Native KiCad ERC/DRC and exported
-netlist review require the matching Cuprio files; the old local project cannot
-validate this carrier. Sign-off and manufacturing remain on hold pending the
-38-pin board dimensions, actual pin labels and physical checks.
+| J3 pin | Signal | J3 pin | Signal |
+| --- | --- | --- | --- |
+| 1 | R1 | 2 | G1 |
+| 3 | B1 | 4 | GND |
+| 5 | R2 | 6 | G2 |
+| 7 | B2 | 8 | Not connected |
+| 9 | Row A | 10 | Row B |
+| 11 | Row C | 12 | Row D |
+| 13 | CLK | 14 | LAT |
+| 15 | OE | 16 | GND |
 
-## Historical preliminary KiCad notes
+- U1 carries B2, rows A to C, CLK, LAT and OE. GPIO12 enables it through R3
+  (4.7 kΩ) and Q1, which pull U1 pin 19 low. R1 (10 kΩ) holds pin 19 high and
+  R4 (100 kΩ) holds Q1 off until then. R2 (10 kΩ) pulls panel OE high.
+- U2 carries R1, G1, B1, R2, G2, row D and the buzzer signal. Its pin 19 is
+  grounded, so it is always enabled.
+- GPIO4 connects through U2 pins 7 and 13 straight to J3 pin 12 (net
+  `ROW_D_BUF`). Pin 12 is verified as row D on the current panel.
+  See the warning at the top of this guide before using another panel. Verify
+  ESP32 startup/reset separately.
+- The Waveshare P4 64×32 is specified as 1/16 scan, which needs rows A to D.
+  Reference: https://docs.waveshare.com/RGB-Matrix-Px-64x32
 
-This schematic uses the selected 30-pin ESP32 development-board pinout, with
-USB at the bottom of the board diagram. J8 and J9 are 15-pin female sockets.
-Confirm the actual board pinout and distance between header rows before layout.
+## Power
 
-| Function | ESP32 GPIO |
-| --- | --- |
-| Matrix R1, G1, B1 | 23, 19, 18 |
-| Matrix R2, G2, B2 | 17, 16, 32 |
-| Matrix row A, B, C | 33, 25, 26 |
-| Matrix clock, latch, output enable | 27, 14, 13 |
-| Matrix row D | 4, proposed; verify board routing and reset behavior |
-| Buzzer breakout signal | 2 through a 5 V buffer |
-| Buffer enable | Hardwired low on both ICs. GPIO12 is unused. |
-| DHT data | 15, 3.3 V logic |
-| I²C SDA, SCL | 21, 22, 3.3 V logic |
+J4 feeds the 5 V rail through Q2 (Vishay SUP53P06-20-E3), wired as
+reverse-polarity protection. C3 is 470 µF, 16 V, 8 mm diameter; observe its polarity. C4 is
+100 nF on 3V3. There is no fuse and no panel power output on this board.
 
-## Current schematic and pending PCB revision
+Power the panel directly from a regulated 5 V supply with common ground. Do not
+feed it through this board. The input path from J4 through Q2 to C3 is
+1.8 mm wide. The 5 V tracks beyond it are narrower: mostly 0.5 mm toward the
+buffers and JP1, with 0.2 to 0.3 mm sections, and 0.3 mm to the buzzer. The
+track from JP1 to ESP32 VIN is 0.5 mm.
 
-The rebuilt schematic connects all confirmed HUB75 signals. J3 pin 12 is
-intentionally isolated pending physical verification; buffered GPIO4 row D
-is available on U2 pin 13 (`PANEL_D_VERIFY`). J3 pin 8 (E) is also isolated.
-The Waveshare P4 64×32 is specified as 1/16 scan, which requires row addresses
-A through D. Confirm the physical connector orientation and pin labels before
-connecting D and powering the panel. GPIO4 is not a classic ESP32 strapping pin.
-The existing PCB still needs to be synchronized with the rebuilt schematic.
+Recommended fusing, not yet decided: split the wiring at the 5 V supply.
 
-Use both SN74HCT245N devices for the 13 display signals: six RGB data lines,
-four row addresses, clock, latch and panel output enable. Connect ESP32 signals
-to the A sides, panel signals to the B sides, and set DIR high. Each buffer needs
-its own 100 nF decoupling capacitor close to its supply pins. On both ICs,
-connect pins 1 and 20 to +5 V and pins 9 (A7), 10 and 19 (active-low enable)
-to ground. Leave pin 11 (B7 output) open. Both buffers are always enabled.
-Drive GPIO13 high as early as possible to blank the panel during setup.
-The panel may flash before firmware takes control.
+- Board lead to J4: slow-blow fuse of about 1 A. This assumes a load of about
+  0.6 A, which is an estimate and has not been measured.
+- Panel lead: its own fuse of about 5 A, with wire rated for it. The panel is
+  listed at 5 V / 4 A.
 
-JP1 remains in the schematic and PCB plan as an optional removable
-ESP VIN power link. For the initial build, omit the physical jumper and use a
-removable wire link between its two connection points. Remove that link before
-USB programming to isolate the ESP32 from the shared 5 V rail. Verify the
-module's power path and do not drive unpowered buffers.
-
-Reference: https://docs.waveshare.com/RGB-Matrix-Px-64x32
+JP1 links the 5 V rail to ESP32 VIN (J1 pin 19). Remove the link before USB
+programming to isolate the ESP32 from the shared 5 V rail. Verify the module's
+power path and do not drive unpowered buffers.
 
 ## Research and verification checklist
 
@@ -141,23 +168,16 @@ Sources: https://www.ti.com/lit/ds/symlink/sn74hct245.pdf;
 https://documentation.espressif.com/esp32_datasheet_en.pdf;
 https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA
 
-F1 is a placeholder: choose its rating and footprint after measuring panel
-current. Choose a suitable 5 V supply, connectors, wires and PCB copper. J5
-supplies panel power. Observe C3 polarity and place C1 and C2 close to the ICs.
+Match every footprint to the purchased component. J9 assumes a 5 V buzzer
+breakout with a compatible logic input, not a bare buzzer. Verify its input
+current, active level and pin order.
 
-Schematic footprints are provisional. They include 2.54 mm signal headers,
-an IDC 2×8 header, a 12.5 mm radial bulk capacitor, 5 mm pitch terminal blocks,
-and a 5×20 mm fuse holder. Match every footprint to the purchased component;
-the selected terminals and fuse holder have not been checked for panel current.
+GPIO2 is a boot-strapping pin; check the buzzer load during reset and flashing. GPIO12 also requires the proper low reset state. Review USB and 5 V
+power sequencing for backfeeding and unpowered devices.
 
-J7 assumes a 5 V buzzer breakout with a compatible logic input, not a bare
-buzzer. Verify its input current, active level and pin order. Verify sensor pin
-orders and 3.3 V logic compatibility. GPIO2 and GPIO15 are boot-strapping pins;
-check attached loads during reset and flashing. GPIO12 also requires the proper
-low reset state. Review USB and 5 V power sequencing for backfeeding and
-unpowered devices.
+ERC does not verify real hardware. Power isolation, component ratings, physical
+fit and timing with the ESP32 remain unverified. The script comparison found
+every net joined by tracks, except GND, which relies on the bottom copper fill.
 
-ERC does not verify real hardware. Power isolation, component ratings,
-physical fit, timing and panel compatibility remain unverified. The PCB has a
-preliminary placement and one partially routed signal. Most connections remain
-unrouted; this project is not ready for fabrication or power-up.
+The board files pass the design checks. Before ordering or powering up, still
+check the ESP32 module's pin labels and 25.4 mm row spacing on the real module.
