@@ -10,3 +10,11 @@ firmware/.clangd
 firmware/compile_commands.json
 firmware/.pio-core
 *.cjs
+.codex
+.gemini
+graphify-out/cache
+graphify-out
+temp
+*.png
+*.FCBak
+*.cxprj
