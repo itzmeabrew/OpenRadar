@@ -525,6 +525,9 @@ void settingsPage() {
   body += checkbox("location", s.location);
   body += field("latitude", String(s.latitude, 5));
   body += field("longitude", String(s.longitude, 5));
+  body += "<p><a href='https://open-meteo.com/'>Weather data by Open-Meteo.com</a> "
+          "(<a href='https://creativecommons.org/licenses/by/4.0/'>CC BY 4.0</a>)"
+          "</p>";
   body +=
       "<p>Enter current root CA PEM certificates for optional HTTPS feeds.</p>";
   body +=
