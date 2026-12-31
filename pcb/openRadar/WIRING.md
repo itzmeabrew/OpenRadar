@@ -20,7 +20,7 @@ grounds pin 12 would short that output and could damage U2.
 
 ### Before ordering
 
-The order files are in `fabrication/`: `OpenRadar-v1.4-gerbers.zip` and
+The order files are in `fabrication/`: `OpenRadar-v1.5-gerbers.zip` and
 `OpenRadar-BOM.csv`. The copper and drill data match the board saved on
 2026-12-31. Export them again after any board change.
 
@@ -108,12 +108,16 @@ decouple them.
 | 7 | B2 | 8 | Not connected |
 | 9 | Row A | 10 | Row B |
 | 11 | Row C | 12 | Row D |
-| 13 | CLK | 14 | LAT |
+| 13 | CLK through R6 | 14 | LAT |
 | 15 | OE | 16 | GND |
 
 - U1 carries B2, rows A to C, CLK, LAT and OE. GPIO12 enables it through R3
   (4.7 kΩ) and Q1, which pull U1 pin 19 low. R1 (10 kΩ) holds pin 19 high and
   R4 (100 kΩ) holds Q1 off until then. R2 (10 kΩ) pulls panel OE high.
+- R6 (33 Ω) is in series with CLK, between U1 pin 14 (net `CLK_BUF`) and J3 pin
+  13 (net `CLK`), to soften the clock edges. It is on the underside beside U1. A
+  0 Ω resistor or a wire link can replace it, but don't leave it out: without
+  either, the panel gets no clock.
 - U2 carries R1, G1, B1, R2, G2, row D and the buzzer signal. Its pin 19 is
   grounded, so it is always enabled.
 - GPIO4 connects through U2 pins 7 and 13 straight to J3 pin 12 (net
