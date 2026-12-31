@@ -779,7 +779,52 @@ void drawFlightFrame(uint32_t now) {
   }
 }
 
+// Disaster alert event screen (sample data), outside the rotation.
+const uint32_t ALERT_BLINK_MS = 500UL;
+const uint32_t ALERT_RED = 0x4C54FF;  // sRGB (255, 84, 76)
+const uint32_t ALERT_INK = 0x080721;  // sRGB (33, 7, 8)
+const uint32_t ALERT_ICE = 0xFFFAE0;  // sRGB (224, 250, 255)
+const uint32_t ALERT_GOLD = 0x43BFFF; // sRGB (255, 191, 67)
+bool alertActive = false;
+bool alertInverted = false;  // Blink phase last drawn.
+uint32_t alertStartedAt = 0;
+
+// Centered 3x5 text in 24-bit colour: drawSmallText only takes 2-bit colours and has no '!'.
+void drawAlertText(const char *text, int y, uint32_t colour, int scale = 1) {
+  const uint8_t bang[5] = { 2, 2, 2, 0, 2 }, colon[5] = { 0, 2, 0, 2, 0 };
+  int x = (64 - (int(strlen(text)) * 4 - 1) * scale) / 2;
+  for (; *text; text++, x += 4 * scale) {
+    const int glyph = fontIndex(*text);
+    const uint8_t *rows = *text == '!' ? bang : *text == ':' ? colon
+                          : glyph >= 0 ? FONT_3X5[glyph] : nullptr;
+    if (!rows) continue;
+    for (int row = 0; row < 5; row++)
+      for (int col = 0; col < 3; col++)
+        if (rows[row] & (4 >> col))
+          fillValueArea(x + col * scale, y + row * scale, scale, scale, colour);
+  }
+}
+
+bool alertPhase(uint32_t now) {
+  return ((now - alertStartedAt) / ALERT_BLINK_MS) & 1;
+}
+
+void drawAlertScreen(uint32_t now) {
+  alertInverted = alertPhase(now);
+  fillValueArea(0, 0, 64, 32, 0);
+  if (!alertInverted) fillValueArea(0, 0, 64, 8, ALERT_RED);
+  drawAlertText("TEST ! ALERT", 1, alertInverted ? ALERT_RED : ALERT_INK);
+  drawAlertText("FLOOD", 11, ALERT_ICE, 2);
+  drawAlertText("KOCHI  TO 21:00", 25, ALERT_GOLD);
+}
+
 void renderCurrentScreen(uint32_t now) {
+  if (alertActive) {
+    drawAlertScreen(now);
+    applyColorCorrection();
+    redrawRequested = false;
+    return;
+  }
   if (currentScreen == FLIGHT_SCREEN) {
     drawFlightFrame(now);
   } else if (currentScreen == F1_SCREEN) {
@@ -869,6 +914,7 @@ void selectScreen(int step, uint32_t now) {
   lastFlightRender = now;
 
   redrawRequested = true;
+  alertActive = false;
 
   Serial.print("Screen ");
 
@@ -909,6 +955,20 @@ void handleSerial(uint32_t now) {
     if (!strcmp(command, "n")) selectScreen(1, now);
 
     else if (!strcmp(command, "p")) selectScreen(-1, now);
+
+    else if (!strcmp(command, "alert")) {
+      alertActive = true;
+      alertStartedAt = now;
+      redrawRequested = true;
+      Serial.println("Alert shown");
+    } else if (!strcmp(command, "clear")) {
+      if (alertActive) {
+        alertActive = false;
+        screenChangedAt = now;
+        redrawRequested = true;
+        Serial.println("Alert cleared");
+      }
+    }
 
     else if (!strcmp(command, "pause")) {
 
@@ -997,7 +1057,7 @@ void setup() {
   Serial.begin(115200);
 
   updateGammaTable(1.0f);
-  Serial.println("OpenRadar: n, p, pause, resume, brightness 0-255, gamma 0.5-3.0, rgb R G B, dither on/off");
+  Serial.println("OpenRadar: n, p, pause, resume, alert, clear, brightness 0-255, gamma 0.5-3.0, rgb R G B, dither on/off");
   Serial.println("Brightness starts at 200/255, gamma 1.0 = IEC sRGB, RGB gains 100/100/100, dithering on");
 
 
@@ -1134,7 +1194,7 @@ void loop() {
 
 
 
-  if (!rotationPaused && now - screenChangedAt >= SCREEN_HOLD_MS) {
+  if (!alertActive && !rotationPaused && now - screenChangedAt >= SCREEN_HOLD_MS) {
 
     selectScreen(1, now);
   }
@@ -1143,7 +1203,10 @@ void loop() {
 
   bool animationFrameDue = false;
 
-  if (currentScreen < 4 && clockStarted[currentScreen]) {
+  if (alertActive) {
+    if (alertPhase(now) != alertInverted) redrawRequested = true;
+
+  } else if (currentScreen < 4 && clockStarted[currentScreen]) {
 
     const uint32_t elapsed = (now - clockStartedAt[currentScreen]) / 1000UL;
 
@@ -1188,7 +1251,7 @@ void loop() {
     if (elapsed != progressLastStep[slot]) redrawRequested = true;
   }
 
-  if (currentScreen == F1_SCREEN) {
+  if (!alertActive && currentScreen == F1_SCREEN) {
 
     static uint8_t lastF1Frame = 255;
 
@@ -1201,7 +1264,7 @@ void loop() {
       animationFrameDue = true;
     }
 
-  } else if (currentScreen == FLIGHT_SCREEN && now - lastFlightRender >= 250UL) {
+  } else if (!alertActive && currentScreen == FLIGHT_SCREEN && now - lastFlightRender >= 250UL) {
 
     lastFlightRender = now;
 
