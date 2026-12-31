@@ -4,8 +4,6 @@
 
 > **Status: early development, not a finished device.** The ESP32 firmware builds and the portable code passes its native tests. The carrier board has not been ordered, and the ESP32 firmware and the board have not been tested on hardware. Panel output is off by default until you have checked your wiring.
 
-> **[PLACEHOLDER: photos]** Add photos of the display, the board and the case here.
-
 ## What exists today
 
 | Part | State |
