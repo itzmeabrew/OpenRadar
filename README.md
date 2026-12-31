@@ -313,4 +313,4 @@ For background, read the [architecture guide](docs/architecture.md). The [ESP32 
 
 OpenRadar is under the [MIT License](LICENSE). This covers the code, documentation, carrier board, case and artwork.
 
-Third-party libraries are downloaded during the build and keep their own licences.
+Third-party libraries, trademarks and names are not covered and remain under their own terms.
