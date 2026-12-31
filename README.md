@@ -319,7 +319,7 @@ Copyright (c) 2026 Abrew Abraham Alex. The project's own code, documentation, ca
 
 ### Names and trademarks
 
-OpenRadar is an independent project. It is not affiliated with or endorsed by Radar Store or any other company, team, league, exchange or service named here. Names and trademarks belong to their owners and are used only to identify them.
+OpenRadar is a separate, independent project. It is not a Radar Store product, and it is not affiliated with or endorsed by Radar Store or any other company, team, league, exchange or service named here. Names and trademarks belong to their owners and are used only to identify them.
 
 The sample screens and design files show some real names as example text, including NIFTY 50, TCS, Bitcoin, sports teams, racing drivers, a song, an artist and an airline flight. The values are made up. The names do not suggest any connection or approval.
 
