@@ -10,8 +10,8 @@ namespace pins
     constexpr int A = 33, B = 25, C = 26, D = 4;
     // CLK shifts pixel data, LAT latches a row, OE blanks the panel, ENABLE controls the buffer.
     constexpr int CLK = 27, LAT = 14, OE = 13, ENABLE = 12;
-    // Shared I2C bus, room sensor data, and buzzer output pins.
-    constexpr int SDA = 21, SCL = 22, DHT = 15, BUZZER = 2;
+    // Shared sensor/RTC I2C bus and buzzer output pin.
+    constexpr int SDA = 21, SCL = 22, BUZZER = 2;
     // PCF8574 address with A0, A1 and A2 tied to GND.
     constexpr int KEYPAD_ADDRESS = 0x20;
     // Input-only GPIO34 needs an external pull-up to 3.3 V.
