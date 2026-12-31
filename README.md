@@ -287,10 +287,10 @@ See the [case guide](case/README.md) for the included files, the missing models 
 
 ## Known limits
 
-- The carrier board has not been ordered or tested. On 31 December 2026 the v1.2 design passed KiCad's design rule check with no errors or warnings. The electrical rules check gave no errors and two warnings, both on buffer pin A7. Run both again after any change.
-- The ESP32 module's pin labels and 25.4 mm row spacing have not been checked against a real module.
+- The carrier board has not been ordered or tested. On 31 December 2026 the v1.4 design passed KiCad's design rule check with no errors or warnings. The electrical rules check gave no errors and two warnings, both on buffer pin A7. Run both again after any change.
+- The ESP32 sockets are 25.4 mm apart to fit a DevKitC V4, which has not been checked with a real module. Measure any other module before ordering, because some are narrower.
 - The board has no 5 V fuse. The wiring guide recommends fuses, but the choice is not final.
-- The [v1.2 Gerber order files](pcb/openRadar/fabrication/OpenRadar-v1.2-gerbers.zip) match the saved board. Export them again after any board change, and read [Before ordering](pcb/openRadar/WIRING.md#before-ordering) first.
+- The [v1.4 Gerber order files](pcb/openRadar/fabrication/OpenRadar-v1.4-gerbers.zip) match the saved board. Export them again after any board change, and read [Before ordering](pcb/openRadar/WIRING.md#before-ordering) first.
 - The firmware expects a 64×32 panel with 1/16 scan. Other panels are not supported.
 - Focus timer, event and routine changes made over serial are not saved after a restart.
 - Daylight saving needs a manual change to the UTC offset.

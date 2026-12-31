@@ -20,12 +20,14 @@ grounds pin 12 would short that output and could damage U2.
 
 ### Before ordering
 
-The order files are in `fabrication/`: `OpenRadar-v1.2-gerbers.zip` and
+The order files are in `fabrication/`: `OpenRadar-v1.4-gerbers.zip` and
 `OpenRadar-BOM.csv`. The copper and drill data match the board saved on
 2026-12-31. Export them again after any board change.
 
-- Still open: the ESP32 module has not arrived. When it does, compare its pin
-  labels and 25.4 mm row spacing with the socket table below. The sockets follow the DevKitC V4, not a measured module.
+- Still open: the ESP32 module has not arrived. The sockets fit the Espressif
+  DevKitC V4. Measure any other module before ordering the board: its pin rows
+  must be 25.4 mm apart, center to center, and its pin labels must match the
+  socket table below.
 - Decide on the 5 V fuses. The board has none; see the recommendation under Power.
 - Rerun KiCad's ERC and DRC after any further change. On 2026-12-31 the DRC had
   no errors or warnings; the ERC had no errors and two warnings on buffer pin
@@ -37,10 +39,12 @@ J1 and J2 are 1×19 female sockets on 25.4 mm row centers with 2.54 mm pin pitch
 Seen from the top, J1 (3V3 row) is on the left and J2 (GND row) is on the right.
 Pin 1 of both is at the upper board edge. Fit the module on the top side,
 components up, with its antenna toward the upper edge and USB toward the lower.
-The pin order follows the [DevKitC V4 reference](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html)
-and the [QuartzComponents DVB-QC0404 product photograph](https://quartzcomponents.com/collections/all/products/esp32-development-board-wifi-bluetooth).
-Row spacing is inferred from the photo. The seller provides no dimensioned
-drawing and describes Micro USB, so measure the delivered board.
+
+The sockets are made for the Espressif [DevKitC V4](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html),
+which sets their pin order and row spacing. Other 38-pin modules can be narrower.
+The [QuartzComponents ESP32S board](https://quartzcomponents.com/collections/all/products/esp32-development-board-wifi-bluetooth)
+looks about 23 mm between rows, scaled from shop photos and not certain, so it
+may not fit. Measure any module other than the DevKitC V4 before ordering.
 
 | Carrier pin | Function | Carrier pin | Function |
 | --- | --- | --- | --- |
@@ -190,7 +194,9 @@ power sequencing for backfeeding and unpowered devices.
 
 ERC does not verify real hardware. Power isolation, component ratings, physical
 fit and timing with the ESP32 remain unverified. The script comparison found
-every net joined by tracks, except GND, which relies on the bottom copper fill.
+every net joined by tracks, except GND, which relies on the ground fills. Both
+sides of the board have one, joined by 18 vias. Neither fill runs under the
+ESP32's antenna.
 
 The board files pass the design checks. Before ordering or powering up, still
 check the ESP32 module's pin labels and 25.4 mm row spacing on the real module.
