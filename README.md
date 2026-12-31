@@ -2,7 +2,7 @@
 
 **A Wi-Fi RGB LED matrix dashboard for the classic ESP32.** OpenRadar is a desk display for time, room conditions, weather, earthquakes, alerts and small pixel-art screens. It drives a 64×32 HUB75 panel and is set up from a browser. It needs no phone app or cloud account.
 
-OpenRadar is an independent open source project inspired by the [Radar](https://radar.store/) desk display. It is not affiliated with or endorsed by Radar Store.
+OpenRadar is an independent open source project inspired by the [Radar](https://radar.store/) desk display. It is not affiliated with or endorsed by Radar Store. The code, artwork and hardware are original work, apart from third-party libraries. Radar's public website was reviewed for feature ideas.
 
 > **Status: early development, not a finished device.** The ESP32 firmware builds and the portable code passes its native tests. The carrier board has not been ordered, and the ESP32 firmware and the board have not been tested on hardware. Panel output is off by default until you have checked your wiring.
 
