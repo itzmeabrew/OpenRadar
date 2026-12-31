@@ -1,0 +1,66 @@
+import FreeCAD as App
+import Part
+from FreeCAD import Vector
+
+# Preliminary nominal geometry; confirm the panel, mounting and cable sizes.
+W, H, depth = 280.0, 152.0, 45.0
+doc = App.newDocument('OpenRadar_Case_Preliminary')
+
+def box(x, y, z, dx, dy, dz):
+    return Part.makeBox(dx, dy, dz, Vector(x, y, z))
+
+# The 3 mm lip overlaps the assumed 256 x 128 mm panel by 2 mm per edge.
+shell = box(0, 0, 0, W, H, depth)
+shell = shell.cut(box(11, 11, 3, 258, 130, 43))
+shell = shell.cut(box(14, 14, -1, 252, 124, 5))
+corners = [(6, 6), (274, 6), (6, 146), (274, 146)]
+for x, y in corners:
+    shell = shell.fuse(Part.makeCylinder(4, 42, Vector(x, y, 3)))
+    shell = shell.cut(Part.makeCylinder(1.25, 12, Vector(x, y, 34)))
+# Image-derived provisional 3 x 2 panel mount pattern. Measure the actual panel.
+mount_centers = [(16, 16), (140, 16), (264, 16),
+                 (16, 136), (140, 136), (264, 136)]
+for x, y in mount_centers:
+    boss = Part.makeCylinder(4, 3, Vector(x, y, 17))
+    web_y = 10 if y < 76 else 136
+    web = box(x - 4, web_y, 17, 8, 6, 3)
+    mount = boss.fuse(web).cut(Part.makeCylinder(1.7, 5, Vector(x, y, 16)))
+    shell = shell.fuse(mount)
+shell = shell.removeSplitter()
+body = doc.addObject('PartDesign::Feature', 'FrontHousing')
+body.Label = 'Front housing - provisional rear insert brackets'
+body.Shape = shell
+body.addProperty('App::PropertyLength', 'MountHoleOffset', 'Provisional panel mounts')
+body.MountHoleOffset = 4
+body.addProperty('App::PropertyLength', 'MountBossOD', 'Provisional panel mounts')
+body.MountBossOD = 8
+body.addProperty('App::PropertyLength', 'MountBossHeight', 'Provisional panel mounts')
+body.MountBossHeight = 3
+body.addProperty('App::PropertyLength', 'MountPilotDiameter', 'Provisional panel mounts')
+body.MountPilotDiameter = 3.4
+body.addProperty('App::PropertyLength', 'MountPilotDepth', 'Provisional panel mounts')
+body.MountPilotDepth = 3
+body.addProperty('App::PropertyString', 'MountHoleCentersXY', 'Provisional panel mounts')
+body.MountHoleCentersXY = '(16,16), (140,16), (264,16), (16,136), (140,136), (264,136) mm'
+
+# Exploded rear cover, shown 3 mm behind the housing for inspection.
+cover = box(0, 0, 48, W, H, 3)
+for x, y in corners:
+    cover = cover.cut(Part.makeCylinder(1.7, 5, Vector(x, y, 47)))
+for y in (43, 51, 59, 67, 75, 83, 91, 99, 107):
+    cover = cover.cut(box(90, y, 47, 100, 3, 5))
+cover = cover.removeSplitter()
+back = doc.addObject('PartDesign::Feature', 'RearCover')
+back.Label = 'Vented rear cover - exploded 3 mm'
+back.Shape = cover
+
+doc.recompute()
+assert shell.isValid() and cover.isValid()
+assert len(shell.Solids) == 1 and len(cover.Solids) == 1
+if App.GuiUp:
+    body.ViewObject.ShapeColor = (0.20, 0.23, 0.27)
+    back.ViewObject.ShapeColor = (0.43, 0.48, 0.54)
+    Gui.activeDocument().activeView().viewAxonometric()
+    Gui.activeDocument().activeView().fitAll()
+doc.recompute()
+doc.saveAs(r'OpenRadar_Preliminary.FCStd')
