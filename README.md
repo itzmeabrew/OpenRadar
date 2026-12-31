@@ -13,7 +13,7 @@
 | [ESP32 firmware](firmware/src/device/README.md) | Builds with PlatformIO. Not tested on hardware |
 | [Native simulator and tests](firmware/src/native/main.cpp) | Run on a PC without hardware |
 | [UNO R4 demo](firmware/examples/UnoR4OpenRadarDemo/UnoR4OpenRadarDemo.ino) | Offline demo with 20 screens of sample data |
-| [Carrier board](pcb/openRadar/WIRING.md) | KiCad design. Not ordered; order files not included yet |
+| [Carrier board](pcb/openRadar/WIRING.md) | KiCad design with order files. Not ordered or tested |
 | [Case](case/README.md) | Provisional files. No printed fit recorded |
 
 ### ESP32 firmware
@@ -161,7 +161,7 @@ OpenRadar/
 ├── design/       Screen artwork, FigCraft sources and a browser prototype
 ├── docs/         Architecture, ESP32 plan and display research
 ├── firmware/     PlatformIO project and Arduino UNO R4 examples
-└── pcb/          KiCad carrier board, wiring guide and parts list
+└── pcb/          KiCad carrier board, wiring guide, parts list and order files
 ```
 
 ## Parts
@@ -287,10 +287,10 @@ See the [case guide](case/README.md) for the included files, the missing models 
 
 ## Known limits
 
-- The carrier board has not been ordered or tested. Run KiCad's design rule and electrical rules checks before ordering.
+- The carrier board has not been ordered or tested. On 31 December 2026 the v1.2 design passed KiCad's design rule check with no errors or warnings. The electrical rules check gave no errors and two warnings, both on buffer pin A7. Run both again after any change.
 - The ESP32 module's pin labels and 25.4 mm row spacing have not been checked against a real module.
 - The board has no 5 V fuse. The wiring guide recommends fuses, but the choice is not final.
-- Gerber order files are not included yet. Export them again from the final board before ordering.
+- The [v1.2 Gerber order files](pcb/openRadar/fabrication/OpenRadar-v1.2-gerbers.zip) match the saved board. Export them again after any board change, and read [Before ordering](pcb/openRadar/WIRING.md#before-ordering) first.
 - The firmware expects a 64×32 panel with 1/16 scan. Other panels are not supported.
 - Focus timer, event and routine changes made over serial are not saved after a restart.
 - Daylight saving needs a manual change to the UTC offset.

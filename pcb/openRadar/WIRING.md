@@ -20,15 +20,16 @@ grounds pin 12 would short that output and could damage U2.
 
 ### Before ordering
 
-The order files are in `fabrication/`. Their copper and drill data match the
-board saved on 2026-12-31. Export them again after any board change.
+The order files are in `fabrication/`: `OpenRadar-v1.2-gerbers.zip` and
+`OpenRadar-BOM.csv`. The copper and drill data match the board saved on
+2026-12-31. Export them again after any board change.
 
 - Still open: the ESP32 module has not arrived. When it does, compare its pin
   labels and 25.4 mm row spacing with the socket table below. The sockets follow the DevKitC V4, not a measured module.
 - Decide on the 5 V fuses. The board has none; see the recommendation under Power.
 - Rerun KiCad's ERC and DRC after any further change. On 2026-12-31 the DRC had
   no errors or warnings; the ERC had no errors and two warnings on buffer pin
-  A7. The older `drc-konnect.json`, from 2026-12-23, does not cover this board.
+  A7.
 
 ## ESP32 sockets
 
@@ -120,9 +121,21 @@ decouple them.
 
 ## Power
 
-J4 feeds the 5 V rail through Q2 (Vishay SUP53P06-20-E3), wired as
-reverse-polarity protection. C3 is 470 µF, 16 V, 8 mm diameter; observe its polarity. C4 is
+J4 feeds the 5 V rail through Q2 (IRF4905PBF), wired as reverse-polarity
+protection. C3 is 470 µF, 16 V, 8 mm diameter; observe its polarity. C4 is
 100 nF on 3V3. There is no fuse and no panel power output on this board.
+
+Check Q2 after soldering. Its on-resistance is only guaranteed with a 10 V gate,
+and this board gives it 5 V, so it may not switch on fully. With the
+board running and Wi-Fi on, so that it draws its normal current, measure the DC
+voltage between Q2's middle and right pins (5 V in and 5 V out, seen from the top
+with J4 on the left):
+
+- Under 0.2 V: good.
+- About 0.6 V or more: Q2 is not switching on and only its body diode conducts.
+  The 5 V rail may then be too low for the buffers. Replace Q2 with a P-channel part
+  specified for a 4.5 V gate and the same pin order.
+- In between: Q2 is only partly on. Treat it as a fail too.
 
 Power the panel directly from a regulated 5 V supply with common ground. Do not
 feed it through this board. The input path from J4 through Q2 to C3 is

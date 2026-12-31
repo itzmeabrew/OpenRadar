@@ -9067,7 +9067,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SUP53P06-20-E3"
+		(property "Value" "IRF4905PBF"
 			(at 183 226.7 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9089,7 +9089,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheet.octopart.com/SUP53P06-20-E3-Vishay-datasheet-5459046.pdf"
+		(property "Datasheet" "https://www.infineon.com/dgdl/irf4905pbf.pdf?fileId=5546d462533600a4015355e32165197c"
 			(at 193.04 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -9111,7 +9111,7 @@
 				)
 			)
 		)
-		(property "MPN" "SUP53P06-20-E3"
+		(property "MPN" "IRF4905PBF"
 			(at 193.04 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -9122,7 +9122,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Vishay"
+		(property "Manufacturer" "Infineon"
 			(at 193.04 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -9150,16 +9150,7 @@
 				)
 			)
 		)
-	
-		(property "LCSC" "C142597"
-			(at 193.04 231.14 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		))
+	)
 	(symbol
 		(lib_id "power:GND")
 		(at 144.78 78.74 0)

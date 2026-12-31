@@ -12,7 +12,7 @@
 "J12","KEYPAD I2C + INT","Connector_PinSocket_2.54mm:PinSocket_1x05_P2.54mm_Vertical","","","1"
 "JP1","ESP VIN link","Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical","PZ254V-11-02P","C492401","1"
 "Q1","2N3904BU","Package_TO_SOT_THT:TO-92","2N3904BU","C124482","1"
-"Q2","SUP53P06-20-E3","Package_TO_SOT_THT:TO-220-3_Vertical","SUP53P06-20-E3","C142597","1"
+"Q2","IRF4905PBF","Package_TO_SOT_THT:TO-220-3_Vertical","IRF4905PBF","","1"
 "R1,R2,R5","10k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","MF1-4W-10k","C119347","3"
 "R3","4.7k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","MF1-4W-4.7k","C119339","1"
 "R4","100k","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","MF1-4W-100k","C119369","1"
