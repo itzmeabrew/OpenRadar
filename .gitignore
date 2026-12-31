@@ -18,3 +18,8 @@ temp
 *.png
 *.FCBak
 *.cxprj
+~*.lck
+*.kicad_prl
+*_pre-migration_*.pdf
+.impeccable
+case/case.3mf
