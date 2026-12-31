@@ -3,7 +3,6 @@
 #include "radar/DashboardPolicy.h"
 #include "radar/Graphics.h"
 #include "radar/Scheduler.h"
-#include "radar/ScreenCatalog.h"
 #include "radar/ScreenWidgets.h"
 #include <Adafruit_BMP280.h>
 #include <Arduino.h>
