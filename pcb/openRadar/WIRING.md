@@ -20,7 +20,7 @@ grounds pin 12 would short that output and could damage U2.
 
 ### Before ordering
 
-The order files are in `fabrication/`: `OpenRadar-v1.5-gerbers.zip` and
+The order files are in `fabrication/`: `OpenRadar-v1.6-gerbers.zip` and
 `OpenRadar-BOM.csv`. The copper and drill data match the board saved on
 2026-12-31. Export them again after any board change.
 
@@ -199,7 +199,7 @@ power sequencing for backfeeding and unpowered devices.
 ERC does not verify real hardware. Power isolation, component ratings, physical
 fit and timing with the ESP32 remain unverified. The script comparison found
 every net joined by tracks, except GND, which relies on the ground fills. Both
-sides of the board have one, joined by 18 vias. Neither fill runs under the
+sides of the board have one, joined by 26 vias. Neither fill runs under the
 ESP32's antenna.
 
 The board files pass the design checks. Before ordering or powering up, still
