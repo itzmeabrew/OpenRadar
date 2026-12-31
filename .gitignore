@@ -23,3 +23,5 @@ temp
 *_pre-migration_*.pdf
 .impeccable
 case/case.3mf
+pcb/openRadar/.history/
+pcb/openRadar/temp-freerouting.dsn
