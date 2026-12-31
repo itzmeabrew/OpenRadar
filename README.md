@@ -309,8 +309,51 @@ For hardware changes, include the exact board and panel, a wiring diagram, measu
 
 For background, read the [architecture guide](docs/architecture.md). The [ESP32 plan](docs/esp32-implementation-plan.md) covers work that is mostly not built yet.
 
-## License
+## Legal
 
-OpenRadar is under the [MIT License](LICENSE). This covers the code, documentation, carrier board, case and artwork.
+This section is general information, not legal advice.
 
-Third-party libraries, trademarks and names are not covered and remain under their own terms.
+### License
+
+Copyright (c) 2026 Abrew Abraham Alex. The project's own code, documentation, carrier board, case and artwork are under the [MIT License](LICENSE). Third-party material is not covered and keeps its own terms.
+
+### Names and trademarks
+
+OpenRadar is an independent project. It is not affiliated with or endorsed by Radar Store or any other company, team, league, exchange or service named here. Names and trademarks belong to their owners and are used only to identify them.
+
+The sample screens and design files show some real names as example text, including NIFTY 50, TCS, Bitcoin, sports teams, racing drivers, a song, an artist and an airline flight. The values are made up. The names do not suggest any connection or approval.
+
+### Third-party software and parts
+
+This repository holds source and design files, not built firmware. PlatformIO or the Arduino IDE downloads the software below when you build.
+
+| Component | Used for | Licence |
+| --- | --- | --- |
+| [ESP32-HUB75-MatrixPanel-DMA](https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA) 3.0.12 | ESP32 panel driver | MIT |
+| [RTClib](https://github.com/adafruit/RTClib) 2.1.4 | Clock module | MIT |
+| [Adafruit BMP280 Library](https://github.com/adafruit/Adafruit_BMP280_Library) 2.6.8 | Pressure sensor | BSD |
+| [Adafruit BusIO](https://github.com/adafruit/Adafruit_BusIO) | Used by the Adafruit libraries | MIT |
+| [Adafruit Unified Sensor](https://github.com/adafruit/Adafruit_Sensor) | Used by the BMP280 library | Apache 2.0 |
+| [ArduinoJson](https://github.com/bblanchon/ArduinoJson) 7.4.3 | Reading online data | MIT |
+| [Arduino core for ESP32](https://github.com/espressif/arduino-esp32) | ESP32 framework | LGPL 2.1 or later, with parts under other licences such as Apache 2.0 |
+| [Arduino core for UNO R4](https://github.com/arduino/ArduinoCore-renesas) | UNO R4 examples | MIT, with parts under the LGPL |
+| [KiCad libraries](https://www.kicad.org/libraries/license/) | Standard symbols and footprints in the board files | CC BY-SA 4.0, with an exception for designs that use them |
+
+If you share a built firmware image, you must follow the licences of everything inside it. The LGPL has its own conditions, including access to the library source and a way for people to use a changed version of the library.
+
+### Online data
+
+You are responsible for following each service's terms. Use your own accounts and API keys where a service needs them.
+
+- **Weather:** [Weather data by Open-Meteo.com](https://open-meteo.com/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenRadar rounds the temperature to one decimal place. The free service is for [non-commercial use](https://open-meteo.com/en/terms) and has request limits.
+- **Earthquakes:** data courtesy of the [U.S. Geological Survey](https://earthquake.usgs.gov/).
+- **Alerts:** the feed you choose has its own terms.
+- **Time:** the firmware uses the [NTP Pool](https://www.ntppool.org/tos.html) and NIST time servers.
+
+### Safety and warranty
+
+- **As is:** everything here is provided without warranty, as the [MIT License](LICENSE) states. You build and use it at your own risk.
+- **Not certified:** the design has not been tested or certified for electrical, fire or radio safety. If you sell or give away devices, you are responsible for the rules where you live.
+- **Power:** the 5 V supply can deliver enough current to overheat wires and start a fire. Use a suitable certified supply, correct wire sizes and fuses. Check polarity before you connect power, and do not leave a new build running unattended.
+- **Alerts:** do not rely on OpenRadar for safety. Weather, earthquake and disaster information can be late, wrong or missing. Follow official warnings.
+- **Market data:** market screens are for information only and are not financial advice.
