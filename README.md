@@ -2,7 +2,7 @@
 
 **A Wi-Fi enabled RGB LED matrix dashboard for ESP32.** OpenRadar is planned as a local-first desktop display for time, room conditions, weather, air quality, astronomy, and public alerts. A browser on the same network will configure the device; no phone app or mandatory cloud account is planned.
 
-> **Current status:** early development. The portable C++ display and widget logic has a native simulator. ESP32 firmware implements HUB75 DMA, local setup, clock and calendar, DHT11, optional BH1750, weather and alert data, messages, graphics and buzzer control. The panel is disabled by default pending physical verification. See [device firmware and bring-up](firmware/src/device/README.md). Do not treat this project as a finished device or an alerting safety system.
+> **Current status:** early development. The portable C++ display and widget logic has a native simulator. ESP32 firmware implements HUB75 DMA, local setup, clock and calendar, AHT20 and BMP280 room sensors, optional BH1750, weather and alert data, messages, graphics and buzzer control. The panel is disabled by default pending physical verification. See [device firmware and bring-up](firmware/src/device/README.md). Do not treat this project as a finished device or an alerting safety system.
 
 ## At a glance
 

@@ -8,7 +8,7 @@
 
 Migrate the 20 UNO R4 visual demo screens into the existing ESP32 Classic firmware, add seven legacy views for a total of 27 stable screen IDs, and deliver a phone/laptop setup flow, startup screen, editable brightness/gamma, cached provider data and recoverable radio behavior.
 
-Keep the existing ESP32 firmware and the user's modified UNO demo as baselines. Preserve the uncommitted PCB and unrelated workspace edits. Do not upload firmware or change the PCB during software phases. Device firmware stays blank until the current PCB revision, panel scan, JP2, GPIO12 reset level and buffer enable are verified. Use fixtures for source tests. Real API keys stay out of source, fixtures, logs and plan.
+Keep the existing ESP32 firmware and the user's modified UNO demo as baselines. Preserve the uncommitted PCB and unrelated workspace edits. Do not upload firmware or change the PCB during software phases. Device firmware stays blank until the current PCB revision, panel scan, HUB75 pin 12 function, GPIO12 reset level and buffer enable are verified. Use fixtures for source tests. Real API keys stay out of source, fixtures, logs and plan.
 
 Each phase gets its own short implementation note in `temp/`, a scoped diff, target build, native test and independent code review. Coding agent must inspect AGENTS and current code before editing, report exact checks, fix review findings and request a second review of changed areas. No phase silently rewrites another phase's files.
 
@@ -23,7 +23,7 @@ Graphify JSON was used for file/symbol navigation. It is stale relative to the c
 - `firmware/src/device/main.cpp`: all device code today. `MatrixDisplay` at line ~122 adapts HUB75, `Settings` and flat `Shared` are at top, Preferences load/save, WebServer routes, Core 0 `networkTask` with 12 KiB stack, `DashboardWidget` six-kind switch and 8-entry positional list, setup and Core 1 Arduino loop.
 - `firmware/src/native/Simulator.h/.cpp`, `firmware/src/native/main.cpp`: RGB565 simulator, scheduler/time assertions and optional BMP export. Existing build target compiles everything except device files.
 - `firmware/examples/UnoR4OpenRadarDemo/`: visual source. PoC scanner, RA4M1 timer, DWT code and pin writes are UNO-only. Reuse palette/art/fonts/behavior after separating graphics from its scanner. Keep this user-modified example intact.
-- `firmware/src/device/Pins.h` and device README: saved Cuprio rev 206 reference, not assembly verification. Panel is assumed 64x32 1/16. GPIO12 controls external buffer and is a boot strap. GPIO2/GPIO15 also have strap constraints.
+- `firmware/src/device/Pins.h` and device README: saved pin map, matching the local KiCad board, not assembly verification. Panel is assumed 64x32 1/16. GPIO12 controls external buffer and is a boot strap. GPIO2 also has a strap constraint; GPIO15 is unconnected.
 
 Documented old device baseline is historical: static RAM 48,776 bytes and flash 1,036,809/1,310,720 bytes. Rebuild and record new numbers in Phase 0. Existing partition has two 1.25 MiB app slots and 1.375 MiB SPIFFS/LittleFS data. Retain this table for initial work. No current RAM margin, 7-bit output, color match, 2 A full-white current, Wi-Fi outage or phone setup has been measured on target hardware.
 
@@ -78,7 +78,7 @@ Use named persistent IDs, independent of screen order. The following 27 IDs and 
 | 18 | `routine` | up to 8 labels, local time/duration/completion |
 | 19 | `next_race` | series, event/track, UTC start/countdown |
 | 20 | `calendar` | date/timezone format |
-| 21 | `sensor` | DHT11 temperature/humidity, optional BH1750 lux |
+| 21 | `sensor` | AHT20 temperature/humidity, BMP280 pressure, optional BH1750 lux |
 | 22 | `weather` | Open-Meteo coords/units/current and sunrise/sunset |
 | 23 | `quake` | USGS coordinates/radius/min magnitude/recent events |
 | 24 | `disaster_alert` | existing HTTPS normalized alert feed, severity/expiry |
@@ -196,7 +196,7 @@ Use the brief's fixed probes: HTTPS health target A and B are compile-time const
 
 The seven blocker proposals are planning defaults for owner review. Before actual service use the owner must accept the documented physically controlled, unencrypted-at-rest development credential model, including isolated AP HTTP transport, then supply actual market symbols/currency, sports competitions/match IDs, flight identifier, creator channel and music access mode through setup. Test credentials/fixtures only until acceptance. Provider account coverage, rights and quota are per-account gates. Gold/Indian market coverage, flight schedule/ETA and live F1 timing may need manual values or another authorized provider.
 
-Physical facts remain unknown: delivered carrier revision, panel exact driver/scan, actual JP2, buffer OE polarity at reset, boot strap levels, full-white power/current/thermal, 7-bit achievable refresh and Wi-Fi/TLS heap headroom. Keep panel disabled until checked. 7-bit, >=100 Hz, brightness 200, 32 KiB heap floor, 250 ms console latency and 24-hour stability are proposed targets, not proven capability.
+Physical facts remain unknown: delivered carrier revision, panel exact driver/scan, panel pin 12 function (row D or ground), buffer OE polarity at reset, boot strap levels, full-white power/current/thermal, 7-bit achievable refresh and Wi-Fi/TLS heap headroom. Keep panel disabled until checked. 7-bit, >=100 Hz, brightness 200, 32 KiB heap floor, 250 ms console latency and 24-hour stability are proposed targets, not proven capability.
 
 Freeze the 27 ID/order contract and implement the proposed defaults for planning: 3-second MUTE enters maintenance and suppresses short mute action; setup AP physical trust; confirmed general internet loss powers radio off even with LAN alive; focus pauses at last saved remainder after restart; routine rolls once at local date boundary including DST. Owner acceptance of physically readable credentials and local AP transport remains necessary before live key entry. Physical compatibility and measured display depth/visual evidence remain hardware gates. Service-specific fields/providers and account quota are selected when configuring real feeds. Any later contract/default change requires owner review; implementation agent must not invent approval.
 
