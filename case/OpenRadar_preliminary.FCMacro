@@ -1,3 +1,4 @@
+import os
 import FreeCAD as App
 import Part
 from FreeCAD import Vector
@@ -63,4 +64,5 @@ if App.GuiUp:
     Gui.activeDocument().activeView().viewAxonometric()
     Gui.activeDocument().activeView().fitAll()
 doc.recompute()
-doc.saveAs(r'OpenRadar_Preliminary.FCStd')
+# Save beside this macro, replacing any earlier copy.
+doc.saveAs(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'OpenRadar_Preliminary.FCStd'))

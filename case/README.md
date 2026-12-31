@@ -1,6 +1,26 @@
 # OpenRadar preliminary enclosure
 
-## Uniform bezel version
+All case files are provisional. No printed fit is recorded here.
+
+## What is included
+
+| File | What it is |
+| --- | --- |
+| `OpenRadar_Removable_Retainers_Provisional.FCStd` | The only editable FreeCAD model in this folder |
+| `OpenRadar_Removable_Retainers_Provisional-HousingLeft - front entry provisional panel pattern.3mf` | Mesh named for the left housing of that version |
+| `OpenRadar_Uniform_Bezel_Provisional-Uniform 20.5 mm bezel - provisional keypad and mounts.3mf` | Mesh named for the uniform bezel version |
+| `OpenRadar_Internal_Latch_Provisional-Housing left - provisional internal snap arms.3mf` | Mesh named for the left housing of an internal latch version |
+| `OpenRadar_Test_Mount_Foot_Plus_0.6mm.stl` | Mesh named as a test mount foot |
+| `latch.3mf` | Mesh whose internal name is "Test mount 01 - foot extended 1.39 mm" |
+| `OpenRadar_preliminary.FCMacro` | FreeCAD macro written to create the Preliminary model |
+
+**Not included:** three FreeCAD models described below are not in this
+repository: `OpenRadar_Uniform_Bezel_Provisional.FCStd`,
+`OpenRadar_Keypad_Sensors_Provisional.FCStd` and `OpenRadar_Preliminary.FCStd`.
+Their sections are kept as design notes. The macro is written to create only the
+Preliminary model. It does not create the other two.
+
+## Uniform bezel version (FreeCAD model not included)
 
 `OpenRadar_Uniform_Bezel_Provisional.FCStd` has a 295 × 167 × 45 mm
 housing and a 254 × 126 mm front opening. The bezel is 20.5 mm on each
@@ -9,7 +29,7 @@ with the housing. Panel insertion, mounting holes, keypad and sensor retention,
 PCB mounting and connector clearance still require physical checks. The macro
 below generates an older version and does not reproduce this model.
 
-## Wider case with keypad and sensor areas
+## Wider case with keypad and sensor areas (model not included)
 
 `OpenRadar_Keypad_Sensors_Provisional.FCStd` is a separate 295 mm wide case.
 Its top wall has a 32.5 × 20.5 mm opening based on the supplied 32 × 20 mm
@@ -23,7 +43,10 @@ The PCB mount and wiring clearance remain to be designed. Check fixed panel
 brackets for assembly interference. The original macro generates the earlier
 case and does not reproduce this newer file.
 
-Open `OpenRadar_Preliminary.FCStd` in FreeCAD. The housing and vented rear
+## Preliminary version (created by the macro)
+
+Run `OpenRadar_preliminary.FCMacro` in FreeCAD. It saves
+`OpenRadar_Preliminary.FCStd` in the same folder as the macro. The housing and vented rear
 cover are separate solids; the cover is displayed 3 mm behind the housing.
 Dimensions are in millimetres.
 
@@ -45,7 +68,7 @@ Dimensions are in millimetres.
   diameter and fastener engagement into the panel inserts are unverified.
   `Mount*` properties record values; they do not drive geometry. Edit the
   macro's `mount_centers` and bracket dimensions to rebuild. Running the
-  macro overwrites `OpenRadar_Preliminary.FCStd`.
+  macro overwrites `OpenRadar_Preliminary.FCStd` beside it.
 - The supplied front image labels the panel 256 × 128 × 14 mm. The nominal
   258 × 130 mm cavity leaves 1 mm per side; the 252 × 124 mm front opening
   overlaps the panel outline by 2 mm per side.
