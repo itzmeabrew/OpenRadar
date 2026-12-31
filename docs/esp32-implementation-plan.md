@@ -1,8 +1,10 @@
 # OpenRadar ESP32 implementation plan
 
-**Status:** Plan corrections applied; ready for owner review before any implementation delegation. Firmware changes have not started.  
-**Design source:** `temp/concepts_brief.md` and `temp/esp32-migration-review.md`  
-**Repository:** `<project folder>`
+**Status:** Partly implemented. The portable color, settings and 27-screen catalog code from Phases 1 and 2 is in the firmware, along with some local screens. The new settings storage and setup console (Phase 3), network and cache services (Phase 4), provider adapters (Phase 5) and release testing (Phase 6) are not built. The firmware still uses its earlier settings page and its weather, earthquake and alert feeds. Nothing in this plan has been tested on the target hardware.  
+**Design source:** [screen catalog](../firmware/src/services/ScreenCatalog.cpp), [UNO R4 demo](../firmware/examples/UnoR4OpenRadarDemo/UnoR4OpenRadarDemo.ino) and the files in `design/`  
+**Paths:** relative to the repository root
+
+The text below is the original plan. Where it describes current code, it means the code before Phase 1. For what the firmware does today, see the [device firmware guide](../firmware/src/device/README.md).
 
 ## 1. Goal and delivery rules
 
@@ -10,7 +12,7 @@ Migrate the 20 UNO R4 visual demo screens into the existing ESP32 Classic firmwa
 
 Keep the existing ESP32 firmware and the user's modified UNO demo as baselines. Preserve the uncommitted PCB and unrelated workspace edits. Do not upload firmware or change the PCB during software phases. Device firmware stays blank until the current PCB revision, panel scan, HUB75 pin 12 function, GPIO12 reset level and buffer enable are verified. Use fixtures for source tests. Real API keys stay out of source, fixtures, logs and plan.
 
-Each phase gets its own short implementation note in `temp/`, a scoped diff, target build, native test and independent code review. Coding agent must inspect AGENTS and current code before editing, report exact checks, fix review findings and request a second review of changed areas. No phase silently rewrites another phase's files.
+Each phase gets its own short implementation note, a scoped diff, target build, native test and independent code review. Coding agent must inspect the current code before editing, report exact checks, fix review findings and request a second review of changed areas. No phase silently rewrites another phase's files.
 
 ## 2. Verified baseline and constraints
 
@@ -53,7 +55,7 @@ Start with current two tasks. Arduino's loop task actual core/stack is a compile
 
 ## 4. Screen and data contract
 
-Use named persistent IDs, independent of screen order. The following 27 IDs and order are frozen by the current migration brief; no Phase 2 confirmation is required. A future catalog change is outside this plan and needs its own owner decision/migration.
+Use named persistent IDs, independent of screen order. The following 27 IDs and order are frozen by this plan; no Phase 2 confirmation is required. A future catalog change is outside this plan and needs its own owner decision/migration.
 
 | # | Stable ID | Minimum fields/source |
 |---:|---|---|
@@ -85,7 +87,7 @@ Use named persistent IDs, independent of screen order. The following 27 IDs and 
 | 25 | `message` | local editable text/scroll speed |
 | 26 | `graphics` | original graphics mode, palette |
 
-Persist stable IDs, with a separately persisted permutation for order and separate enabled flags. Initial enablement, field bounds and dwell defaults are the values in `temp/concepts_brief.md` §“B1 — Freeze the screen catalog and settings contract”: four clock views, focus, calendar, sensor and graphics enabled; other views enabled when configured; 10 s default except weather, quake and graphics at 5 s; dwell 1–300 s; 4 RGB888 role colors; labels 32 UTF-8 bytes, message 160 bytes and provider identifiers 64 bytes. Phase 2 tests assert the exact 27 names/order and unique persisted IDs; it must not add, remove or rename IDs.
+Persist stable IDs, with a separately persisted permutation for order and separate enabled flags. Initial enablement, field bounds and dwell defaults are: four clock views, focus, calendar, sensor and graphics enabled; other views enabled when configured; 10 s default except weather, quake and graphics at 5 s; dwell 1–300 s; 4 RGB888 role colors; labels 32 UTF-8 bytes, message 160 bytes and provider identifiers 64 bytes. Phase 2 tests assert the exact 27 names/order and unique persisted IDs; it must not add, remove or rename IDs.
 
 ### Shared Phase 1/2/3 interface (frozen before consumers)
 
@@ -131,20 +133,20 @@ Cache checkpoint policy: RAM cap 12 KiB, disk/eviction/record limits follow the 
 
 One network owner, one TLS request at a time, shared requests across screens, HTTPS only and bounded response time/size. Normalize/cache source time and fetch time separately. Honor provider Retry-After and 429 response headers, stop persistent 401/403 until credential edit. Daily/monthly budgets count provider retries/tests and reserve 20% headroom. Reject/clamp a requested interval that exceeds account budget; explain calculated interval. Use redacted fixtures; live credentials optional for compile/native.
 
-Adapter interface is fixed: `ProviderAdapter::buildRequest(const ProviderQuery&, RequestPlan&) const`, `parseResponse(const ProviderQuery&, const HttpResult&, NormalizedRecord&) const`, and `classifyError(const HttpResult&, ProviderError&) const`. `RequestPlan` has fixed URL/header storage, expected identity, response byte cap and deadline; `HttpResult` has status, bounded body view, elapsed time and Retry-After; parser cannot own a socket or write flash. Registry maps provider ID to one adapter; scheduler owns admission and one-request-at-a-time execution. Error enum includes `OK`, `NOT_CONFIGURED`, `DNS`, `TLS`, `TIME_INVALID`, `TIMEOUT`, `HTTP_AUTH`, `HTTP_RATE_LIMIT`, `HTTP_SERVER`, `MALFORMED`, `TOO_LARGE`, `IDENTITY_MISMATCH`, `QUOTA_BLOCKED`. Candidate intervals and source list remain as in the migration brief. Before each adapter implementation, its task must name exact endpoint, credential type, documented quota and response-size cap in its phase note; no live credentials are needed for fixtures. Use 10 s connect, 15 s total request deadline, provider-specific bounded response caps (never above 8 KiB raw body) and reject excess while preserving cache. Fixture pass proves parser behavior only. Account-specific quota and rights plus optional live check are separate gates.
+Adapter interface is fixed: `ProviderAdapter::buildRequest(const ProviderQuery&, RequestPlan&) const`, `parseResponse(const ProviderQuery&, const HttpResult&, NormalizedRecord&) const`, and `classifyError(const HttpResult&, ProviderError&) const`. `RequestPlan` has fixed URL/header storage, expected identity, response byte cap and deadline; `HttpResult` has status, bounded body view, elapsed time and Retry-After; parser cannot own a socket or write flash. Registry maps provider ID to one adapter; scheduler owns admission and one-request-at-a-time execution. Error enum includes `OK`, `NOT_CONFIGURED`, `DNS`, `TLS`, `TIME_INVALID`, `TIMEOUT`, `HTTP_AUTH`, `HTTP_RATE_LIMIT`, `HTTP_SERVER`, `MALFORMED`, `TOO_LARGE`, `IDENTITY_MISMATCH`, `QUOTA_BLOCKED`. Before each adapter implementation, its task must name exact endpoint, credential type, documented quota and response-size cap in its phase note; no live credentials are needed for fixtures. Use 10 s connect, 15 s total request deadline, provider-specific bounded response caps (never above 8 KiB raw body) and reject excess while preserving cache. Fixture pass proves parser behavior only. Account-specific quota and rights plus optional live check are separate gates.
 
 ### Radio state machine
 
-Use the brief's fixed probes: HTTPS health target A and B are compile-time constants from approved no-auth low-volume endpoints, with certificate/hostname validation and no provider credentials. A probe is reachable only after validated TLS plus HTTP 204/200; DNS failure, TLS/certificate failure and timeout are distinct diagnostic states. Three rounds are 30 s apart. Confirm upstream outage only if both A and B fail in all three rounds; one success or disagreement means “internet uncertain” and retry later, not confirmed outage. STA link-down must persist 30 s before radio-off; a lone provider 401/429/5xx never qualifies. Captive portal is detected when expected TLS/status fails but DNS/HTTP redirects or content differs; keep radio/console up and show CAPTIVE PORTAL for manual maintenance. A setup AP is exempt from automatic off; an active authenticated console transaction gets up to 30 s to finish, then listener closes. While radio is off display RADIO OFF / RETRY IN and retain a physical recovery gesture. Test deterministic state model for DNS failure with working IP, upstream outage with LAN alive, captive portal, one provider outage, disagreeing probes, setup AP and active console transaction. Device protocol observes radio status, AP/STA association, listener availability and 30/60/120… retry timing, then recovery after WAN return. Native tests do not prove radio power-off.
+Use fixed probes: HTTPS health target A and B are compile-time constants from approved no-auth low-volume endpoints, with certificate/hostname validation and no provider credentials. A probe is reachable only after validated TLS plus HTTP 204/200; DNS failure, TLS/certificate failure and timeout are distinct diagnostic states. Three rounds are 30 s apart. Confirm upstream outage only if both A and B fail in all three rounds; one success or disagreement means “internet uncertain” and retry later, not confirmed outage. STA link-down must persist 30 s before radio-off; a lone provider 401/429/5xx never qualifies. Captive portal is detected when expected TLS/status fails but DNS/HTTP redirects or content differs; keep radio/console up and show CAPTIVE PORTAL for manual maintenance. A setup AP is exempt from automatic off; an active authenticated console transaction gets up to 30 s to finish, then listener closes. While radio is off display RADIO OFF / RETRY IN and retain a physical recovery gesture. Test deterministic state model for DNS failure with working IP, upstream outage with LAN alive, captive portal, one provider outage, disagreeing probes, setup AP and active console transaction. Device protocol observes radio status, AP/STA association, listener availability and 30/60/120… retry timing, then recovery after WAN return. Native tests do not prove radio power-off.
 
 ## 7. Phased implementation work
 
 ### Phase 0 — Baseline and handoff
 
-**Allowlist:** read-only `firmware/platformio.ini`, `firmware/src/device/main.cpp`, `firmware/src/device/Pins.h`, `firmware/src/device/README.md`, all files under `firmware/include/radar/`, `firmware/src/services/`, `firmware/src/native/`, and `firmware/examples/UnoR4OpenRadarDemo/`; write only `temp/esp32-phase0-baseline.md`. UNO files are read-only references.  
+**Allowlist:** read-only `firmware/platformio.ini`, `firmware/src/device/main.cpp`, `firmware/src/device/Pins.h`, `firmware/src/device/README.md`, all files under `firmware/include/radar/`, `firmware/src/services/`, `firmware/src/native/`, and `firmware/examples/UnoR4OpenRadarDemo/`; write only a local baseline note, which is not tracked. UNO files are read-only references.  
 **Work:** record `git status`; user already has unrelated and target modifications, so no reset/checkout/clean. Rebuild both targets. Run native current executable. Record compile flags, generated ELF/map/bin sizes, default partition, latest source commit, pin-map version and incomplete board checks. Confirm exact user-modified UNO asset names. Inventory existing SPIFFS/LittleFS content, partition bytes and installed filesystem API semantics (rename/replace, flush/close) from current PlatformIO package/source. Record settings/cache bytes used/free. Record current hidden keys/settings without printing any secret. Do not upload.  
 **Checks:** from `firmware/` run `pio run -e radar_classic`, `pio run -e native`, `pio run -e native -t exec`. On Windows expected executable `.pio/build/native/program.exe`; verify its existence before invoking. If PIO native fails, invoke documented Clang C++14 build path if available and label accurately.  
-**Gate:** baseline builds/tests pass or exact existing failure is documented; no edited files outside approved phase. PCB and physical panel identified as pending, not misreported. Save baseline evidence in `temp/esp32-phase0-baseline.md`.
+**Gate:** baseline builds/tests pass or exact existing failure is documented; no edited files outside approved phase. PCB and physical panel identified as pending, not misreported. Save the evidence in the local baseline note.
 
 ### Phase 1 — Portable graphics, calibration, startup foundation
 
@@ -186,7 +188,7 @@ Use the brief's fixed probes: HTTPS health target A and B are compile-time const
 
 ### Phase 6 — Integration, tuning and release evidence
 
-**Files:** no new firmware paths. Accepted fixes remain inside Phase 1–5 exact allowlists. Create only `temp/esp32-phase6-integration.md`, `temp/esp32-phase6-resource-results.md`, `temp/esp32-phase6-hardware-checklist.md`. Build outputs remain generated under `firmware/.pio/`.  
+**Files:** no new firmware paths. Accepted fixes remain inside Phase 1–5 exact allowlists. Create only integration notes, resource results and a hardware checklist. Build outputs remain generated under `firmware/.pio/`.  
 **Test:** native target and assertions, device `radar_classic`, all 27 scenes and defaults, phone setup and LAN status, MUTE, missing sensors, clock-loss, stale data, reset/boot, no internet, API failure classes, corrupted config/cache, power interruption, reconnect. Test 20 cold boots and 20 radio recovery cycles, then 24-hour mixed workload.  
 **Phone/laptop matrix:** record one phone OS/browser and one laptop OS/browser. Verify setup AP with no upstream internet, “stay connected without internet”, DHCP lease/gateway 192.168.4.1, page reachability, authentication/write, secret reveal expiry, save/reboot, wrong-STA recovery, LAN read-only status, radio-off indicator and MUTE recovery. Native tests do not prove this behavior.  
 **Measure:** internal/free DMA heap, largest block, minimum heap, actual task stack high-water, payload max, queue depth, worst console response, render duration, scan refresh, color ramps, rail current/voltage, thermal behavior. Compare selected depth at brightness 200 with confirmed panel and PSU rating. Owner records accepted depth after reviewing measurement; code agent does not choose final depth.  
@@ -202,6 +204,6 @@ Freeze the 27 ID/order contract and implement the proposed defaults for planning
 
 ## 9. Agent handoff format
 
-For each coding phase, parent should create a scoped coding-agent task naming this plan and exact phase. Agent reads current AGENTS and target sources; follows relevant installed skills; checks current worktree before edits. It receives no authority to upload, rewrite user/PCB files or broaden phase. Ask for implementation notes in `temp/`. After work, assign fresh review agent for correctness/readability/maintainability/tests with line references; resolve findings and re-review changed area. Parent checks diffs against user's pre-existing dirty files before final summary. Build commands and results must be reported exactly. Phase 0/1 may start with no provider credential or panel upload.
+For each coding phase, parent should create a scoped coding-agent task naming this plan and exact phase. Agent reads the current target sources; follows relevant installed skills; checks current worktree before edits. It receives no authority to upload, rewrite user/PCB files or broaden phase. Ask for implementation notes. After work, assign fresh review agent for correctness/readability/maintainability/tests with line references; resolve findings and re-review changed area. Parent checks diffs against user's pre-existing dirty files before final summary. Build commands and results must be reported exactly. Phase 0/1 may start with no provider credential or panel upload.
 
-**Current authorization:** User approved planning/review only and asked to be asked before delegating. This file is the handoff artifact. No coding agent has implementation authorization from that answer. Wait for the owner's explicit approval before assigning code work.
+**Remaining work:** get the owner's explicit approval before starting each phase that is not built yet.

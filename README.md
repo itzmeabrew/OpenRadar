@@ -1,126 +1,318 @@
 # OpenRadar
 
-**A Wi-Fi enabled RGB LED matrix dashboard for ESP32.** OpenRadar is planned as a local-first desktop display for time, room conditions, weather, air quality, astronomy, and public alerts. A browser on the same network will configure the device; no phone app or mandatory cloud account is planned.
+**A Wi-Fi RGB LED matrix dashboard for the classic ESP32.** OpenRadar is a desk display for time, room conditions, weather, earthquakes, alerts and small pixel-art screens. It drives a 64×32 HUB75 panel and is set up from a browser. It needs no phone app or cloud account.
 
-> **Current status:** early development. The portable C++ display and widget logic has a native simulator. ESP32 firmware implements HUB75 DMA, local setup, clock and calendar, AHT20 and BMP280 room sensors, optional BH1750, weather and alert data, messages, graphics and buzzer control. The panel is disabled by default pending physical verification. See [device firmware and bring-up](firmware/src/device/README.md). Do not treat this project as a finished device or an alerting safety system.
+> **Status: early development, not a finished device.** The ESP32 firmware builds and the portable code passes its native tests. The carrier board has not been ordered, and the ESP32 firmware and the board have not been tested on hardware. Panel output is off by default until you have checked your wiring.
 
-## At a glance
+> **[PLACEHOLDER: photos]** Add photos of the display, the board and the case here.
 
-| Item | Current plan | Status |
-| --- | --- | --- |
-| Controller | Classic ESP32 development board | Board model and pinout still need confirmation |
-| Display | RGB HUB75, 64×32, P4 | Panel driver, scan mode, logic threshold, and current need confirmation |
-| Firmware | C++ through PlatformIO; native C++14 and Arduino device build | Device target is provisional until the board is verified |
-| Dashboard | Local browser interface served by device | Design prototype only; no device web server |
-| Power | Separate regulated 5 V supply for panel | Final current budget and wiring need measurement |
-| Alert input | Weather/disaster feeds and optional room sensors | Providers and coverage still need validation |
+## What exists today
 
-Hardware details are provisional until verified against the exact board and panel. No ESP32 GPIO assignments are approved.
+| Part | State |
+| --- | --- |
+| [ESP32 firmware](firmware/src/device/README.md) | Builds with PlatformIO. Not tested on hardware |
+| [Native simulator and tests](firmware/src/native/main.cpp) | Run on a PC without hardware |
+| [UNO R4 demo](firmware/examples/UnoR4OpenRadarDemo/UnoR4OpenRadarDemo.ino) | Offline demo with 20 screens of sample data |
+| [Carrier board](pcb/openRadar/WIRING.md) | KiCad design. Not ordered; order files not included yet |
+| [Case](case/README.md) | Provisional files. No printed fit recorded |
+
+### ESP32 firmware
+
+- Setup access point and a password-protected settings page served by the device
+- Four clock styles, calendar, room sensor, focus timer and graphics screens, on by default
+- Weather from Open-Meteo and earthquakes from USGS, once you turn on location and add each service's root certificate
+- Alerts from an HTTPS feed that you provide, and a custom text message
+- Optional real-time clock, light sensor, temperature, humidity and pressure sensors, keypad and buzzer
+- Automatic day and night brightness
+
+The [screen catalog](firmware/src/services/ScreenCatalog.cpp) defines 27 screens. The market, portfolio, gold and currency, crypto, cricket, football, F1, creator, music, flight, price alert and next race screens have **no live data source in the ESP32 firmware yet** and are off. The event countdown, routine and world clock screens are also off, and the settings page has no way to turn them on.
+
+### UNO R4 demo
+
+The demo shows 20 screens, including clocks, markets, sports, music, flight tracking, a focus timer and a routine. All of its data is sample data, and it does not use a network. Other sketches in `firmware/examples/` test the panel or show games, clocks and artwork.
 
 ## Architecture
 
+### System architecture
+
+This diagram shows the ESP32 design with its carrier board. Dashed lines are optional parts and services.
+
 ```mermaid
-flowchart LR
-    Browser[Local browser] <-->|planned settings and status API| Web[ESP32 web server]
-    Web --> Config[Configuration and storage]
-    Net[Wi-Fi and API worker] --> Snapshot[Validated data snapshot]
-    Sensors[Optional sensors] --> Snapshot
-    Config --> Scheduler[Widget scheduler]
-    Snapshot --> Scheduler
-    Scheduler --> Render[Graphics and widget renderer]
-    Render --> Driver[Display abstraction]
-    Driver --> Panel[HUB75 RGB matrix]
-    Snapshot --> Alerts[Alert policy]
-    Alerts --> Buzzer[Optional buzzer]
+flowchart TD
+    online["Online services: Open-Meteo, USGS, your alert feed, time servers"]
+    user["Browser settings page"]
+    serial["USB serial: log and commands"]
+    modules["I2C modules: AHT20 and BMP280, BH1750, DS3231, PCF8574 keypad"]
+    supply["5 V supply"]
+    subgraph carrier["Carrier board"]
+        protect["Reverse-polarity protection, Q2"]
+        esp["ESP32 module"]
+        buffers["Two 74HCT245 buffers"]
+    end
+    panel["64x32 HUB75 panel"]
+    buzzer["Buzzer"]
+
+    online -.->|"HTTPS and NTP"| esp
+    user <-->|"HTTP on local Wi-Fi"| esp
+    serial <--> esp
+    modules -.->|"I2C, plus keypad interrupt"| esp
+    supply -->|"board power"| protect
+    supply -->|"panel power"| panel
+    protect -->|"5 V through JP1"| esp
+    protect -->|"5 V"| buffers
+    esp -->|"3.3 V signals"| buffers
+    buffers -->|"5 V signals"| panel
+    buffers -.->|"5 V signal"| buzzer
 ```
 
-Network and sensor reads should run separately from rendering. Widgets consume bounded snapshots; they do not make network calls. The display task owns drawing and panel presentation. Missing or stale data should be labeled clearly.
+- **Power:** the panel takes its power straight from the supply. The carrier board powers only the ESP32, the buffers and the small modules. Remove the JP1 link before connecting USB.
+- **Panel signals:** the ESP32 works at 3.3 V. The two buffers raise its signals to 5 V for the panel. One buffer stays off until the firmware has set up the display, which keeps the panel blank at startup.
+- **Local parts:** the room sensor, light sensor, clock and keypad share one I²C bus. Each one is optional.
+- **Network:** the clock, calendar, sensor, focus timer and graphics screens do not need the internet. Without a network, the time comes from the DS3231 or from the settings page.
 
-## Repository map
+### Code architecture
+
+Most of the code is portable C++14 and does not depend on the ESP32. The ESP32 firmware and the PC simulator share it, and each supplies its own display.
+
+```mermaid
+flowchart TD
+    subgraph device["ESP32 only: src/device"]
+        network["Network task, core 0: Wi-Fi, settings page, feeds"]
+        storage["Saved settings in flash"]
+        shared["Shared values, protected by a lock"]
+        loop["Main loop, core 1: sensors, clock, keypad, serial, buzzer"]
+        matrix["MatrixDisplay"]
+        driver["HUB75 DMA library"]
+    end
+    subgraph portable["Shared by both builds: include/radar, src/services, src/widgets"]
+        catalog["Screen catalog"]
+        view["ScreenViewData: cached values"]
+        scheduler["Scheduler"]
+        widgets["Screen widgets"]
+        graphics["Graphics and fonts"]
+        display["Display interface"]
+        color["Color correction"]
+    end
+    subgraph native["PC only: src/native"]
+        tests["Native tests"]
+        simulator["Simulator display"]
+    end
+
+    network -->|"save"| storage
+    storage -->|"load at startup"| loop
+    network <--> shared
+    shared <--> loop
+    loop -->|"update"| view
+    loop -->|"tick"| scheduler
+    tests -->|"sample values"| view
+    tests -->|"tick"| scheduler
+    catalog -->|"screens and defaults"| scheduler
+    scheduler -->|"draw active screen"| widgets
+    view --> widgets
+    widgets --> graphics
+    graphics --> display
+    display -->|"ESP32 build"| matrix
+    display -->|"PC build"| simulator
+    matrix --> color
+    simulator --> color
+    matrix --> driver
+```
+
+The ESP32 splits its work between two cores:
+
+- **Core 0, network task:** runs Wi-Fi and the settings page. It fetches weather and earthquakes every 15 minutes, and alerts every 5 minutes.
+- **Core 1, main loop:** reads the sensors, keypad and serial commands, keeps time, controls the buzzer and draws the screens.
+
+Widgets draw only from cached values and never use the network, so a slow request does not hold up drawing. When you save settings, the network task stores them, the main loop blanks the panel, and the ESP32 restarts.
+
+| Folder or file | What it does |
+| --- | --- |
+| [platformio.ini](firmware/platformio.ini) | Defines the two builds: `radar_classic` for the ESP32 and `native` for a PC |
+| [src/device/main.cpp](firmware/src/device/main.cpp) | ESP32 startup, both tasks, sensors, settings page, feeds and panel output |
+| [src/device/Pins.h](firmware/src/device/Pins.h) | ESP32 pin assignments |
+| [include/radar/](firmware/include/radar/Display.h) | Interfaces and shared types, such as `Display`, `Widget` and `Settings` |
+| [ScreenCatalog.cpp](firmware/src/services/ScreenCatalog.cpp) | The 27 screens, with their names, defaults and data needs |
+| [ScreenWidgets.cpp](firmware/src/services/ScreenWidgets.cpp) | Draws each catalog screen and builds the screen schedule |
+| [Scheduler.cpp](firmware/src/services/Scheduler.cpp) | Rotates the enabled screens and decides when to redraw |
+| [Graphics.cpp](firmware/src/services/Graphics.cpp), [Color.cpp](firmware/src/services/Color.cpp) | Shapes, text and color correction |
+| [src/widgets/](firmware/src/widgets/BasicWidgets.cpp) | Basic clock, calendar and notice widgets |
+| [src/native/](firmware/src/native/main.cpp) | PC simulator and native tests |
+| [examples/](firmware/examples/UnoR4OpenRadarDemo/UnoR4OpenRadarDemo.ino) | Arduino UNO R4 sketches |
+
+The UNO R4 demo is a separate program with its own panel driver, fonts and screens. It does not use the shared code.
+
+### Add a screen
+
+1. In [Settings.h](firmware/include/radar/Settings.h), add an ID at the end of `ScreenId` and increase `kScreenCount`.
+2. In [ScreenCatalog.cpp](firmware/src/services/ScreenCatalog.cpp), add one row to `fields` and one to `catalog`, in the same order.
+3. In [ScreenWidgets.cpp](firmware/src/services/ScreenWidgets.cpp), add the drawing code to `CatalogWidget::render` and the new ID to the list in `createCatalogWidget`. If the screen needs new data, add it to `ScreenViewData` in [ScreenWidgets.h](firmware/include/radar/ScreenWidgets.h).
+4. In [main.cpp](firmware/src/device/main.cpp), add the screen to `catalogWidgets` and `widgetsById`, and fill in any new data in the main loop.
+5. In the [native tests](firmware/src/native/main.cpp), add the name to the expected list and test the screen with and without data. Then run the native tests and the ESP32 build.
+
+The settings page cannot turn individual screens on or off yet. Set a new screen's default in the catalog.
+
+For startup, tasks, timing, security, known gaps and planned features, see the [architecture guide](docs/architecture.md).
+
+## Repository layout
 
 ```text
 OpenRadar/
-├── design/       UI source, browser prototype, and screen references
-├── docs/         Detailed architecture and staged development plan
-└── firmware/     PlatformIO project
-    ├── include/radar/  Portable display, graphics, widget, and scheduler APIs
-    ├── src/native/     Host simulator and native checks
-    ├── src/services/   Portable graphics and scheduling code
-    ├── src/widgets/    Initial clock, calendar, and status widgets
-    └── src/device/     Preliminary ESP32 startup and diagnostics
+├── case/         Provisional case models, meshes and a FreeCAD macro
+├── design/       Screen artwork, FigCraft sources and a browser prototype
+├── docs/         Architecture, ESP32 plan and display research
+├── firmware/     PlatformIO project and Arduino UNO R4 examples
+└── pcb/          KiCad carrier board, wiring guide and parts list
 ```
 
-## Build the native simulator
+## Parts
 
-### Requirements
+### Main parts
 
-- Git
-- Visual Studio Code with PlatformIO IDE, or PlatformIO Core
-- A C++ compiler supported by PlatformIO's native platform
+| Part | Notes |
+| --- | --- |
+| Classic ESP32 development board, 38 pins | The board has two 19-pin sockets that follow the ESP32-DevKitC V4 pin order |
+| 64×32 RGB HUB75 panel, P4, 1/16 scan | Pin 12 must be row D. **Do not connect a panel whose pin 12 is ground** |
+| Regulated 5 V supply | Power the panel directly from it, not through the carrier board. See [Power](pcb/openRadar/WIRING.md#power) |
+| AHT20 + BMP280 module | Optional: temperature, humidity and pressure |
+| DS3231 module | Optional: keeps the time without a network |
+| BH1750 module | Optional: light level for automatic brightness |
+| PCF8574 expander with a 2×2 passive keypad | Optional: next, previous, brightness and mute |
+| 5 V buzzer breakout | Optional: alert beep |
 
-On Windows, install a GCC toolchain such as MSYS2 MinGW-w64 and put its `bin` directory on your user `PATH`. Confirm `g++ --version` works in a new terminal. PlatformIO uses its own packages and does not automatically reuse Arduino IDE board packages or libraries.
+### Carrier board parts
 
-### Build and run
+The full list, with part numbers, is in [OpenRadar-BOM.csv](pcb/openRadar/fabrication/OpenRadar-BOM.csv).
 
-Open `firmware/` in VS Code, or open a terminal there:
+| Reference | Part | Quantity |
+| --- | --- | --- |
+| C1, C2, C4 | 100 nF capacitor | 3 |
+| C3 | 470 µF, 16 V capacitor | 1 |
+| J1, J2 | 1×19 socket for the ESP32 | 2 |
+| J3 | 2×8 HUB75 header | 1 |
+| J4 | 2-pin 5 V terminal block | 1 |
+| J6, J7, J10 | 1×4 I²C socket | 3 |
+| J9 | 1×3 buzzer socket | 1 |
+| J12 | 1×5 keypad socket | 1 |
+| JP1 | 1×2 header, ESP32 power link | 1 |
+| Q1 | 2N3904BU transistor | 1 |
+| Q2 | IRF4905PBF, reverse-polarity protection | 1 |
+| R1, R2, R5 | 10 kΩ resistor | 3 |
+| R3 | 4.7 kΩ resistor | 1 |
+| R4 | 100 kΩ resistor | 1 |
+| U1, U2 | 74HCT245 buffer, DIP-20 | 2 |
 
-```powershell
+## Wiring
+
+Read the [wiring guide](pcb/openRadar/WIRING.md) before connecting anything. It covers the ESP32 sockets, connectors, panel signals and power. The firmware's ESP32 pins are in [Pins.h](firmware/src/device/Pins.h) and match the carrier board design.
+
+The UNO R4 sketches use different wiring:
+
+| Panel signal | UNO R4 pin |
+| --- | --- |
+| R1, G1, B1 | D2, D3, D4 |
+| R2, G2, B2 | D5, D6, D7 |
+| A, B, C, D | D8, D9, D10, D11 |
+| CLK, LAT, OE | D12, D13, A0 |
+
+Power the panel from its own 5 V supply and join the grounds.
+
+## Try it without hardware
+
+You need Git, [PlatformIO](https://platformio.org/) and a C++ compiler. On Windows, install a GCC toolchain such as MSYS2 MinGW-w64, add its `bin` folder to `PATH`, and check that `g++ --version` works.
+
+From the `firmware/` folder:
+
+```sh
 pio run -e native
 pio run -e native -t exec
 ```
 
-If `pio` is not on `PATH`, use PlatformIO's installed executable:
+A successful run prints `OpenRadar native checks passed (64x32).` These tests cover drawing, screens and scheduling. They do not test a panel or an ESP32.
+
+If Windows cannot find `pio`, use its full path in PowerShell:
 
 ```powershell
 & "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe" run -e native
-& "$env:USERPROFILE\.platformio\penv\Scripts\platformio.exe" run -e native -t exec
 ```
 
-The simulator checks portable rendering and scheduling behavior. It does not drive a physical panel or verify ESP32 hardware.
+## Build and set up the ESP32
 
-## Planned display content
+1. From the `firmware/` folder, build the firmware:
 
-- Clock, date, calendar, weather, and forecast
-- Indoor temperature, humidity, and optional pressure
-- Air quality, sunrise/sunset, and moon phase
-- Pixel art, custom messages, and system status
-- Regional disaster notices after source coverage and freshness are verified
+   ```sh
+   pio run -e radar_classic
+   ```
 
-Markets, sports, aircraft tracking, PC telemetry, and flight-simulator telemetry are out of scope for the current plan.
+2. Complete the [hardware bring-up checklist](firmware/src/device/README.md#hardware-bring-up-checklist). Check that your module's flash size suits the `esp32dev` board setting.
+3. Remove the JP1 link before connecting USB, then flash the module and open the serial monitor:
 
-## Hardware bring-up plan
+   ```sh
+   pio run -e radar_classic -t upload
+   pio device monitor -b 115200
+   ```
 
-```mermaid
-flowchart TD
-    A[Identify ESP32 board and panel] --> B[Verify panel connector, driver, scan, and logic]
-    B --> C[Measure 5 V supply and panel current]
-    C --> D[Confirm buffers and common ground]
-    D --> E[Add one verified GPIO profile]
-    E --> F[Display-only test at low brightness]
-    F --> G[Add sensors, network, browser UI, then alerts]
-```
+4. Find the generated password in the serial output. If you missed it, reset the module.
+5. Join the `OpenRadar` Wi-Fi network with that password and open `http://192.168.4.1/`. Log in as `admin` with the same password.
+6. Enter your Wi-Fi details and UTC offset, then save. The device restarts.
+7. Turn on `panel` only after you have checked the panel connector, pin 12 and scan type.
 
-Before connecting hardware, verify the board's exact ESP32 model and exposed pins. Confirm panel markings, HUB75 connector orientation, driver IC, row scan configuration, input logic requirements, and worst-case current. Use a separate panel supply sized from measured requirements, join grounds, and do not feed panel current through the ESP32 board. Validate buffer direction and enable wiring before powering the panel. Start with low brightness and a current-limited supply.
+Weather, earthquake and alert feeds need extra settings. See the [device firmware guide](firmware/src/device/README.md#build-and-setup).
 
-Do not copy pin mappings from examples: board labels and available GPIOs differ. Do not connect a buzzer signal until its input voltage and trigger behavior are known. See [hardware and power notes](docs/architecture.md#2-bring-up-power-and-display).
+**Security:** the settings page uses HTTP, which does not encrypt what you type. Saved settings, including your Wi-Fi password, are not encrypted on the device. Use a network you trust.
 
-## Contributions and development
+## Run the UNO R4 demo
 
-Contributions are welcome. For hardware changes, include exact board and panel model, wiring diagram, measured supply voltage/current, and test conditions. Keep unverified settings marked as provisional. Avoid committing credentials, local build output, or generated IDE files.
+1. In the Arduino IDE, install the **Arduino UNO R4 Boards** package.
+2. Open `firmware/examples/UnoR4OpenRadarDemo/UnoR4OpenRadarDemo.ino`.
+3. Select **Arduino UNO R4 Minima** and its port, then upload.
+4. Open the serial monitor at 115200 baud with the line ending set to **Newline**.
 
-Suggested first contributions:
+| Command | Action |
+| --- | --- |
+| `n`, `p` | Next or previous screen |
+| `pause`, `resume` | Stop or restart screen rotation |
+| `alert`, `clear` | Show or clear the sample flood alert |
+| `brightness 0-255` | Set brightness. It starts at 200 |
+| `gamma 0.5-3.0` | Adjust mid-tones |
+| `rgb R G B` | Set each color gain from 0 to 200 percent |
+| `dither on`, `dither off` | Turn dithering on or off |
 
-1. Record verified ESP32 and panel specifications.
-2. Add native tests for rendering, timer rollover, and widget scheduling.
-3. Implement device startup and serial diagnostics with matrix outputs disabled.
-4. Bring up the panel only after the wiring profile is reviewed against measured hardware.
+For ranges, send one value, such as `brightness 60`.
 
-See [docs/architecture.md](docs/architecture.md) for implementation phases, acceptance criteria, and API plans. See [design/OpenRadar.html](design/OpenRadar.html) for the sample-data UI prototype.
+## Print the case
 
-## Safety and reliability
+The case files are provisional, so treat any print as a fit test. Measure your panel, mounting holes, modules and connectors first. Dimensions are in millimetres. No printer settings or materials are recorded yet.
 
-OpenRadar is an experimental hobby project. Public alert feeds can be delayed, incomplete, unavailable, or outside their intended area. The display and buzzer must not replace official warning channels or life-safety equipment. Clearly show data source, age, and unavailable status. Keep the buzzer disabled until event validation, expiry, and quiet-hour behavior have been tested.
+See the [case guide](case/README.md) for the included files, the missing models and the open questions.
+
+## Known limits
+
+- The carrier board has not been ordered or tested. Run KiCad's design rule and electrical rules checks before ordering.
+- The ESP32 module's pin labels and 25.4 mm row spacing have not been checked against a real module.
+- The board has no 5 V fuse. The wiring guide recommends fuses, but the choice is not final.
+- Gerber order files are not included yet. Export them again from the final board before ordering.
+- The firmware expects a 64×32 panel with 1/16 scan. Other panels are not supported.
+- Focus timer, event and routine changes made over serial are not saved after a restart.
+- Daylight saving needs a manual change to the UTC offset.
+
+**OpenRadar is not a safety device.** Alert feeds can be late, incomplete or unavailable. Do not rely on the display or buzzer instead of official warnings.
+
+## Contributing
+
+Issues and pull requests are welcome. Useful first contributions:
+
+- Test the firmware or board on real hardware and record the results
+- Add native tests for drawing, scheduling or missing data
+- Add a data source for one of the screens that has none
+
+For hardware changes, include the exact board and panel, a wiring diagram, measured voltage and current, and your test conditions. Run the native tests and the ESP32 build before you open a pull request. Do not commit passwords, API keys, personal locations or build output.
+
+For background, read the [architecture guide](docs/architecture.md). The [ESP32 plan](docs/esp32-implementation-plan.md) covers work that is mostly not built yet.
 
 ## License
 
-See [LICENSE](LICENSE). Design assets and third-party dependencies may have separate terms; check their source licenses before reuse.
+The code is under the [MIT License](LICENSE).
+
+**[PLACEHOLDER: licence for the board, case and artwork]** The owner has not chosen terms for the files in `pcb/`, `case/` and `design/` yet.
+
+Third-party libraries are downloaded during the build and keep their own licences.
