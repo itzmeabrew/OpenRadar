@@ -2,7 +2,7 @@
 
 namespace pins
 {
-    // OpenRadar Cuprio revision 206, 38-pin carrier. Verify physical module and panel before enabling output.
+    // OpenRadar local KiCad board, 38-pin carrier. Verify physical module and panel before enabling output.
     // These constants name the ESP32 pins wired to each HUB75 color signal.
     constexpr int R1 = 23, G1 = 19, BLUE1 = 18;
     constexpr int R2 = 17, G2 = 16, BLUE2 = 32;

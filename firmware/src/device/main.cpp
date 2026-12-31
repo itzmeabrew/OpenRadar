@@ -3,10 +3,11 @@
 #include "radar/DashboardPolicy.h"
 #include "radar/Graphics.h"
 #include "radar/Scheduler.h"
+#include "radar/ScreenCatalog.h"
 #include "radar/ScreenWidgets.h"
+#include <Adafruit_BMP280.h>
 #include <Arduino.h>
 #include <ArduinoJson.h>
-#include <DHT.h>
 #include <ESP32-HUB75-MatrixPanel-I2S-DMA.h>
 #include <HTTPClient.h>
 #include <Preferences.h>
@@ -15,6 +16,7 @@
 #include <WiFi.h>
 #include <WiFiClientSecure.h>
 #include <Wire.h>
+#include <atomic>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
@@ -31,7 +33,7 @@
 using namespace radar;
 
 // OpenRadar's own data types. These types describe app settings and data,
-// unlike library types such as String, Preferences, DHT, and WebServer.
+// unlike library types such as String, Preferences, and WebServer.
 
 // A struct groups related data into a type. Its members are public by default.
 // Holds settings saved in flash and used by the dashboard and network task.
@@ -69,7 +71,7 @@ struct Alert {
 struct Shared {
   Feed weather, quakes;
   Alert alert;
-  float temperature = NAN, humidity = NAN, lux = NAN;
+  float temperature = NAN, humidity = NAN, pressure = NAN, lux = NAN;
   bool rtc = false, connected = false;
   uint8_t brightness = 0;
   uint32_t requestedEpoch = 0;
@@ -80,6 +82,7 @@ struct Shared {
 Shared shared;
 LegacySettings settings;
 SemaphoreHandle_t sharedLock;
+SemaphoreHandle_t restartAck; // Core 1 gives this once outputs are blank.
 
 // Arduino and ESP-IDF services used for storage and the local web page.
 Preferences prefs;
@@ -87,12 +90,14 @@ WebServer server(80);
 String adminPassword, csrf;
 
 // Physical hardware objects and their current detection or timing state.
-DHT dht(pins::DHT, DHT11); // Room temperature and humidity sensor.
+Adafruit_BMP280 bmp;       // Air pressure sensor connected over I2C.
 RTC_DS3231 rtc;            // Real-time clock connected over I2C.
 MatrixPanel_I2S_DMA *matrix =
     nullptr;               // HUB75 matrix driver, created during startup.
 bool rtcPresent = false;   // True when the DS3231 responds on I2C.
 bool lightPresent = false; // True when the I2C light sensor responds.
+bool climatePending = false; // True while the AHT20 is measuring.
+uint8_t pressureAddress = 0; // BMP280 I2C address, or zero when missing.
 bool rtcSynced = false;    // Tracks whether network time reached the RTC.
 uint32_t lastSensor = 0, lastLight = 0; // Last sample times, in milliseconds.
 bool keypadMuted = false;               // Keypad mute lasts until restart.
@@ -108,6 +113,13 @@ LocalTime localTime;
 // One compact cached view model feeds all stable catalog screen IDs.
 ScreenViewData screenView;
 radar::Settings catalogSettings = makeDefaultSettings();
+// Runtime-only local state; Phase 3 persists it.
+FocusTimerState focusTimer;
+RoutineBoard routineBoard;
+LocalEvent localEvent;
+TimeZoneRule displayTimeZone;
+bool usDaylightPreview = false;
+std::atomic<bool> restarting{false};
 
 // Lock shared data so another task cannot change it during a read or write.
 void lock() { xSemaphoreTake(sharedLock, portMAX_DELAY); }
@@ -224,6 +236,71 @@ bool startDisplay() {
   return true;
 }
 
+// Focus timer length from the catalog, in seconds, or 25 minutes if unset.
+uint32_t focusDurationSeconds() {
+  const TypedFieldValue &field =
+      catalogSettings.screens[static_cast<size_t>(ScreenId::Focus)].fields[0];
+  return field.type == FieldValueType::Integer && field.value.integer > 0
+             ? static_cast<uint32_t>(field.value.integer)
+             : 1500u;
+}
+
+// Handle focus, event, routine and timezone commands. Returns false when the
+// line is not one of them, so calibration parsing can continue.
+bool handleLocalCommand(const char *command) {
+  int slot = -1;
+  char label[33]{};
+  long long eventEpoch = 0;
+  if (std::strcmp(command, "focus start") == 0) {
+    startFocusTimer(focusTimer, millis());
+    Serial.println("Focus timer started");
+  } else if (std::strcmp(command, "focus pause") == 0) {
+    pauseFocusTimer(focusTimer, millis());
+    Serial.println("Focus timer paused");
+  } else if (std::strcmp(command, "focus reset") == 0) {
+    focusTimer.remainingSeconds = focusDurationSeconds();
+    focusTimer.running = false;
+    focusTimer.configured = true;
+    Serial.printf("Focus timer reset to %lu seconds\n",
+                  static_cast<unsigned long>(focusTimer.remainingSeconds));
+  } else if (std::sscanf(command, "event set %lld %32[^\r\n]", &eventEpoch,
+                         label) == 2 &&
+             eventEpoch > 0) {
+    localEvent.configured = true;
+    localEvent.targetUtc = static_cast<int64_t>(eventEpoch);
+    std::snprintf(localEvent.label, sizeof(localEvent.label), "%s", label);
+    Serial.println("Local event countdown set");
+  } else if (std::strcmp(command, "event clear") == 0) {
+    localEvent = LocalEvent{};
+    Serial.println("Local event cleared");
+  } else if (std::sscanf(command, "routine set %d %32[^\r\n]", &slot, label) ==
+                 2 &&
+             slot >= 0 && slot < 8) {
+    routineBoard.enabled[slot] = true;
+    routineBoard.completed[slot] = false;
+    std::snprintf(routineBoard.labels[slot], sizeof(routineBoard.labels[slot]),
+                  "%s", label);
+    Serial.printf("Routine slot %d set\n", slot);
+  } else if (std::sscanf(command, "routine done %d", &slot) == 1 && slot >= 0 &&
+             slot < 8) {
+    routineBoard.completed[slot] = routineBoard.enabled[slot];
+    Serial.printf("Routine slot %d completed\n", slot);
+  } else if (std::sscanf(command, "routine clear %d", &slot) == 1 &&
+             slot >= 0 && slot < 8) {
+    routineBoard.enabled[slot] = false;
+    routineBoard.completed[slot] = false;
+    routineBoard.labels[slot][0] = '\0';
+    Serial.printf("Routine slot %d cleared\n", slot);
+  } else if (std::strcmp(command, "timezone dst us") == 0 ||
+             std::strcmp(command, "timezone dst off") == 0) {
+    usDaylightPreview = std::strcmp(command, "timezone dst us") == 0;
+    Serial.printf("Daylight adjustment %s\n",
+                  usDaylightPreview ? "enabled" : "disabled");
+  } else
+    return false;
+  return true;
+}
+
 // Read serial commands a byte at a time so a partial line never blocks the
 // frame loop.
 void handleSerialCalibration() {
@@ -240,6 +317,8 @@ void handleSerialCalibration() {
       continue;
     command[length] = '\0';
     length = 0;
+    if (handleLocalCommand(command))
+      continue;
 
     int number = 0;
     int red = 0, green = 0, blue = 0;
@@ -298,7 +377,11 @@ void handleSerialCalibration() {
       Serial.println(
           "Preview reset: brightness 200, gamma 1.0, gains 100, dither on");
     } else
-      Serial.println("Commands: brightness 0-255, gamma 0.5-3.0, gain R G B, "
+      Serial.println("Commands: focus start/pause/reset; "
+                     "event set <unix> <label>/clear; "
+                     "routine set <slot> <label>, done/clear <slot>; "
+                     "timezone dst us/off; "
+                     "brightness 0-255, gamma 0.5-3.0, gain R G B, "
                      "dither on/off, calibration reset");
   }
 }
@@ -418,14 +501,16 @@ void settingsPage() {
           " | Wi-Fi: " + (snapshot.connected ? "connected" : "offline") +
           "</p>";
   body += String("<p>Room temperature: ") + snapshot.temperature +
-          " C | Humidity: " + snapshot.humidity + "% | Light: " + snapshot.lux +
+          " C | Humidity: " + snapshot.humidity + "% | Pressure: " +
+          snapshot.pressure + " hPa | Light: " + snapshot.lux +
           " lx | Brightness: " + snapshot.brightness + "</p>";
   body += "<form method='post' action='/settings'><input type='hidden' "
           "name='csrf' value='" +
           csrf + "'>";
   body += checkbox("panel", s.panel);
   body +=
-      "<p>Enable panel only after verifying connector, JP2 and 1/16 scan.</p>";
+      "<p>Enable panel only after verifying connector, HUB75 pin 12 and 1/16 "
+      "scan.</p>";
   body += field("ssid", s.ssid);
   body += "<label>Wi-Fi password <input type='password' name='password' "
           "placeholder='leave blank to retain'></label><br>";
@@ -480,7 +565,6 @@ bool readInteger(const char *name, int minValue, int maxValue, int &value) {
   return true;
 }
 
-bool restarting = false;
 // Validate and save submitted settings, then restart to apply network changes.
 void updateSettings() {
   if (!authenticated())
@@ -536,7 +620,9 @@ void updateSettings() {
     return;
   }
   server.send(200, "text/plain", "Saved. Device restarting.");
-  restarting = true;
+  // Discard an acknowledgement left over from a prior timed-out request.
+  xSemaphoreTake(restartAck, 0);
+  restarting.store(true);
 }
 
 // Queue a valid UTC timestamp for the main loop to apply to the system clock
@@ -702,13 +788,14 @@ void networkTask(void *) {
   // Keep serving the local page while periodically refreshing online feeds.
   while (true) {
     server.handleClient();
-    // Apply a requested restart only after turning off buffer and buzzer
-    // outputs.
-    if (restarting) {
-      delay(250);
-      digitalWrite(pins::ENABLE, LOW);
-      digitalWrite(pins::BUZZER, LOW);
-      ESP.restart();
+    // The display task blanks hardware and acknowledges before Core 0 restarts.
+    if (restarting.load()) {
+      delay(250); // Let the "Saved" reply reach the browser first.
+      if (xSemaphoreTake(restartAck, pdMS_TO_TICKS(2000)) == pdTRUE)
+        ESP.restart();
+      Serial.println(
+          "Restart cancelled: display task did not acknowledge blanking");
+      restarting.store(false);
     }
     const bool connected = WiFi.status() == WL_CONNECTED;
     lock();
@@ -755,12 +842,99 @@ float readLight() {
   return ((high << 8) | low) / 1.2f;
 }
 
-// Poll the DHT11 every five seconds and the light sensor every second.
+// The AHT20 is read directly because the Adafruit library waits forever if the
+// sensor is unplugged during a measurement.
+constexpr uint8_t climateAddress = 0x38;
+
+// Start one AHT20 measurement. The result is ready about 80 ms later.
+bool startClimate() {
+  if (Wire.requestFrom(climateAddress, uint8_t(1)) != 1)
+    return false;
+  if (!(Wire.read() & 0x08)) {
+    // Not calibrated yet. Initialize now and measure on the next cycle.
+    Wire.beginTransmission(climateAddress);
+    Wire.write(0xBE);
+    Wire.write(0x08);
+    Wire.write(0x00);
+    Wire.endTransmission();
+    return false;
+  }
+  Wire.beginTransmission(climateAddress);
+  Wire.write(0xAC);
+  Wire.write(0x33);
+  Wire.write(0x00);
+  return Wire.endTransmission() == 0;
+}
+
+// Read a finished AHT20 measurement. Both values stay NAN on any failure.
+void readClimate(float &temperature, float &humidity) {
+  temperature = humidity = NAN;
+  uint8_t data[7];
+  if (Wire.requestFrom(climateAddress, uint8_t(7)) != 7)
+    return;
+  for (uint8_t &value : data)
+    value = Wire.read();
+  uint8_t crc = 0xFF; // CRC-8, polynomial 0x31, over the first six bytes.
+  for (int i = 0; i < 6; ++i) {
+    crc ^= data[i];
+    for (int bit = 0; bit < 8; ++bit)
+      crc = (crc & 0x80) ? uint8_t((crc << 1) ^ 0x31) : uint8_t(crc << 1);
+  }
+  if ((data[0] & 0x80) || crc != data[6])
+    return;
+  const uint32_t rawHumidity = (uint32_t(data[1]) << 12) |
+                               (uint32_t(data[2]) << 4) | (data[3] >> 4);
+  const uint32_t rawTemperature = (uint32_t(data[3] & 0x0F) << 16) |
+                                  (uint32_t(data[4]) << 8) | data[5];
+  humidity = rawHumidity * 100.0f / 1048576.0f;
+  temperature = rawTemperature * 200.0f / 1048576.0f - 50.0f;
+}
+
+// Check that the BMP280 answers and is still measuring. It stops after losing
+// power, and then returns meaningless values.
+bool pressureRunning(uint8_t address) {
+  Wire.beginTransmission(address);
+  Wire.write(0xF4); // control register; the low two bits are 3 while measuring
+  if (Wire.endTransmission() != 0 ||
+      Wire.requestFrom(address, uint8_t(1)) != 1)
+    return false;
+  return (Wire.read() & 0x03) == 0x03;
+}
+
+// Read the optional BMP280 in hPa. It is looked for again while missing, so it
+// can be plugged in later.
+float readPressure() {
+  if (pressureAddress && !pressureRunning(pressureAddress))
+    pressureAddress = 0;
+  if (!pressureAddress) {
+    for (uint8_t address : {uint8_t(0x77), uint8_t(0x76)})
+      if (probe(address) && bmp.begin(address)) {
+        pressureAddress = address;
+        break;
+      }
+    if (!pressureAddress)
+      return NAN;
+  }
+  const float pressure = bmp.readPressure() / 100.0f;
+  return pressure >= 300.0f && pressure <= 1100.0f ? pressure : NAN;
+}
+
+// Poll the room sensors every five seconds and the light sensor every second.
 void updateSensors(uint32_t now) {
   if (now - lastSensor >= 5000) {
     lastSensor = now;
-    const float temperature = dht.readTemperature(),
-                humidity = dht.readHumidity();
+    climatePending = startClimate();
+    const float pressure = readPressure();
+    lock();
+    shared.pressure = pressure;
+    if (!climatePending)
+      shared.temperature = shared.humidity = NAN;
+    unlock();
+  }
+  if (climatePending && now - lastSensor >= 100) {
+    climatePending = false;
+    float temperature, humidity;
+    readClimate(temperature, humidity);
     lock();
     shared.temperature = temperature;
     shared.humidity = humidity;
@@ -784,19 +958,12 @@ void updateTime(int offset) {
     rtc.adjust(DateTime(static_cast<uint32_t>(epoch)));
     rtcSynced = true;
   }
-  localTime.valid = epoch >= 1700000000;
-  if (!localTime.valid)
-    return;
-  epoch += offset * 60;
-  struct tm value;
-  gmtime_r(&epoch, &value);
-  localTime.hour = value.tm_hour;
-  localTime.minute = value.tm_min;
-  localTime.second = value.tm_sec;
-  localTime.weekday = value.tm_wday;
-  localTime.day = value.tm_mday;
-  localTime.month = value.tm_mon + 1;
-  localTime.year = value.tm_year + 1900;
+  // DstRule defaults are the US transition dates.
+  displayTimeZone.standardOffsetMinutes = static_cast<int16_t>(offset);
+  displayTimeZone.daylight.enabled = usDaylightPreview;
+  localTime.valid =
+      epoch >= 1700000000 &&
+      utcToLocal(static_cast<int64_t>(epoch), displayTimeZone, localTime);
 }
 
 // Choose night brightness, fixed daytime brightness, or a lux-based daytime
@@ -961,20 +1128,23 @@ void setup() {
                  "dither on/off, calibration reset");
   // Create task synchronization and open persistent settings storage.
   sharedLock = xSemaphoreCreateMutex();
-  if (!sharedLock || !prefs.begin("openradar", false))
+  restartAck = xSemaphoreCreateBinary();
+  if (!sharedLock || !restartAck || !prefs.begin("openradar", false))
     return;
   // Load saved settings or create a fresh random administrator password.
   settings = loadSettings();
   // Phase 2 builds all catalog entries in RAM; Phase 3 will persist this
   // contract.
   catalogSettings.screens[static_cast<size_t>(ScreenId::Weather)].enabled =
-      settings.weatherCA.length() > 0;
+      settings.location;
   catalogSettings.screens[static_cast<size_t>(ScreenId::Quake)].enabled =
-      settings.quakeCA.length() > 0;
+      settings.location;
   catalogSettings.screens[static_cast<size_t>(ScreenId::DisasterAlert)]
       .enabled = settings.alertURL.length() > 0;
   catalogSettings.screens[static_cast<size_t>(ScreenId::Message)].enabled =
       settings.message.length() > 0;
+  focusTimer.configured = true;
+  focusTimer.remainingSeconds = focusDurationSeconds();
   if (!buildScreenSchedule(catalogSettings, widgetsById, screens, kScreenCount))
     return; // Malformed order leaves the panel blank rather than indexing
             // invalid IDs.
@@ -1009,7 +1179,6 @@ void setup() {
   }
   // Start sensor reads and place network work on a separate CPU task.
   lightPresent = startLight();
-  dht.begin();
   xTaskCreatePinnedToCore(networkTask, "network", 12288, nullptr, 1, nullptr,
                           0);
 }
@@ -1020,8 +1189,33 @@ void loop() {
     delay(1000);
     return;
   }
-  // Serial preview commands are parsed incrementally and never wait for a full
-  // line.
+  // Core 1 owns panel and buzzer pins; Core 0 waits for this blanking
+  // acknowledgement.
+  static bool restartPrepared = false;
+  if (restarting.load()) {
+    if (!restartPrepared) {
+      pauseFocusTimerForReboot(focusTimer, millis());
+      digitalWrite(pins::BUZZER, LOW);
+      if (shared.panelReady)
+        display.setBrightness(0);
+      // Gate RGB/clock signals without retaking GPIO13 from the DMA driver.
+      digitalWrite(pins::ENABLE, LOW);
+      restartPrepared = true;
+      xSemaphoreGive(restartAck);
+    }
+    // Stay out of sensor, serial and scheduler work until restart or cancel.
+    vTaskDelay(pdMS_TO_TICKS(1));
+    return;
+  }
+  if (restartPrepared) {
+    // Core 0 timed out: restore brightness before releasing the buffer.
+    if (shared.panelReady) {
+      display.setBrightness(shared.brightness);
+      digitalWrite(pins::ENABLE, HIGH);
+    }
+    restartPrepared = false;
+  }
+  // Serial commands are parsed incrementally and never wait for a full line.
   handleSerialCalibration();
   // Update readings, then copy shared state for this display-loop pass.
   const uint32_t now = millis();
@@ -1040,6 +1234,9 @@ void loop() {
       rtc.adjust(DateTime(snapshot.requestedEpoch));
   }
   updateTime(settings.offset);
+  updateFocusTimer(focusTimer, now);
+  const uint32_t currentRoutineDay = routineDayKey(localTime);
+  advanceRoutineDay(routineBoard, currentRoutineDay);
   // Ring once for a new daytime alert, then stop after 250 milliseconds or when
   // it expires.
   static String lastAlertId;
@@ -1077,22 +1274,34 @@ void loop() {
     // Widgets see only this cached local copy; none starts a provider
     // operation.
     screenView.localTime = localTime;
+    screenView.utcEpoch = static_cast<int64_t>(time(nullptr));
+    screenView.utcTime = LocalTime{};
+    if (localTime.valid)
+      utcToLocal(screenView.utcEpoch, TimeZoneRule{}, screenView.utcTime);
     screenView.sensorValid =
         std::isfinite(snapshot.temperature) && std::isfinite(snapshot.humidity);
     screenView.temperatureC = snapshot.temperature;
     screenView.humidityPercent = snapshot.humidity;
+    screenView.pressureValid = std::isfinite(snapshot.pressure);
+    screenView.pressureHpa = snapshot.pressure;
     screenView.weatherValid = snapshot.weather.valid;
+    screenView.weatherConfigured = settings.location;
+    screenView.weatherOffline = !snapshot.connected;
     screenView.weatherStale =
         snapshot.weather.valid && !isFresh(snapshot.weather.valid, now,
                                            snapshot.weather.received, 2700000);
     screenView.weatherC = snapshot.weather.value;
     screenView.quakeValid = snapshot.quakes.valid;
+    screenView.quakeConfigured = settings.location;
+    screenView.quakeOffline = !snapshot.connected;
     screenView.quakeStale =
         snapshot.quakes.valid &&
         !isFresh(snapshot.quakes.valid, now, snapshot.quakes.received, 2700000);
     screenView.quakeFound = snapshot.quakes.count > 0;
     screenView.quakeMagnitude = snapshot.quakes.value;
     screenView.alertValid = snapshot.alert.valid;
+    screenView.alertConfigured = settings.alertURL.length() > 0;
+    screenView.alertOffline = !snapshot.connected;
     screenView.alertActive = activeAlert(snapshot.alert, now);
     screenView.alertStale =
         snapshot.alert.valid &&
@@ -1101,6 +1310,29 @@ void loop() {
                  sizeof(screenView.alertTitle) - 1);
     std::strncpy(screenView.message, settings.message.c_str(),
                  sizeof(screenView.message) - 1);
+    screenView.focusConfigured = focusTimer.configured;
+    screenView.focusRunning = focusTimer.running;
+    screenView.focusRemainingSeconds = focusTimer.remainingSeconds;
+    screenView.eventConfigured = localEvent.configured;
+    screenView.eventTargetUtc = localEvent.targetUtc;
+    std::snprintf(screenView.eventLabel, sizeof(screenView.eventLabel), "%s",
+                  localEvent.label);
+    // Show the first unfinished routine slot, or ALL DONE once none is left.
+    screenView.routineDayKey = currentRoutineDay;
+    screenView.routineConfigured = false;
+    screenView.routineComplete = false;
+    for (size_t i = 0; i < 8; ++i) {
+      if (!routineBoard.enabled[i])
+        continue;
+      screenView.routineConfigured = true;
+      screenView.routineComplete = routineBoard.completed[i];
+      std::snprintf(screenView.routineLabel, sizeof(screenView.routineLabel),
+                    "%s",
+                    routineBoard.completed[i] ? "ALL DONE"
+                                              : routineBoard.labels[i]);
+      if (!routineBoard.completed[i])
+        break;
+    }
     scheduler.tick(now);
   }
   delay(20);

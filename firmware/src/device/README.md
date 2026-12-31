@@ -7,11 +7,12 @@ size and board identity before uploading.
 
 ## Hardware reference
 
-Cuprio [OpenRadar revision 206](https://cuprio.dev/app/connect/1550d2ec-e2b2-400b-b631-cfc8e20e1eb7)
-was inspected against the pin map in [Pins.h](Pins.h). The current
-schematic has U1's active-low enable controlled through Q1 by GPIO12. U2 is
+The current carrier is the local KiCad board,
+`OpenRadar_Preliminary.kicad_pcb`. Its connections match the pin map in
+[Pins.h](Pins.h). The earlier Cuprio board is historical. The schematic has U1's active-low enable controlled through Q1 by GPIO12. U2 is
 permanently enabled. J3 pin 15 (panel OE) has a 5 V pull-up and J3 pin 12 connects
-to buffered GPIO4 only through JP2. The four I²C headers share one 3.3 V bus.
+straight to buffered GPIO4 (row D). I²C headers J6, J7 and J10 and
+keypad header J12 share one 3.3 V bus.
 The carrier uses two 19-pin sockets with provisional 25.4 mm row spacing.
 The 38-pin mapping preserves all firmware GPIO assignments. Confirm the actual
 delivered board's pin labels and measurements before fabrication or power.
@@ -27,8 +28,8 @@ cleared and brightness initially set to zero before GPIO12 goes high. A failed
 initialization leaves GPIO12 low. This cannot guarantee the electrical state
 before the ESP32 runs setup or during loss of power. GPIO12 (MTDI) is a boot
 strap that selects flash-supply voltage on classic ESP32. Verify it is low at
-reset (for the usual 3.3 V flash); never add a pull-up to GPIO12. GPIO2 and GPIO15
-also have boot-strapping constraints.
+reset (for the usual 3.3 V flash); never add a pull-up to GPIO12. GPIO2, the
+buzzer output, also has a boot-strapping constraint. GPIO15 is unconnected.
 
 ## Build and setup
 
@@ -55,7 +56,9 @@ form contents, and NVS is not encrypted in this build.
 - Set the UTC epoch using the separate clock form when offline. The DS3231 is
   read at boot unless its oscillator has stopped, and updated on the first
   SNTP synchronization or manual clock adjustment. It stores UTC.
-- DHT11 uses GPIO15 and is read every five seconds. Optional BH1750 at address
+- AHT20 (address 0x38, temperature and humidity) and BMP280 (0x77 or 0x76,
+  pressure) share the I²C bus and are read every five seconds. Each is optional
+  and shows as missing when unplugged. Optional BH1750 at address
   0x23 provides light readings; without it, day/night brightness limits apply.
   Brightness settings range from 1–128 (day) and 0–day (night), with a default
   64/8 and an overnight schedule of 22:00–06:00. Before valid time, use night
@@ -93,8 +96,8 @@ latest sounded ID is held in RAM and may sound again after reboot.
    current-limited supply and measure 5 V at the panel; do not feed panel
    current through the ESP32 module or USB pin.
 2. Verify HUB75 input connector orientation and pin numbering. Confirm the
-   physical panel's driver IC, 1/16 scan, and function of pin 12. Leave JP2 open
-   until confirming pin 12 is row D, then fit JP2 with power disconnected.
+   physical panel's driver IC, 1/16 scan, and function of pin 12. Do not connect
+   a panel whose pin 12 is ground: it would short the row D buffer output.
 3. With the panel disconnected, observe GPIO12, GPIO13, buffer disable and
    panel OE at cold boot, software reset and EN reset. Confirm GPIO12 is low
    when sampled by boot logic; buffer U1 is disabled until initialized and
@@ -103,12 +106,13 @@ latest sounded ID is held in RAM and may sound again after reboot.
    colors, then record current draw, refresh artifacts, and free DMA/heap.
    Confirm blanking on cold boot, failed initialization and reset. Raise the
    brightness limit only after the electrical and thermal checks.
-5. Confirm J6/J7/J10/J11 sensor order: 3V3, GND, SDA, SCL. Use compatible 3.3 V
-   pull-ups and modules; do not connect I²C pull-ups to 5 V. Confirm J8:
-   3V3, GND, DHT GPIO15. Verify RTC battery and module pull-ups.
+5. Confirm J6/J7/J10 sensor order: 3V3, GND, SDA, SCL. Use compatible 3.3 V
+   pull-ups and modules; do not connect I²C pull-ups to 5 V. Fit the
+   AHT20/BMP280 module to J7 after checking its pin order. Verify RTC battery
+   and module pull-ups.
 6. Confirm J9: 5 V, GND, buffered buzzer signal. Test an active-high buzzer
-   before enabling it, including no unwanted boot chirps. Verify GPIO2 and
-   GPIO15 strap states with fitted sensors and buzzer.
+   before enabling it, including no unwanted boot chirps. Verify the
+   GPIO2 strap state with the buzzer fitted.
 7. Test DS3231 lost-power and missing-sensor behavior, BH1750 removal, Wi-Fi
    loss/reconnect, certificate rejection, expired alert handling, web form
    values and storage after power-cycle. Test DMA memory and refresh during
@@ -116,7 +120,7 @@ latest sounded ID is held in RAM and may sound again after reboot.
 
 ## Verification status
 
-ESP32 build passed with PlatformIO espressif32 6.9.0 and the pinned direct libraries. Static RAM: 48,776 of 327,680 bytes (14.9%). Application flash: 1,036,809 of 1,310,720 bytes (79.1%). Dynamic DMA, Wi-Fi and TLS allocations require a hardware measurement. The native simulator and additional night schedule/freshness assertions passed using Clang C++14 with the Visual Studio x64 environment. No hardware was flashed. Physical panel compatibility, startup/reset electrical
+ESP32 build passed with PlatformIO espressif32 6.9.0 and the pinned direct libraries. Static RAM: 71,356 of 327,680 bytes (21.8%). Application flash: 1,073,745 of 1,310,720 bytes (81.9%). Dynamic DMA, Wi-Fi and TLS allocations require a hardware measurement. The native simulator and additional night schedule/freshness assertions passed using Clang C++14 with the Visual Studio x64 environment. No hardware was flashed. Physical panel compatibility, startup/reset electrical
 behavior, memory margin under simultaneous TLS and DMA, live provider payloads,
 web interaction and buzzer remain unverified. This is a supplementary
 information display, not an official emergency warning device.
@@ -129,8 +133,7 @@ Sources: [Espressif ESP32 datasheet](https://documentation.espressif.com/esp32_d
 # Four-button keypad
 
 The optional 2 × 2 passive keypad uses a separate PCF8574 I²C expander.
-Power the expander at 3.3 V, and connect SDA, SCL and GND to an OpenRadar
-3.3 V I²C header. Use address 0x20 by tying A0, A1 and A2 to GND.
+Power the expander at 3.3 V, and connect it to the five-pin header J12. Use address 0x20 by tying A0, A1 and A2 to GND.
 Verify the module is a PCF8574 rather than PCF8574A, and confirm its I²C
 pull-ups connect to 3.3 V. An LCD backpack may have board-specific wiring.
 Do not share the expander or address with an LCD or another device.
@@ -156,10 +159,10 @@ address is reserved for this keypad expander before powering the board.
 The keypad, wiring, response and address conflicts have not been hardware tested.
 
 For interrupt-driven input, connect the PCF8574 INT output to ESP32 GPIO34
-and add a 10 kΩ pull-up from INT to 3.3 V. GPIO34 has no internal pull-up.
+with a 10 kΩ pull-up from INT to 3.3 V. GPIO34 has no internal pull-up.
 Confirm the expander module exposes INT and that no pull-up connects INT to
-5 V. Cuprio revision 206 routes GPIO34 to J12 pin 3 and R5 supplies the 10 kΩ
-pull-up. J12 pin 1 is 3.3 V and pin 2 is GND. J12 pin numbers appear on top
-and function labels underneath. Verify the physical ESP32 board GPIO34 position
+5 V. On the carrier, R5 supplies the 10 kΩ pull-up and J12 carries, in
+order, 3.3 V, GND, INT (GPIO34), SDA and SCL. The function labels are on the top
+side. Verify the physical ESP32 board GPIO34 position
 and socket fit before connecting it. The firmware scans while debouncing a press and performs
 a recovery scan every five seconds, including when the expander is absent.
