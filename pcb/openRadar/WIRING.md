@@ -20,9 +20,9 @@ grounds pin 12 would short that output and could damage U2.
 
 ### Before ordering
 
-The order files are in `fabrication/`: `OpenRadar-v1.6-gerbers.zip` and
+The order files are in `fabrication/`: `OpenRadar-v1.7-gerbers.zip` and
 `OpenRadar-BOM.csv`. The copper and drill data match the board saved on
-2026-12-31. Export them again after any board change.
+2027-01-01. Export them again after any board change.
 
 - Still open: the ESP32 module has not arrived. The sockets fit the Espressif
   DevKitC V4. Measure any other module before ordering the board: its pin rows
