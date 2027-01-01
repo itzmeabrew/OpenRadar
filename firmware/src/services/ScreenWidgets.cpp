@@ -1,13 +1,84 @@
 #include "radar/ScreenWidgets.h"
 #include "radar/Graphics.h"
 
+#include <algorithm>
+#include <cstdlib>
 #include <cstdio>
 #include <cstring>
 
 namespace radar
 {
+    const char *const themeNames[kThemeCount] = {"classic", "aurora", "arcade", "amber", "radar", "minimal", "cyber"};
+
+    bool parseTheme(const char *name, std::uint8_t &theme)
+    {
+        for (unsigned i = 0; i < kThemeCount; ++i)
+            if (name && std::strcmp(name, themeNames[i]) == 0)
+            {
+                theme = i;
+                return true;
+            }
+        return false;
+    }
+
+    // Open-Meteo weather_code. Snow and fog do not use the rain animation.
+    std::uint8_t weatherEffect(int code)
+    {
+        if (code == 95 || code == 96 || code == 97 || code == 99) return 2;
+        return (code >= 51 && code <= 67) || (code >= 80 && code <= 82) ? 1 : 0;
+    }
+
     namespace
     {
+        constexpr Rgb888 ramps[kThemeCount - 1][4] = {
+            {{47,38,113}, {139,92,246}, {50,224,207}, {230,255,255}},
+            {{78,38,151}, {244,56,116}, {255,163,46}, {255,255,197}},
+            {{90,35,4}, {169,69,6}, {249,143,25}, {255,222,139}},
+            {{4,63,41}, {5,132,69}, {45,220,113}, {203,255,189}},
+            {{49,58,70}, {102,117,130}, {174,189,200}, {255,255,255}},
+            {{64,20,131}, {224,39,198}, {20,207,252}, {253,230,255}}};
+
+        Rgb888 tint(Rgb888 rgb, unsigned theme)
+        {
+            if (!theme || theme >= kThemeCount) return rgb;
+            const unsigned luma = (54 * rgb.red + 183 * rgb.green + 19 * rgb.blue) / 256;
+            const unsigned peak = std::max(rgb.red, std::max(rgb.green, rgb.blue));
+            const unsigned level = (luma + peak) / 2;
+            const unsigned stop = level / 64, mix = level % 64;
+            const Rgb888 *ramp = ramps[theme - 1];
+            const Rgb888 a = stop ? ramp[stop - 1] : Rgb888{};
+            const Rgb888 b = ramp[stop];
+            auto channel = [mix](unsigned lo, unsigned hi) {
+                return static_cast<std::uint8_t>((lo * (64 - mix) + hi * mix + 32) / 64);
+            };
+            return {channel(a.red, b.red), channel(a.green, b.green), channel(a.blue, b.blue)};
+        }
+
+        // Translate and tint as we draw. A second full RGB canvas would cost 6144 bytes.
+        class SceneCanvas final : public Canvas
+        {
+        public:
+            SceneCanvas(Canvas &target, unsigned theme, int shift)
+                : target_(target), theme_(theme), shift_(shift) {}
+            std::uint16_t width() const override { return target_.width(); }
+            std::uint16_t height() const override { return target_.height(); }
+            void pixel(int x, int y, std::uint16_t rgb) override { pixelRgb(x, y, fromRgb565(rgb)); }
+            void pixelRgb(int x, int y, Rgb888 rgb) override
+            {
+                if (x >= 0 && x < width() && x + shift_ >= 0 && x + shift_ < width() && y >= 0 && y < height())
+                    target_.pixelRgb(x + shift_, y, tint(rgb, theme_));
+            }
+        private:
+            Canvas &target_;
+            unsigned theme_;
+            int shift_;
+        };
+
+        unsigned permille(unsigned done, unsigned total)
+        {
+            return total ? static_cast<unsigned>(1000ULL * std::min(done, total) / total) : 0;
+        }
+
         ScreenViewData currentViewData;
         constexpr Rgb888 white{240, 245, 255};
         constexpr Rgb888 teal{55, 220, 205};
@@ -109,28 +180,6 @@ namespace radar
             return start < end ? utc >= start && utc < end : utc >= start || utc < end;
         }
 
-        void clockScene(Canvas &canvas, const ScreenViewData &data, ScreenId id)
-        {
-            if (!validDate(data.localTime))
-            {
-                unavailable(canvas, "LOCAL CLOCK", "RTC NOT SET");
-                return;
-            }
-            const LocalTime &t = data.localTime;
-            static const char *const days[] = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
-            static const char *const months[] = {"JAN", "FEB", "MAR", "APR", "MAY", "JUN",
-                                                  "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"};
-            char date[20]{};
-            char time[8]{};
-            std::snprintf(date, sizeof(date), "%s %02u %s", days[t.weekday], unsigned(t.day), months[t.month - 1]);
-            std::snprintf(time, sizeof(time), "%02u:%02u", unsigned(t.hour), unsigned(t.minute));
-            const Rgb888 accent = id == ScreenId::ClockSunset ? amber :
-                                  id == ScreenId::ClockNight ? blue : teal;
-            header(canvas, id == ScreenId::ClockNight ? "GOOD NIGHT" : "OPENRADAR", accent);
-            centerText(canvas, 12, time, white, 2);
-            centerText(canvas, 25, date, accent);
-        }
-
         const char *titleFor(ScreenId id)
         {
             switch (id)
@@ -157,9 +206,28 @@ namespace radar
         }
     }
 
+    void CatalogWidget::enter(std::uint32_t nowMs)
+    {
+        enteredMs_ = nowMs;
+        sliding_ = id_ != ScreenId::DisasterAlert;
+        roll_ = ClockRoll{};
+    }
+
     std::uint32_t CatalogWidget::render(Canvas &canvas, std::uint32_t nowMs)
     {
-        (void)nowMs; // Time-based animation is only used by screens with actual local state.
+        const std::uint32_t elapsed = nowMs - enteredMs_;
+        if (elapsed >= 280) sliding_ = false;
+        const unsigned left = sliding_ ? 280 - elapsed : 0;
+        const int shift = (10 * left * left + 39200) / 78400;
+        const unsigned theme = id_ == ScreenId::DisasterAlert ? 0 : data_.theme;
+        SceneCanvas styled(canvas, theme, static_cast<unsigned>(id_) % 2 ? shift : -shift);
+        Canvas &target = theme || shift ? static_cast<Canvas &>(styled) : canvas;
+        const std::uint32_t delayMs = drawContent(target, nowMs, elapsed);
+        return sliding_ ? 20 : delayMs;
+    }
+
+    std::uint32_t CatalogWidget::drawContent(Canvas &canvas, std::uint32_t nowMs, std::uint32_t elapsedMs)
+    {
         char value[24]{};
         switch (id_)
         {
@@ -167,8 +235,12 @@ namespace radar
         case ScreenId::ClockDay:
         case ScreenId::ClockSunset:
         case ScreenId::ClockNight:
-            clockScene(canvas, data_, id_);
-            return 1000;
+            if (!validDate(data_.localTime))
+            {
+                unavailable(canvas, "LOCAL CLOCK", "RTC NOT SET");
+                return 1000;
+            }
+            return drawClockScene(canvas, data_.localTime, id_, nowMs, data_.clockWeather, roll_);
         case ScreenId::Calendar:
             if (!validDate(data_.localTime))
                 unavailable(canvas, "CALENDAR", "RTC NOT SET");
@@ -185,23 +257,7 @@ namespace radar
             }
             return 1000;
         case ScreenId::Sensor:
-            header(canvas, "AHT20 / BMP280");
-            if (!data_.sensorValid)
-                centerText(canvas, 13, "NO AHT20", amber);
-            else
-            {
-                std::snprintf(value, sizeof(value), "%.1fC RH %.0f%%", double(data_.temperatureC),
-                              double(data_.humidityPercent));
-                centerText(canvas, 12, value, white);
-            }
-            if (data_.pressureValid)
-            {
-                std::snprintf(value, sizeof(value), "%.1f hPa", double(data_.pressureHpa));
-                centerText(canvas, 23, value, blue);
-            }
-            else
-                centerText(canvas, 23, "NO BMP280", amber);
-            return 1000;
+            return drawRoomDashboard(canvas, data_, data_.history, elapsedMs);
         case ScreenId::Weather:
             if (!data_.weatherValid)
                 unavailable(canvas, titleFor(id_), providerStatus(data_.weatherConfigured, false,
@@ -252,22 +308,28 @@ namespace radar
             else
             {
                 header(canvas, titleFor(id_), amber);
-                centerText(canvas, 16, data_.alertTitle[0] ? data_.alertTitle : "ACTIVE ALERT", white);
+                drawScrollingLabel(canvas, 16, data_.alertTitle[0] ? data_.alertTitle : "ACTIVE ALERT", white, elapsedMs);
+                return textWidth(data_.alertTitle) > 64 ? 80 : 1000;
             }
             return 1000;
         case ScreenId::Message:
             header(canvas, "MESSAGE");
             if (data_.message[0])
-                centerText(canvas, 16, data_.message, white);
+                drawScrollingLabel(canvas, 16, data_.message, white, elapsedMs);
             else
                 centerText(canvas, 16, "NO MESSAGE", muted);
-            return 1000;
+            return textWidth(data_.message) > 64 ? 80 : 1000;
         case ScreenId::Graphics:
             header(canvas, "OPENRADAR", teal);
-            centerText(canvas, 13, "PIXEL ART", white, 2);
-            for (int i = 0; i < 8; ++i)
-                fillRect(canvas, 3 + i * 7, 29 - i * 2, 4, 2, i % 2 ? blue : teal);
-            return 1000;
+            // A moving equalizer with a dark row below the header.
+            for (unsigned i = 0; i < 15; ++i)
+            {
+                const int phase = (i * 5 + nowMs / 90) % 32;
+                const int height = 18 - std::abs(phase - 16);
+                fillRect(canvas, 3 + i * 4, 30 - height, 3, height, i % 2 ? blue : teal);
+                fillRect(canvas, 3 + i * 4, 29 - height, 3, 1, white);
+            }
+            return 90;
         case ScreenId::Focus:
             if (!data_.focusConfigured)
                 unavailable(canvas, "FOCUS TIMER", "NO TIMER SET");
@@ -277,6 +339,8 @@ namespace radar
                 std::snprintf(value, sizeof(value), "%02u:%02u",
                     unsigned(data_.focusRemainingSeconds / 60), unsigned(data_.focusRemainingSeconds % 60));
                 centerText(canvas, 13, value, white, 2);
+                if (data_.focusDurationSeconds)
+                    drawProgress(canvas, 24, 1000 - permille(data_.focusRemainingSeconds, data_.focusDurationSeconds), teal);
                 centerText(canvas, 26, data_.focusRemainingSeconds == 0 ? "COMPLETE" :
                            (data_.focusRunning ? "RUNNING" : "PAUSED"), teal);
             }
@@ -287,10 +351,12 @@ namespace radar
             else
             {
                 header(canvas, "TODAY'S ROUTINE");
-                centerText(canvas, 14, data_.routineLabel, white);
+                drawScrollingLabel(canvas, 14, data_.routineLabel, white, elapsedMs);
+                if (data_.routineCount)
+                    drawProgress(canvas, 22, permille(data_.routineDone, data_.routineCount), teal);
                 centerText(canvas, 26, data_.routineComplete ? "COMPLETE" : "TODAY", teal);
             }
-            return 1000;
+            return textWidth(data_.routineLabel) > 64 ? 80 : 1000;
         case ScreenId::Event:
             if (!data_.eventConfigured || !data_.eventLabel[0])
                 unavailable(canvas, titleFor(id_), "NO EVENT SET");
@@ -300,7 +366,8 @@ namespace radar
             {
                 const std::int64_t remaining = data_.eventTargetUtc > data_.utcEpoch
                     ? data_.eventTargetUtc - data_.utcEpoch : 0;
-                header(canvas, data_.eventLabel, amber);
+                drawScrollingLabel(canvas, 1, data_.eventLabel, amber, elapsedMs);
+                fillRect(canvas, 2, 9, 60, 1, muted);
                 if (remaining >= 86400)
                     std::snprintf(value, sizeof(value), "%lldD %02lldH",
                         static_cast<long long>(remaining / 86400),
@@ -309,7 +376,8 @@ namespace radar
                     std::snprintf(value, sizeof(value), "%02lld:%02lld",
                         static_cast<long long>(remaining / 3600),
                         static_cast<long long>((remaining % 3600) / 60));
-                centerText(canvas, 16, value, white, 2);
+                centerText(canvas, 16, value, white, textWidth(value, 2) <= 64 ? 2 : 1);
+                return textWidth(data_.eventLabel) > 64 ? 80 : 1000;
             }
             return 1000;
         case ScreenId::WorldClock:
@@ -319,7 +387,8 @@ namespace radar
                 header(canvas, titleFor(id_));
                 std::snprintf(value, sizeof(value), "%02u:%02u UTC", unsigned(data_.utcTime.hour),
                               unsigned(data_.utcTime.minute));
-                centerText(canvas, 16, value, white, 2);
+                centerText(canvas, 13, value, white);
+                centerText(canvas, 24, "WORLD TIME", teal);
             }
             return 1000;
         case ScreenId::Market:

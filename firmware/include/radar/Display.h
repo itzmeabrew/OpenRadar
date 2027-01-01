@@ -15,6 +15,15 @@ namespace radar
         virtual std::uint16_t height() const = 0;
         virtual void pixel(int x, int y, std::uint16_t rgb565) = 0;
 
+        // Buffered canvases can clear their pixels in one bulk operation.
+        virtual void clearPixels()
+        {
+            const int columns = width(), rows = height();
+            for (int y = 0; y < rows; ++y)
+                for (int x = 0; x < columns; ++x)
+                    pixel(x, y, 0);
+        }
+
         // Old Canvas subclasses continue to work through this RGB565 adapter.
         virtual void pixelRgb(int x, int y, Rgb888 color)
         {

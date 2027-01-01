@@ -38,7 +38,11 @@ namespace radar
     // Validated in-memory defaults used before any web configuration exists.
     struct ColorCalibration
     {
-        std::uint8_t depthBits = 5;
+#ifdef PIXEL_COLOR_DEPTH_BITS
+        std::uint8_t depthBits = PIXEL_COLOR_DEPTH_BITS; // Match the panel driver's build setting.
+#else
+        std::uint8_t depthBits = 8;
+#endif
         std::uint8_t redGainPercent = 100;
         std::uint8_t greenGainPercent = 100;
         std::uint8_t blueGainPercent = 100;

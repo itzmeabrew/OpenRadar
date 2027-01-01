@@ -72,8 +72,9 @@ static void checkPhase1Foundation()
     calibration.gammaAdjustment = std::numeric_limits<float>::quiet_NaN();
     assert(!corrector.configure(calibration));
 
-    // The pinned driver's NO_CIE1931 path masks 1 << plane, starting at plane zero.
-    for (std::uint8_t depth = 5; depth <= 7; ++depth)
+    // With scripts/patch_hub75.py the pinned driver's NO_CIE1931 path masks 1 << plane,
+    // starting at plane zero. Unpatched 3.0.12 masks with the plane number instead.
+    for (std::uint8_t depth = 5; depth <= 8; ++depth)
     {
         calibration = ColorCalibration{};
         calibration.depthBits = depth;
@@ -88,6 +89,16 @@ static void checkPhase1Foundation()
                 assert(((output & (1u << plane)) != 0) == ((code & (1u << plane)) != 0));
         }
     }
+    // At 8 bits a 200% gain passes 16 bits: it must clamp to white, not wrap to dark.
+    calibration = ColorCalibration{};
+    calibration.depthBits = 8;
+    calibration.redGainPercent = 200;
+    calibration.spatialDither = false;
+    assert(corrector.configure(calibration));
+    assert(corrector.intensityQ8(255, 200) == 0xffff);
+    assert(corrector.convert({255, 255, 255}, 0, 0).red == 255);
+    calibration.redGainPercent = 100;
+
     calibration.depthBits = 7;
     calibration.spatialDither = true;
     assert(corrector.configure(calibration));
@@ -226,6 +237,15 @@ static void checkScheduler() {
     assert(scheduler.activeIndex() == 0 && display.presentations() == 4);
     scheduler.tick(start + 104);
     assert(display.presentations() == 4);
+    scheduler.pauseRotation(true, start + 104);
+    assert(!scheduler.show(1, start + 104) && !scheduler.show(3, start + 104));
+    screens[2].enabled = true;
+    assert(scheduler.show(2, start + 105));
+    scheduler.tick(start + 400);
+    assert(scheduler.activeIndex() == 2);
+    scheduler.pauseRotation(false, start + 400);
+    scheduler.tick(start + 500);
+    assert(scheduler.activeIndex() == 0);
     assert(display.outOfBounds() == 0);
 }
 
@@ -438,9 +458,12 @@ static void checkScreenContentStates() {
         clear(spacing);
         widget->render(spacing, 0);
         spacing.present();
-        for (int x = 0; x < 64; ++x)
-            assert(spacing.displayedRgb(x, 10).red == 0 && spacing.displayedRgb(x, 10).green == 0 &&
-                   spacing.displayedRgb(x, 10).blue == 0);
+        // Clocks and room readings start higher than standard headers.
+        const int gap = i < 4 || screenCatalog()[i].id == ScreenId::Sensor ? 6 : 10;
+        for (int x = 0; x < 64; ++x) {
+            const Rgb888 c = spacing.displayedRgb(x, gap);
+            assert(!c.red && !c.green && !c.blue);
+        }
     }
 }
 
@@ -545,6 +568,95 @@ static bool writePreview(Simulator& display, const std::string& prefix, const ch
     return display.writeBmp(out);
 }
 
+static bool checkVisuals(const char *prefix) {
+    ScreenViewData data;
+    Simulator frame, other;
+    auto draw = [&](Simulator &display, CatalogWidget &widget, std::uint32_t ms) {
+        clear(display);
+        const auto interval = widget.render(display, ms);
+        display.present();
+        assert(interval > 0 && display.outOfBounds() == 0);
+    };
+    assert(utcToLocal(1798761599, TimeZoneRule{}, data.localTime));
+    assert(data.localTime.hour == 23 && data.localTime.minute == 59);
+    for (unsigned i = 0; i < 4; ++i) {
+        CatalogWidget clock(static_cast<ScreenId>(i), data);
+        for (unsigned theme = 0; theme < kThemeCount; ++theme) {
+            assert(parseTheme(themeNames[theme], data.theme) && data.theme == theme);
+            for (unsigned weather = 0; weather < 3; ++weather) {
+                data.clockWeather = weather;
+                draw(frame, clock, 4700);
+                for (int x = 0; x < 64; ++x)
+                    for (int y : {6, 7, 20}) assert(frame.displayed(x, y) == 0);
+                if (!weather && !theme) other = frame;
+                else assert(!sameFrame(frame, other));
+            }
+        }
+    }
+    assert(!parseTheme("unknown", data.theme) && data.theme == kThemeCount - 1);
+    assert(weatherEffect(63) == 1 && weatherEffect(82) == 1 && weatherEffect(95) == 2);
+    assert(weatherEffect(-1) == 0 && weatherEffect(71) == 0);
+
+    // Midnight and a millis wrap can occur during the same rolling transition.
+    ClockRoll roll;
+    drawClockScene(frame, data.localTime, ScreenId::ClockNight, 0xffffff00u, 0, roll);
+    assert(!roll.rolling);
+    assert(utcToLocal(1798761600, TimeZoneRule{}, data.localTime));
+    drawClockScene(frame, data.localTime, ScreenId::ClockNight, 0xffffffc0u, 0, roll);
+    assert(roll.rolling);
+    drawClockScene(frame, data.localTime, ScreenId::ClockNight, 190, 0, roll);
+    assert(!roll.rolling);
+    data.localTime.minute = 42;
+    drawClockScene(frame, data.localTime, ScreenId::ClockNight, 300, 0, roll);
+    assert(!roll.rolling);
+
+    data.theme = data.clockWeather = 0;
+    data.temperatureC = 23.5f;
+    data.humidityPercent = 48;
+    data.pressureHpa = 1013;
+    for (int i = 0; i < 20; ++i)
+        data.history.sample(true, 20 + i / 4.0f, true, 1010 + i % 6, i * 10000u);
+    assert(data.history.pressureCount == 16 && data.history.minimumTemperatureC == 20);
+    assert(data.history.maximumPressureHpa == 1015);
+    CatalogWidget room(ScreenId::Sensor, data);
+    draw(frame, room, 500);
+    data.pressureValid = true;
+    draw(other, room, 500);
+    assert(!sameFrame(frame, other));
+    data.sensorValid = true;
+    draw(frame, room, 500);
+    assert(!sameFrame(frame, other));
+    draw(other, room, 7500);
+    assert(!sameFrame(frame, other));
+
+    data.focusConfigured = data.focusRunning = true;
+    data.focusDurationSeconds = 1500;
+    data.focusRemainingSeconds = 730;
+    data.alertActive = data.alertValid = true;
+    std::strcpy(data.alertTitle, "TEST ALERT");
+    data.utcTime = data.localTime;
+    data.routineConfigured = true;
+    data.routineCount = 3;
+    data.routineDone = 1;
+    std::strcpy(data.routineLabel, "READ 20 MIN");
+    std::strcpy(data.message, "OPENRADAR SCROLLING TEST");
+    for (const auto id : {ScreenId::Market, ScreenId::Portfolio, ScreenId::GoldFx, ScreenId::Crypto,
+                           ScreenId::Cricket, ScreenId::Football, ScreenId::F1, ScreenId::Creator,
+                           ScreenId::Music, ScreenId::Flight, ScreenId::PriceAlert, ScreenId::NextRace}) {
+        CatalogWidget widget(id, data);
+        for (auto ms : {0u, 160u, 1799999u, 1800000u, 0xffffffffu}) draw(frame, widget, ms);
+    }
+    for (unsigned i = 0; i < kScreenCount; ++i) {
+        const auto id = static_cast<ScreenId>(i);
+        CatalogWidget widget(id, data);
+        widget.enter(0xffffff80u);
+        for (unsigned ms = 0; ms <= 300; ms += 20) draw(frame, widget, 0xffffff80u + ms);
+        draw(frame, widget, 2300);
+        if (prefix && !writePreview(frame, prefix, screenIdName(id))) return false;
+    }
+    return true;
+}
+
 int main(int argc, char** argv) {
     checkHardware();
     checkPhase1Foundation();
@@ -559,6 +671,7 @@ int main(int argc, char** argv) {
     checkScheduler();
     checkLocalScreenState();
     checkScreenContentStates();
+    if (!checkVisuals(argc == 2 ? argv[1] : nullptr)) return 1;
     Simulator display;
     LocalTime time;
     time.valid = true;

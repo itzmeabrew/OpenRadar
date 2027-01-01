@@ -4,14 +4,24 @@
 #include "BasicWidgets.h"
 #include "Scheduler.h"
 #include "Settings.h"
+#include "ClockScenes.h"
+#include "Dashboard.h"
 
 namespace radar
 {
+    constexpr unsigned kThemeCount = 7;
+    extern const char *const themeNames[kThemeCount];
+    bool parseTheme(const char *name, std::uint8_t &theme);
+    std::uint8_t weatherEffect(int code);
+
     // Cached values that a screen may show. A provider is never called from render().
     struct ScreenViewData
     {
         LocalTime localTime{};
         LocalTime utcTime{};
+        std::uint8_t theme = 0;
+        std::uint8_t clockWeather = 0;
+        SensorHistory history{};
         bool sensorValid = false;
         float temperatureC = 0.0f;
         float humidityPercent = 0.0f;
@@ -38,6 +48,7 @@ namespace radar
         bool focusConfigured = false;
         bool focusRunning = false;
         std::uint32_t focusRemainingSeconds = 0;
+        std::uint32_t focusDurationSeconds = 0;
         bool eventConfigured = false;
         char eventLabel[33]{};
         std::int64_t utcEpoch = 0;
@@ -46,6 +57,8 @@ namespace radar
         char routineLabel[33]{};
         bool routineConfigured = false;
         bool routineComplete = false;
+        unsigned routineCount = 0;
+        unsigned routineDone = 0;
     };
 
     // Runtime focus state is local. Persistence and user controls are supplied by Phase 3.
@@ -108,11 +121,16 @@ namespace radar
     {
     public:
         CatalogWidget(ScreenId id, const ScreenViewData &data) : id_(id), data_(data) {}
+        void enter(std::uint32_t nowMs) override;
         std::uint32_t render(Canvas &canvas, std::uint32_t nowMs) override;
 
     private:
         ScreenId id_;
         const ScreenViewData &data_;
+        std::uint32_t drawContent(Canvas &canvas, std::uint32_t nowMs, std::uint32_t elapsedMs);
+        std::uint32_t enteredMs_ = 0;
+        bool sliding_ = false;
+        ClockRoll roll_{};
     };
 
     // Bind the newest cached snapshot; rendering remains local and nonblocking.

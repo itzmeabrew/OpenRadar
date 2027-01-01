@@ -11,6 +11,7 @@ bool Scheduler::select(std::size_t start, std::uint32_t nowMs) {
         const auto index = (start + offset) % count_;
         const auto& screen = screens_[index];
         if (!screen.enabled || !screen.widget || !screen.durationMs) continue;
+        if (index != active_) screen.widget->enter(nowMs);
         active_ = index;
         started_ = nowMs;
         needsDraw_ = true;
@@ -25,6 +26,12 @@ bool Scheduler::select(std::size_t start, std::uint32_t nowMs) {
         blank_ = true;
     }
     return false;
+}
+
+bool Scheduler::show(std::size_t index, std::uint32_t nowMs) {
+    if (index >= count_ || !screens_[index].enabled || !screens_[index].widget ||
+        !screens_[index].durationMs) return false;
+    return select(index, nowMs);
 }
 
 void Scheduler::next(std::uint32_t nowMs) {
@@ -49,7 +56,7 @@ void Scheduler::tick(std::uint32_t nowMs) {
         if (!select(0, nowMs)) return;
     } else {
         const auto& screen = screens_[active_];
-        if (!screen.enabled || !screen.widget || nowMs - started_ >= screen.durationMs) {
+        if (!screen.enabled || !screen.widget || (!paused_ && nowMs - started_ >= screen.durationMs)) {
             if (!select(active_ + 1, nowMs)) return;
         }
     }

@@ -11,6 +11,7 @@ public:
     std::uint16_t height() const override { return targetPanel.heightPixels; }
     void pixel(int x, int y, std::uint16_t rgb) override;
     void pixelRgb(int x, int y, Rgb888 rgb) override;
+    void clearPixels() override { buffer_.fill(Rgb888{}); }
     void setBrightness(std::uint8_t level) override { brightness_ = level; }
     bool setColorCalibration(const ColorCalibration &settings) override { return corrector_.configure(settings); }
     void present() override;

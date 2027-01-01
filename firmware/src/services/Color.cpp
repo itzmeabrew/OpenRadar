@@ -18,7 +18,7 @@ namespace radar
 
     bool isValidCalibration(const ColorCalibration &settings)
     {
-        return settings.depthBits >= 5 && settings.depthBits <= 7 &&
+        return settings.depthBits >= 5 && settings.depthBits <= 8 &&
                settings.redGainPercent <= 200 && settings.greenGainPercent <= 200 &&
                settings.blueGainPercent <= 200 && std::isfinite(settings.gammaAdjustment) &&
                settings.gammaAdjustment >= 0.5f && settings.gammaAdjustment <= 3.0f;
@@ -72,9 +72,14 @@ namespace radar
     std::uint16_t ColorCorrector::intensityQ8(std::uint8_t source,
                                                std::uint8_t gainPercent) const
     {
+        // A unity gain leaves the lookup-table value exactly unchanged.
+        if (gainPercent == 100)
+            return gammaTable_[source];
         // Integer rounding keeps gain adjustment repeatable across builds.
-        return static_cast<std::uint16_t>(
-            (static_cast<std::uint32_t>(gammaTable_[source]) * gainPercent + 50u) / 100u);
+        const std::uint32_t scaled =
+            (static_cast<std::uint32_t>(gammaTable_[source]) * gainPercent + 50u) / 100u;
+        // At 8 bits a gain above 100% can pass 16 bits, so clamp instead of wrapping.
+        return static_cast<std::uint16_t>(scaled > 0xffffu ? 0xffffu : scaled);
     }
 
     std::uint8_t ColorCorrector::quantize(std::uint16_t intensity,
@@ -89,6 +94,10 @@ namespace radar
 
     Rgb888 ColorCorrector::convert(Rgb888 source, std::uint8_t x, std::uint8_t y) const
     {
+        // Black remains zero for all valid gains, gamma values and thresholds.
+        if (source.red == 0 && source.green == 0 && source.blue == 0)
+            return {};
+
         // One shared threshold for all channels prevents colored speckles in neutral grays.
         const std::uint8_t threshold = settings_.spatialDither
                                            ? static_cast<std::uint8_t>(

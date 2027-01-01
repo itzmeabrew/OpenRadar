@@ -7,6 +7,8 @@ namespace radar
     struct Widget
     {
         virtual ~Widget() = default;
+        // The scheduler calls this once per visit, before the first frame.
+        virtual void enter(std::uint32_t) {}
         // Canvas & passes the existing canvas by reference, without copying it.
         // virtual lets the scheduler call the specific widget's implementation.
         // Draw from cached state only. Return milliseconds until the next redraw.

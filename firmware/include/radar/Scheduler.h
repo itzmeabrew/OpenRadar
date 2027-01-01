@@ -21,6 +21,8 @@ namespace radar
         void tick(std::uint32_t nowMs);
         void next(std::uint32_t nowMs);
         void previous(std::uint32_t nowMs);
+        bool show(std::size_t index, std::uint32_t nowMs);
+        void pauseRotation(bool pause, std::uint32_t nowMs) { paused_ = pause; started_ = nowMs; }
         // const means this accessor does not modify the scheduler's members.
         std::size_t activeIndex() const { return active_; }
 
@@ -35,6 +37,7 @@ namespace radar
         std::uint32_t redrawMs_ = 0;
         bool needsDraw_ = false;
         bool blank_ = false;
+        bool paused_ = false;
     };
 
 } // namespace radar

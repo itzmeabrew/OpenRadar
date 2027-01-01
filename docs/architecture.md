@@ -87,7 +87,7 @@ If the main loop does not answer within two seconds, the restart is cancelled.
 
 **Canvas.** There is one 64×32 canvas with 24-bit color, which uses 6 KiB. Screens share it, so adding a screen does not add another canvas. Older drawing calls that use 16-bit color still work.
 
-**Color correction.** [Color.cpp](../firmware/src/services/Color.cpp) adjusts colors for the panel, with settings for gamma, red, green and blue gain, and dithering. The ESP32 build uses 5 bits per color. The panel library's own correction is turned off so that colors are not corrected twice.
+**Color correction.** [Color.cpp](../firmware/src/services/Color.cpp) adjusts colors for the panel, with settings for gamma, red, green and blue gain, and dithering. The ESP32 build uses 8 bits per color, with dithering on by default. The panel library's own correction is turned off so that colors are not corrected twice.
 
 **Frame buffers.** The panel driver uses two buffers. A new frame is drawn out of sight and then swapped in, which avoids showing a half-drawn frame. This costs extra memory, which still needs measuring on hardware with Wi-Fi and HTTPS running.
 

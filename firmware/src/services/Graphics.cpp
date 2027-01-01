@@ -1,11 +1,13 @@
 #include "radar/Graphics.h"
-#include <cstring>
+#include <cmath>
 #include <cstdio>
+#include <cstdlib>
+#include <cstring>
 
 namespace radar {
 namespace {
 // Five rows of three-bit masks. Matches the compact LED design font.
-const char characters[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ :.-/%!";
+const char characters[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ :.-/%!+',";
 const char* const masks[] = {
     "75557", "26227", "71747", "71717", "55711", "74717", "74757",
     "71111", "75757", "75717",
@@ -13,7 +15,8 @@ const char* const masks[] = {
     "55755", "72227", "11152", "55655", "44447", "07555", "65555",
     "25552", "65644", "25573", "65655", "34216", "72222", "55557",
     "55552", "55775", "55255", "55222", "71247",
-    "00000", "02020", "00002", "00700", "11244", "51245", "22202"
+    "00000", "02020", "00002", "00700", "11244", "51245", "22202",
+    "02720", "22000", "00024"
 };
 static_assert(sizeof(characters) - 1 == sizeof(masks) / sizeof(masks[0]),
               "Every glyph needs a row mask");
@@ -69,7 +72,7 @@ void fillRect(Canvas &canvas, int x, int y, int width, int height, Rgb888 rgb)
 }
 
 void clear(Canvas& canvas) {
-    fillRect(canvas, 0, 0, canvas.width(), canvas.height(), color::black);
+    canvas.clearPixels();
 }
 
 int textWidth(const char* text, int scale) {
@@ -170,16 +173,107 @@ void drawClockTime(Canvas &canvas, int x, int y, std::uint8_t hour,
     drawLargeDigit(canvas, x + 42, y, minute % 10, rgb);
 }
 
-void drawBootScreen(Canvas &canvas, const char *stage)
+namespace
 {
-    // This screen uses real stage text and contains no invented percent progress.
+    const Rgb888 kLogoCyan{80, 220, 255};
+    const Rgb888 kLogoWhite{248, 251, 255};
+    const Rgb888 kLogoDim{24, 86, 112};
+    const Rgb888 kLogoAmber{255, 176, 0};
+    const Rgb888 kLogoAmberDim{80, 55, 0};
+
+    // Light the pixels of a circle outline, going clockwise from startDegrees
+    // (0 is to the right, angles grow counterclockwise) for sweepDegrees.
+    void drawArc(Canvas &canvas, int cx, int cy, float radius, float startDegrees,
+                 float sweepDegrees, Rgb888 rgb)
+    {
+        const int reach = static_cast<int>(radius) + 1;
+        for (int dy = -reach; dy <= reach; ++dy)
+            for (int dx = -reach; dx <= reach; ++dx)
+            {
+                const float distance = std::sqrt(static_cast<float>(dx * dx + dy * dy));
+                if (distance < radius - 0.6f || distance >= radius + 0.6f)
+                    continue;
+                float turned = startDegrees - std::atan2(static_cast<float>(-dy), static_cast<float>(dx)) * 57.29578f;
+                while (turned < 0)
+                    turned += 360;
+                while (turned >= 360)
+                    turned -= 360;
+                if (turned <= sweepDegrees)
+                    fillRect(canvas, cx + dx, cy + dy, 1, 1, rgb);
+            }
+    }
+
+    void drawRay(Canvas &canvas, int x0, int y0, int x1, int y1, Rgb888 rgb)
+    {
+        const int across = std::abs(x1 - x0), down = std::abs(y1 - y0);
+        const int steps = across > down ? across : down;
+        for (int i = 0; i <= steps; ++i)
+        {
+            const float part = steps ? static_cast<float>(i) / steps : 0.0f;
+            fillRect(canvas, static_cast<int>(std::lround(x0 + (x1 - x0) * part)),
+                     static_cast<int>(std::lround(y0 + (y1 - y0) * part)), 1, 1, rgb);
+        }
+    }
+
+    float fraction(std::uint32_t now, std::uint32_t from, std::uint32_t to)
+    {
+        if (now <= from)
+            return 0.0f;
+        return now >= to ? 1.0f : static_cast<float>(now - from) / (to - from);
+    }
+
+    // The open ring draws itself, the sweep reaches the gap, then the name appears.
+    void drawLogoIntro(Canvas &canvas, std::uint32_t ms)
+    {
+        if (ms >= 400 && ms < 1300)
+            drawArc(canvas, 15, 16, 2 + 9 * fraction(ms, 400, 1300), 0, 360, kLogoDim);
+        drawArc(canvas, 15, 16, 12, 20, 310 * fraction(ms, 100, 900), kLogoCyan);
+        if (ms >= 400)
+            drawArc(canvas, 15, 16, 6, 0, 360, kLogoDim);
+        const float ray = fraction(ms, 900, 1300);
+        if (ray > 0)
+            drawRay(canvas, 15, 16, 15 + static_cast<int>(std::lround(9 * ray)),
+                    16 - static_cast<int>(std::lround(9 * ray)), kLogoWhite);
+        fillRect(canvas, 14, 15, 3, 3, kLogoWhite);
+        if (ms >= 1300)
+            fillRect(canvas, 24, 5, 3, 3, kLogoAmber);
+        if (ms >= 1400)
+            drawText(canvas, 37, 10, "OPEN", kLogoWhite);
+        if (ms >= 1550)
+            drawText(canvas, 37, 17, "RADAR", kLogoCyan);
+    }
+
+    // A smaller open ring with a turning sweep, and the stage name underneath.
+    void drawLoading(Canvas &canvas, std::uint32_t ms, const char *stage)
+    {
+        constexpr std::uint32_t kTurnMs = 1200;
+        const float angle = 45.0f - 360.0f * (ms % kTurnMs) / kTurnMs;
+        drawArc(canvas, 32, 11, 10, 20, 310, kLogoCyan);
+        // Two dimmer rays trail the leading one.
+        for (int trail = 2; trail >= 0; --trail)
+        {
+            const float radians = (angle + trail * 22.0f) * 0.0174533f;
+            const Rgb888 rgb = trail == 0 ? kLogoWhite : trail == 1 ? Rgb888{60, 140, 170} : kLogoDim;
+            drawRay(canvas, 32, 11, 32 + static_cast<int>(std::lround(8 * std::cos(radians))),
+                    11 - static_cast<int>(std::lround(8 * std::sin(radians))), rgb);
+        }
+        fillRect(canvas, 31, 10, 3, 3, kLogoWhite);
+        // The blip lights up for a moment after the sweep passes over it.
+        const bool lit = ms % kTurnMs < kTurnMs / 3;
+        fillRect(canvas, 39, 2, 3, 3, lit ? kLogoAmber : kLogoAmberDim);
+        if (stage)
+            centerText(canvas, 25, stage, kLogoWhite, 1);
+    }
+}
+
+void drawStartup(Canvas &canvas, std::uint32_t elapsedMs, const char *stage)
+{
+    // Only real stage names are shown; there is no invented percentage.
     clear(canvas);
-    const Rgb888 cyan{80, 220, 255};
-    const Rgb888 white{248, 251, 255};
-    fillRect(canvas, 2, 2, canvas.width() - 4, 1, cyan);
-    fillRect(canvas, 2, canvas.height() - 3, canvas.width() - 4, 1, cyan);
-    centerText(canvas, 8, "OPENRADAR", cyan, 1);
-    centerText(canvas, 20, stage ? stage : "STARTING", white, 1);
+    if (elapsedMs < kStartupIntroMs)
+        drawLogoIntro(canvas, elapsedMs);
+    else
+        drawLoading(canvas, elapsedMs - kStartupIntroMs, stage);
 }
 
 void centerText(Canvas& canvas, int y, const char* text, std::uint16_t rgb, int scale) {
